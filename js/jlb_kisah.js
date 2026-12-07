@@ -268,8 +268,8 @@ addEventListener('hashchange', () => { if (!/^#belajar\/k[arn]-\d+/.test(locatio
 /* ---------------- jlb15: pilih seri, daftar seri, jembatan ---------------- */
 const KSERI = [
   ['ka', 'Kisah Akhlak', 'Cerita tentang sifat baik sehari-hari, ditemani Jimon.', 'k1_0'],
-  ['kr', 'Kisah Rasulullah', 'Perjalanan hidup Nabi Muhammad saw., disesuaikan dengan usiamu.', ''],
-  ['kn', 'Kisah Para Nabi', 'Kisah para nabi dari zaman ke zaman. Nabi dan Rasul tidak digambar: hanya siluet cahaya.', '']];
+  ['kr', 'Kisah Rasulullah', 'Perjalanan hidup Nabi Muhammad saw., disesuaikan dengan usiamu.', 'rasul_b01_p1'],
+  ['kn', 'Kisah Para Nabi', 'Kisah para nabi dari zaman ke zaman. Nabi dan Rasul tidak digambar: hanya siluet cahaya.', 'nabi_03_p1']];
 const KNABI = ['Adam', 'Idris', 'Nuh', 'Hud', 'Shalih', 'Ibrahim', 'Luth', 'Ismail', 'Ishaq', 'Ya’qub', 'Yusuf', 'Ayyub', 'Syu’aib', 'Musa', 'Harun', 'Dzulkifli', 'Dawud', 'Sulaiman', 'Ilyas', 'Ilyasa’', 'Yunus', 'Zakaria', 'Yahya', 'Isa'];
 const KTIER = [['4–6 tahun', 4, 6], ['7–9 tahun', 7, 9], ['10–12 tahun', 10, 12], ['13 tahun ke atas', 13, 99]];
 let KTI = null;   // jenjang usia yang dipilih di Kisah Rasulullah
@@ -282,7 +282,7 @@ function renderSeriPilih() {
   const info = { ka: cnt('ka:') + ' dari 10 selesai', kr: nR ? cnt('kr:') + ' dari ' + nR + ' bab selesai · 4 jenjang usia' : '4 jenjang usia · segera hadir', kn: nN ? cnt('kn:') + ' dari 24 kisah selesai' : '24 kisah · segera hadir' };
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
     <div class="jrow"><img src="${KA_J0}" alt="Jimon membaca" width="84" height="94" class="jbreathe"><span class="jmsg">Mau dengar kisah apa hari ini? Aku temani!</span></div>
-    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
+    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy" onerror="this.style.visibility='hidden'">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
     <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
 }
 function renderKSeri(ser) {
