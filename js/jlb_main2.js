@@ -114,30 +114,30 @@ G2.pulang = {
   voice:'v_game_lompat', dur:() => 50,
   init(S) {
     const { W, H } = S; S.gH = H * .2; S.gy = H - S.gH * .78; S.ph = H * .16; S.sc = S.ph / S.I.j_lari1.height;
-    Object.assign(S, { y:S.gy, vy:0, air:false, slide:0, stum:0, inv:0, hits:0, fish:0, sp:W * .55, dist:0, next:W * .9, obs:[], fishes:[], fr:0, hint:4 });
+    Object.assign(S, { y:S.gy, vy:0, air:false, slide:0, stum:0, inv:0, hits:0, fish:0, sp:W * .5, dist:0, next:W * 1.15, obs:[], fishes:[], fr:0, hint:4 });
   },
   down(S, x, y) {
     if (S.stum > 0) return;
     if (y < S.H * .55) { if (!S.air) { S.vy = -S.H * 1.55; S.air = true; S.slide = 0; sfx('jump'); } }
-    else if (!S.air) { S.slide = .75; sfx('pop'); }
+    else if (!S.air) { S.slide = 1; sfx('pop'); }
     S.hint = Math.min(S.hint, .6);
   },
   step(S, dt) {
     const { W, H } = S;
-    S.sp = W * (.55 + Math.min(.3, S.t * .007)) * (S.stum > 0 ? .45 : 1);
+    S.sp = W * (.5 + Math.min(.25, S.t * .005)) * (S.stum > 0 ? .45 : 1);
     S.dist += S.sp * dt; S.fr += dt * 10; S.hint -= dt;
     if (S.slide > 0) S.slide -= dt; if (S.stum > 0) S.stum -= dt; if (S.inv > 0) S.inv -= dt;
-    if (S.air) { S.vy += H * 4.2 * dt; S.y += S.vy * dt; if (S.y >= S.gy) { S.y = S.gy; S.vy = 0; S.air = false; } }
+    if (S.air) { S.vy += H * 3.5 * dt; S.y += S.vy * dt; if (S.y >= S.gy) { S.y = S.gy; S.vy = 0; S.air = false; } }
     /* new things on the road */
     S.next -= S.sp * dt;
     if (S.next <= 0 && S.t < 47) {
       const r = Math.random(), k = r < .4 ? 'genangan' : r < .72 ? 'pagar' : 'jemuran', I = S.I[k];
-      const w = k === 'genangan' ? W * .3 : k === 'pagar' ? W * .3 : W * .46, h = hOf(I, w);
+      const w = k === 'genangan' ? W * .21 : k === 'pagar' ? W * .17 : W * .27, h = hOf(I, w);
       const y = k === 'jemuran' ? S.gy - S.ph * .56 - h : S.gy - h + (k === 'genangan' ? h * .45 : 4);
       S.obs.push({ k, x:W + 10, y, w, h });
       if (Math.random() < .75) { const fy = k === 'jemuran' ? S.gy - S.ph * .3 : k === 'genangan' || Math.random() < .5 ? S.gy - S.ph * 1.55 : S.gy - S.ph * .45;
         S.fishes.push({ x:W + 10 + w / 2 + (k === 'jemuran' ? 0 : 0), y:fy, got:0 }); }
-      S.next = W * (.75 + Math.random() * .7) * (1 + Math.min(.4, S.t * .004));
+      S.next = W * (1 + Math.random() * .7) * (1 + Math.min(.3, S.t * .003));
     }
     S.obs.forEach(o => { o.x -= S.sp * dt; }); S.obs = S.obs.filter(o => o.x + o.w > -10);
     S.fishes.forEach(f => { f.x -= S.sp * dt; }); S.fishes = S.fishes.filter(f => f.x > -60 && !f.got);
@@ -145,8 +145,8 @@ G2.pulang = {
     const px = W * .22, pw = S.ph * .5, ph = S.slide > 0 ? S.ph * .45 : S.ph * .92, top = S.y - ph;
     S.fishes.forEach(f => { if (Math.abs(f.x - px) < pw * .8 && f.y > top - 20 && f.y < S.y + 10) { f.got = 1; S.fish++; S.score = S.fish; sfx('pop'); popText(S, '+1', f.x, f.y - 20); } });
     if (S.inv <= 0 && S.stum <= 0) for (const o of S.obs) {
-      if (o.x + o.w * .15 > px + pw / 2 || o.x + o.w * .85 < px - pw / 2) continue;
-      const hit = o.k === 'jemuran' ? top < o.y + o.h * .8 : o.k === 'genangan' ? S.y > o.y + o.h * .3 : S.y > o.y + o.h * .25;
+      if (o.x + o.w * .22 > px + pw * .4 || o.x + o.w * .78 < px - pw * .4) continue;
+      const hit = o.k === 'jemuran' ? top < o.y + o.h * .7 : o.k === 'genangan' ? S.y > o.y + o.h * .4 : S.y > o.y + o.h * .35;
       if (hit) { S.hits++; S.stum = .8; S.inv = 2; S.slide = 0; sfx('thud'); jbuzz(40); if (S.hits === 1) jvoice('v_pendek_eh'); if (S.hits >= 3) S.over = 'jatuh'; break; }
     }
     if (S.t >= 50 && !S.over) S.over = 'rumah';
