@@ -5,8 +5,17 @@
    Progres di jlb:learn2 'ka:<n>' (ikut gabung per kisah saat sinkron): done, mum, best, xp.
    XP: selesai pertama kali +10, Mumtaz (9–10 benar) pertama kali +5. Kisah Pilihan lama tidak dipakai lagi; XP-nya tetap.
    ========================================================= */
-const kaImg = (n, i) => jimg('kisah/k' + n + '_' + i + '.webp');
-const kaRec = n => L2()['ka:' + n] || {};
+/* jlb15: the same reader serves three series. Akhlak ids are numbers (key 'ka:<n>'); Rasulullah and Para Nabi ids are strings
+   'kr:<bab>' and 'kn:<nomor>' (their data: jlb_kisah_rasul.js KR, jlb_kisah_nabi.js KN). Pictures: img/jlb/kisah/<K.img>_p<1..8>.webp, cover = p1. */
+const kaKey = n => typeof n === 'string' ? n : 'ka:' + n;
+const kaAll = () => KA.concat(typeof KR !== 'undefined' ? KR : [], typeof KN !== 'undefined' ? KN : []);
+const kaFind = n => kaAll().find(k => k.n === n);
+const kaSer = n => typeof n === 'string' ? n.slice(0, 2) : 'ka';
+const kaList = n => { const s = kaSer(n); return s === 'kr' ? (typeof KR !== 'undefined' ? KR : []) : s === 'kn' ? (typeof KN !== 'undefined' ? KN : []) : KA; };
+const kaBack = n => '#belajar/' + kaSer(n);
+const kaRoute = n => '#belajar/' + (typeof n === 'string' ? n.replace(':', '-') : 'ka-' + n);
+const kaImg = (n, i) => { if (typeof n !== 'string') return jimg('kisah/k' + n + '_' + i + '.webp'); const K = kaFind(n); return jimg('kisah/' + (K ? K.img : 'kosong') + '_p' + Math.max(1, i) + '.webp'); };
+const kaRec = n => L2()[kaKey(n)] || {};
 const kaProg = () => jget('kaprog', {}) || {};
 let KX = null;            // kisah yang sedang dibuka
 let KAPET = 0;            // elus Jimon di rak
@@ -53,7 +62,7 @@ function renderKARak() {
     return `<a class="ka-row" href="#belajar/ka-${k.n}"><img src="${kaImg(k.n, 0)}" alt="" width="96" height="54" loading="lazy" decoding="async"><span class="ka-rt"><b>${esc(k.t)}</b><span class="jmut">8 halaman · 10 soal · ${esc(k.tema)}</span></span><span class="ka-st ${st[1]}">${st[0]}</span></a>`; };
   $('#v-belajar').innerHTML = `<div class="jw jkidw">
     <section class="ka-head"><img class="bg" src="${jimg('langit/sky_' + skyNow() + '.webp')}" alt="">
-      <div class="jrow ka-top">${back('#belajar')}<b>Kisah Akhlak</b>${jsoundBtn()}</div>
+      <div class="jrow ka-top">${back('#belajar/kisah')}<b>Kisah Akhlak</b>${jsoundBtn()}</div>
       <div class="ka-say" aria-live="polite">${say}</div>
       <button class="ka-pet" data-kapet aria-label="Elus Jimon"><img src="${KA_J0}" alt="Jimon membaca" class="${KAPET ? 'jwig' : 'jbreathe'}"></button></section>
     <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Buku Kisahku</h2><span class="jpill">${mum} / ${KA.length} sampul</span></div>
@@ -64,7 +73,7 @@ function renderKARak() {
 
 /* ---------------- Satu kisah ---------------- */
 function kaOpen(n) {
-  const K = KA.find(k => k.n === n); if (!K) return null;
+  const K = kaFind(n); if (!K) return null;
   if (!KX || KX.n !== n) {
     const pg = Math.min(7, Math.max(0, (kaProg()[n] || 1) - 1));
     KX = { n, K, ph:'baca', pg, picked:{}, tried:{}, heard:{}, cur:-1, run:0, order:{} };
@@ -75,14 +84,14 @@ function kaOpen(n) {
   return KX;
 }
 function renderKAStory(n) {
-  if (!kaOpen(n)) { location.hash = '#belajar/ka'; return; }
+  if (!kaOpen(n)) { location.hash = kaBack(n); return; }
   if (KX.ph === 'pesan') return paintKAPesan();
   if (KX.ph === 'soal') return paintKASoal();
   if (KX.ph === 'hasil') return paintKAHasil();
   paintKAPage();
 }
 function kaHead(sub) {
-  return `<div class="jrow" style="padding-top:8px">${back('#belajar/ka', 'Ke rak kisah')}<b class="ka-title">${esc(KX.K.t)}</b><span class="jmut ka-sub">${sub}</span>${jsoundBtn()}</div>`;
+  return `<div class="jrow" style="padding-top:8px">${back(kaBack(KX.n), 'Ke daftar kisah')}<b class="ka-title">${esc(KX.K.t)}</b><span class="jmut ka-sub">${sub}</span>${jsoundBtn()}</div>`;
 }
 function paintKAPage() {
   const K = KX.K, i = KX.pg, P = K.pages[i], C = P.ch, solved = !C || KX.picked[i] === C.best, tried = KX.tried[i] || [];
@@ -185,7 +194,7 @@ function paintKASoal() {
 function kaFinish() {
   const n = KX.n, before = kaRec(n), mum = KX.ok >= 9;
   let gain = 0, cover = false;
-  l2put('ka:' + n, x => { x.best = Math.max(x.best || 0, KX.ok); x.tries = (x.tries || 0) + 1; x.last = todayK();
+  l2put(kaKey(n), x => { x.best = Math.max(x.best || 0, KX.ok); x.tries = (x.tries || 0) + 1; x.last = todayK();
     if (!x.done) { x.done = 1; x.d = todayK(); x.xp = (x.xp || 0) + 10; gain += 10; }
     if (mum && !x.mum) { x.mum = 1; x.md = todayK(); x.xp = (x.xp || 0) + 5; gain += 5; cover = true; } });
   const P = kaProg(); delete P[n]; jset('kaprog', P);
@@ -197,24 +206,28 @@ function kaFinish() {
   paintKAHasil();
 }
 function paintKAHasil() {
-  const K = KX.K, mum = KX.ok >= 9, R = (jget('ren', {}) || {})[K.n], mumN = KA.filter(k => kaRec(k.n).mum).length;
+  const K = KX.K, mum = KX.ok >= 9, R = (jget('ren', {}) || {})[K.n], LST = kaList(K.n), mumN = LST.filter(k => kaRec(k.n).mum).length;
   $('#v-belajar').innerHTML = `<div class="jw jkidw">
     <section class="ka-head tall"><img class="bg" src="${jimg('langit/sky_' + skyNow() + '.webp')}" alt="">
       <div class="ka-say c">${mum ? 'Mumtaz! Kamu menyimak ceritanya dengan sangat baik.' : 'Alhamdulillah, kisahnya selesai! Terima kasih sudah membaca bersamaku.'}</div>
       <img class="ka-cheer ${mum ? 'ka-hop' : 'jbreathe'}" src="${jimg(mum ? 'jimon/pose/p_lompat.webp' : 'jimon/suasana/bangga.webp')}" alt="Jimon ${mum ? 'melompat gembira' : 'bangga'}">
       ${mum ? '<span class="ka-star s1">★</span><span class="ka-star s2">★</span><span class="ka-star s3">★</span>' : ''}</section>
     <div class="jrow" style="justify-content:center"><span class="jpill">${KX.ok} / 10 benar</span>${KX.gain ? `<span class="jpill gold">+${KX.gain} XP</span>` : ''}</div>
-    ${KX.cover ? `<div class="jcard ka-cover pop" style="flex-direction:row;align-items:center;background:var(--jkidcard)"><img src="${kaImg(K.n, 0)}" alt="" width="112" height="63"><span><b>Sampul baru di Buku Kisahku!</b><br><span class="jmut">${esc(K.t)} · ${mumN} / ${KA.length} sampul</span></span></div>`
+    ${KX.cover ? `<div class="jcard ka-cover pop" style="flex-direction:row;align-items:center;background:var(--jkidcard)"><img src="${kaImg(K.n, 0)}" alt="" width="112" height="63" onerror="this.style.visibility='hidden'"><span><b>Sampul baru di Buku Kisahku!</b><br><span class="jmut">${esc(K.t)} · ${mumN} / ${LST.length} sampul</span></span></div>`
       : !mum ? `<p class="jmut" style="text-align:center">Mumtaz mulai 9 benar. Kamu bisa mencoba soalnya lagi kapan saja untuk mendapat sampulnya.</p>` : ''}
     <section class="ka-ren"><span class="ka-tag g">Renungan · tanpa nilai</span><label for="kaRen"><b>${esc(K.ren)}</b></label>
       <textarea id="kaRen" rows="3" maxlength="400" placeholder="Tulis atau ceritakan ke Ayah atau Ibu…">${esc((R && R.t) || '')}</textarea>
       <span class="jmut">Jawabanmu bisa dibaca Ayah dan Ibu di Ruang Orang Tua.</span>${jbtn(R && R.t ? 'Perbarui renungan' : 'Simpan renungan', 'data-karen', 'green block')}</section>
-    <div class="jrow ka-nav">${mum ? '' : jbtn('Coba soal lagi', 'data-kasoal', 'ghost')}<a class="jb" href="#belajar/ka">Kembali ke rak</a></div></div>`;
+    <div class="jrow ka-nav">${mum ? '' : jbtn('Coba soal lagi', 'data-kasoal', 'ghost')}<a class="jb" href="${kaBack(K.n)}">Kembali ke daftar</a></div>
+    ${kaBridge(K)}</div>`;
 }
 
 /* ---------------- route + events ---------------- */
 function renderKA(a) {
   if (a === 'ka' || a === 'kp' || (a && a.startsWith('kp-'))) return renderKARak();
+  if (a === 'kr') return renderKSeri('kr');
+  if (a === 'kn') return renderKSeri('kn');
+  if (/^k[rn]-\d+$/.test(a)) return renderKAStory(a.slice(0, 2) + ':' + a.slice(3));
   const n = Number(a.slice(3)); return renderKAStory(n);
 }
 document.addEventListener('click', e => {
@@ -249,4 +262,42 @@ document.addEventListener('click', e => {
   if (ds.karen !== undefined) { const v = ($('#kaRen').value || '').trim(); if (!v) { jtoast('Tulis renunganmu dulu ya.'); return; }
     const R = Object.assign({}, jget('ren', {}) || {}); R[KX.n] = { t:v, at:Date.now(), d:todayK() }; jset('ren', R); jvoice('dengkur'); jtoast('Tersimpan. Terima kasih!'); t.textContent = 'Tersimpan. Terima kasih!'; return; }
 });
-addEventListener('hashchange', () => { if (!/^#belajar\/ka-\d+/.test(location.hash) || (KX && location.hash !== '#belajar/ka-' + KX.n)) { kaStop(); if (KX) clearTimeout(KX.tm); KX = null; } if (!location.hash.startsWith('#belajar/ka')) KAPET = 0; });
+addEventListener('hashchange', () => { if (!/^#belajar\/k[arn]-\d+/.test(location.hash) || (KX && location.hash !== kaRoute(KX.n))) { kaStop(); if (KX) clearTimeout(KX.tm); KX = null; } if (!location.hash.startsWith('#belajar/k')) KAPET = 0; });
+
+
+/* ---------------- jlb15: pilih seri, daftar seri, jembatan ---------------- */
+const KSERI = [
+  ['ka', 'Kisah Akhlak', 'Cerita tentang sifat baik sehari-hari, ditemani Jimon.', 'k1_0'],
+  ['kr', 'Kisah Rasulullah', 'Perjalanan hidup Nabi Muhammad saw., disesuaikan dengan usiamu.', ''],
+  ['kn', 'Kisah Para Nabi', 'Kisah para nabi dari zaman ke zaman. Nabi dan Rasul tidak digambar: hanya siluet cahaya.', '']];
+const KNABI = ['Adam', 'Idris', 'Nuh', 'Hud', 'Shalih', 'Ibrahim', 'Luth', 'Ismail', 'Ishaq', 'Ya’qub', 'Yusuf', 'Ayyub', 'Syu’aib', 'Musa', 'Harun', 'Dzulkifli', 'Dawud', 'Sulaiman', 'Ilyas', 'Ilyasa’', 'Yunus', 'Zakaria', 'Yahya', 'Isa'];
+const KTIER = [['4–6 tahun', 4, 6], ['7–9 tahun', 7, 9], ['10–12 tahun', 10, 12], ['13 tahun ke atas', 13, 99]];
+let KTI = null;   // jenjang usia yang dipilih di Kisah Rasulullah
+const kaBridge = K => `<section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a>${kaNext(K) ? `<a class="jb" href="${kaRoute(kaNext(K).n)}">Kisah berikutnya</a>` : ''}</div></section>`;
+function kaNext(K) { const L = kaList(K.n), i = L.findIndex(k => k.n === K.n); return i >= 0 ? L[i + 1] : null; }
+function renderSeriPilih() {
+  KX = null;
+  const A = L2(), cnt = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
+  const nR = typeof KR !== 'undefined' ? KR.length : 0, nN = typeof KN !== 'undefined' ? KN.length : 0;
+  const info = { ka: cnt('ka:') + ' dari 10 selesai', kr: nR ? cnt('kr:') + ' dari ' + nR + ' bab selesai · 4 jenjang usia' : '4 jenjang usia · segera hadir', kn: nN ? cnt('kn:') + ' dari 24 kisah selesai' : '24 kisah · segera hadir' };
+  $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
+    <div class="jrow"><img src="${KA_J0}" alt="Jimon membaca" width="84" height="94" class="jbreathe"><span class="jmsg">Mau dengar kisah apa hari ini? Aku temani!</span></div>
+    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
+    <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
+}
+function renderKSeri(ser) {
+  KX = null;
+  const rasul = ser === 'kr', L = rasul ? (typeof KR !== 'undefined' ? KR : []) : (typeof KN !== 'undefined' ? KN : []), age = Number(PROF && PROF.age) || 9;
+  if (rasul && KTI === null) KTI = Math.max(0, KTIER.findIndex(t => age >= t[1] && age <= t[2]));
+  const rows = rasul ? L.filter(k => !k.ages || k.ages.includes(KTI)) : L;
+  const row = k => { const r = kaRec(k.n), pg = kaProg()[k.n], st = r.mum ? ['Mumtaz ★', 'mum'] : r.done ? ['Selesai · ' + (r.best || 0) + '/10', 'done'] : pg ? ['Hal. ' + pg, 'now'] : ['Baru', 'new'];
+    return `<a class="ka-row" href="${kaRoute(k.n)}"><i style="width:96px;height:54px;border-radius:10px;overflow:hidden;display:block;background:linear-gradient(135deg,#0F1D3D,#2450D6)"><img src="${kaImg(k.n, 1)}" alt="" width="96" height="54" loading="lazy" onerror="this.remove()" style="width:100%;height:100%;object-fit:cover"></i><span class="ka-rt"><b>${esc(k.t)}</b><span class="jmut">8 halaman · 10 soal${k.tema ? ' · ' + esc(k.tema) : ''}</span></span><span class="ka-st ${st[1]}">${st[0]}</span></a>`; };
+  const nabi = () => KNABI.map((nm, i) => { const k = L.find(x => x.n === 'kn:' + (i + 1)); return k ? row(k) : `<div class="ka-row" style="opacity:.5"><i style="width:96px;height:54px;border-radius:10px;background:#DCE1EC;display:block"></i><span class="ka-rt"><b>Nabi ${esc(nm)} a.s.</b><span class="jmut">Kisah ${i + 1} dari 24</span></span><span class="ka-st new">Segera</span></div>`; }).join('');
+  $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
+    <div class="jrow ka-top">${back('#belajar/kisah')}<b>${rasul ? 'Kisah Rasulullah' : 'Kisah Para Nabi'}</b>${jsoundBtn()}</div>
+    <p class="jmut">Nabi dan Rasul tidak digambar. Gambarnya hanya siluet cahaya. Isi diperiksa ustadz.</p>
+    ${rasul ? `<div class="jtick" role="group" aria-label="Jenjang usia">${KTIER.map((t, i) => `<button class="jchip" data-ktier="${i}" aria-pressed="${KTI === i}">${t[0]}</button>`).join('')}</div>` : ''}
+    <div class="ka-list">${rasul ? (rows.length ? rows.map(row).join('') : '<p class="note">Bab untuk jenjang ini segera hadir.</p>') : nabi()}</div>
+    ${rasul && L.length ? `<p class="jmut">Bab peperangan baru muncul mulai 10–12 tahun, difokuskan pada akhlak. Bab lain menyusul.</p>` : ''}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ktier]'); if (!b) return; KTI = Number(b.dataset.ktier); renderKSeri('kr'); });

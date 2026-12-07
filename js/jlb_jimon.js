@@ -76,7 +76,7 @@ const JPAIRS = [
   { k:['game', 'roblox', 'youtube', 'tiktok', 'minecraft', 'hp', 'main hp', 'gadget', 'film', 'kartun'], r:[['Main boleh, sesuai waktu dari Ayah dan Ibu ya. Kumpulkan XP untuk Peti Jumat!']], f:'dengar' },
   { k:['mandi', 'mandikan', 'kotor', 'debu'], r:[['Mandikan aku di Kamar Jimon setelah 1 misi selesai ya!']], f:'senang' },
   { k:['hiasan', 'baju', 'topi', 'syal', 'kacamata', 'mahkota', 'jubah', 'aksesoris'], r:[['Hiasanku terbuka saat levelmu naik. Coba pakaikan di Kamar Jimon!']], f:'tertawa' },
-  { k:['jumat', 'peti', 'waktu main', 'menit main'], r:[['Peti Jumat buka setiap hari Jumat. 10 XP jadi 10 menit main!']], f:'senang' },
+  { k:['jumat', 'peti', 'waktu main', 'menit main'], r:[['Peti Akhir Pekan buka hari Jumat, Sabtu, dan Minggu. 10 XP jadi 10 menit main!']], f:'senang' },
   { k:['sekolah', 'guru', 'pr', 'tugas', 'ulangan'], r:[['Semangat belajarnya! Kerjakan PR dulu, nanti kita main kuis.']], f:'senang' },
   { k:['ayah', 'ibu', 'orang tua'], r:[['Ayah dan Ibu sayang sekali padamu. Sudah bantu mereka hari ini?']], f:'senang' },
   { k:['adik', 'kakak', 'saudara'], r:[['Saudara itu teman terbaik. Main bersama dan saling berbagi ya!']], f:'senang' },

@@ -175,8 +175,39 @@ function renderBelajar() {
   if (!L2()['i:1']) l2put('i:1', e => { e.d = todayK(); });
   const a = ROUTE_ARG;
   if (a === 'roda') return renderRoda();
-  if (a && /^k[ap](-|$)/.test(a)) return jlazy(['kisahdata', 'kisah'], 'belajar', () => renderKA(a.startsWith('kp') ? 'ka' : a));
+  if (a === 'kisah' || (a && /^k[aprn](-|$)/.test(a))) {
+    const mods = ['kisahdata', 'kisah'].concat(a === 'kisah' ? ['kisah_rasul', 'kisah_nabi'] : a.startsWith('kr') ? ['kisah_rasul'] : a.startsWith('kn') ? ['kisah_nabi'] : []);
+    return jlazy(mods, 'belajar', () => a === 'kisah' ? renderSeriPilih() : renderKA(a.startsWith('kp') ? 'ka' : a));
+  }
   if (a && itemById(a)) return renderItem(itemById(a));
+  if (a === 'jalur') return renderJalur();
+  return renderHub();
+}
+/* ---------------- Pintu Belajar (jlb15): four doors + today's suggested order ---------------- */
+function pintuNav(cur) {
+  const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur', '#belajar/jalur'], ['roda', 'Putaran', '#belajar/roda']];
+  return `<nav class="jsub" aria-label="Pintu Belajar"><a href="#belajar" aria-label="Semua pintu">‹</a>${it.map(([k, t, h]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('')}<span class="jmut" style="padding:6px 8px;opacity:.6">Hafalan segera</span></nav>`;
+}
+function renderHub() {
+  LS = null;
+  const tk = todayK(), A = L2(), P = pathItems(), done = P.filter(itemDone).length, cur = curItem(), curOpen = cur && islandState(cur.isl).open;
+  const kdone = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
+  const kisahToday = Object.keys(A).some(k => /^k[arn]:/.test(k) && (A[k].last === tk || A[k].d === tk));
+  const pelToday = !!((dayOf(tk).m || {}).belajar), rodaToday = !!(jget('roda', {}) || {})[tk];
+  const marks = [['Kisah', kisahToday], ['Pelajaran', pelToday], ['Putaran', rodaToday]]; const nxt = marks.findIndex(m => !m[1]);
+  const doors = [
+    ['Kisah', 'cerita_anak', 'baca', '#belajar/kisah', 'Akhlak ' + kdone('ka:') + ' dari 10 selesai', Math.round(kdone('ka:') / 10 * 100), true],
+    ['Jalur Belajar', 'ilmu', '', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100), true],
+    ['Putaran Ilmu', 'roda', '', '#belajar/roda', rodaToday ? 'Sudah diputar hari ini' : 'Putar roda, jawab soalnya', rodaToday ? 100 : 0, true],
+    ['Hafalan Juz 30', 'tilawah', '', '', 'Segera hadir', 0, false]];
+  $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><h1>Belajar</h1><span class="jrow" style="gap:6px"><span class="jpill">${xpTotal()} XP</span>${jsoundBtn()}</span></div>
+    <div class="jrow"><img src="${jimonFace('dengar')}" alt="Jimon" width="72" height="78"><span class="jmsg">Mau belajar apa hari ini? Pilih satu pintu, atau ikuti saranku.</span></div>
+    ${curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjutkan: ${esc(cur.n)}</a>` : ''}
+    <section class="jcard" style="background:var(--jkidcard)"><b>Saran urutan hari ini</b><div class="jrow" style="gap:8px;flex-wrap:wrap">${marks.map((m, i) => `<span class="jpill ${m[1] ? 'gold' : ''}">${m[1] ? '✓' : i === nxt ? '●' : '○'} ${m[0]}</span>`).join('')}</div></section>
+    <h2>Pilih pintu</h2><div class="jgrid2">${doors.map(([n, ic, fb, href, sub, pct, live]) => `<${live ? `a href="${href}"` : 'div'} class="jcard" style="text-decoration:none;color:inherit;background:var(--jkidcard);${live ? '' : 'opacity:.55'}">${jicon(ic, '', fb)}<b>${n}</b><span class="jmut">${sub}</span><div class="jbar"><i style="width:${pct}%"></i></div></${live ? 'a' : 'div'}>`).join('')}</div>
+    <p class="jmut">Habis membaca kisah, kamu bisa lanjut ke pelajaran di Jalur atau memutar Roda Ilmu.</p></div>`;
+}
+function renderJalur() {
   LS = null;
   const P = pathItems(), cur = curItem(), segs = [5, 4, 3, 2, 1], segH = 1200 / 670 * 100;
   let stones = '', marks = '';
@@ -186,7 +217,7 @@ function renderBelajar() {
     const done = itemDone(it), now = cur && cur.id === it.id, st = islandState(isl), open = now && st.open, lock = !done && !open;
     const sz = it.kind === 'boss' ? 84 : now ? 78 : 64, bg = done ? (it.kind === 'step' ? '#0E7C66' : '#F2B705') : open ? '#F2B705' : '#DCE1EC';
     const badge = done && it.kind !== 'step' ? '<em class="jmum">Mumtaz</em>' : done ? '<em class="jok" aria-hidden="true">✓</em>' : '';
-    stones += `<a class="jstone ${it.kind} ${open ? 'now' : lock ? 'lock' : ''}" ${lock ? `data-lwhy="${isl}" href="#belajar"` : `href="#belajar/${it.id}"`} style="left:${x}%;top:calc(${y} * 1vw * var(--mw))" ${open ? 'id="stoneNow"' : ''} aria-label="${esc(it.n)}, ${done ? 'selesai' : open ? 'sekarang' : 'terkunci'}">
+    stones += `<a class="jstone ${it.kind} ${open ? 'now' : lock ? 'lock' : ''}" ${lock ? `data-lwhy="${isl}" href="#belajar/jalur"` : `href="#belajar/${it.id}"`} style="left:${x}%;top:calc(${y} * 1vw * var(--mw))" ${open ? 'id="stoneNow"' : ''} aria-label="${esc(it.n)}, ${done ? 'selesai' : open ? 'sekarang' : 'terkunci'}">
       <i style="width:min(${sz}px,${(sz / 3.9).toFixed(1)}vw);height:min(${sz}px,${(sz / 3.9).toFixed(1)}vw);background:${bg}"><img src="${jimg(it.kind === 'boss' ? 'anak/star_jar.webp' : 'ikon/' + LICON[it.t] + '.webp')}" alt="" loading="lazy">${badge}</i><b>${esc(it.n)}</b></a>`;
     if (it.kind === 'step' && it.l.step === 1) marks += `<span class="junit" style="top:calc(${y + 3} * 1vw * var(--mw));background:${UNITS[it.u][1]}">Unit ${it.u + 1} · ${UNITS[it.u][0]}</span>`;
     if (it.kind === 'boss') { const done5 = bossMum(isl);
@@ -195,12 +226,9 @@ function renderBelajar() {
   });
   const done = P.filter(itemDone).length, today = todayK(), roda = (jget('roda', {}) || {})[today], A = L2(), kaDone = Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length;
   const curOpen = cur && islandState(cur.isl).open;
-  $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><h1>Belajar Seru</h1><span class="jrow" style="gap:6px"><span class="jpill">${done} dari ${P.length}</span>${jsoundBtn()}</span></div>
+  $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('jalur')}<div class="jrow sp" style="padding-top:8px"><h1>Jalur Belajar</h1><span class="jrow" style="gap:6px"><span class="jpill">${done} dari ${P.length}</span>${jsoundBtn()}</span></div>
     <p class="jmut" style="margin:-6px 0 0">Musim baru: 5 pulau, setiap langkah 5 soal, ujian unit dan ujian pulau. Nilai Mumtaz membuka jalan berikutnya.</p>
     ${!cur ? '<p class="note ok">MasyaAllah, semua pulau selesai!</p>' : curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjut: ${esc(cur.n)}</a>` : `<p class="note">${esc(islandState(cur.isl).why)}. Sambil menunggu, ulangi pelajaran yang sudah selesai (+5 XP sekali sehari) atau baca Kisah Akhlak.</p>`}
-    <div class="jgrid2">
-    <a class="jcard" href="#belajar/ka" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('cerita_anak', '', 'baca')}<b>Kisah Akhlak</b><span class="jmut">${kaDone} dari 10 kisah</span></a>
-    <a class="jcard" href="#belajar/roda" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('roda')}<b>Roda Ilmu</b><span class="jmut">${roda ? 'Sudah diputar hari ini' : '1 putaran hari ini'}</span></a></div>
     <section class="jmap" style="--mw:1">${segs.map(s => `<img class="seg" src="${jimg('belajar/peta_' + s + '.webp')}" alt="" loading="${s < 3 ? 'eager' : 'lazy'}" decoding="async" width="670" height="1200">`).join('')}${stones}${marks}</section></div>`;
   fixMapScale();
   const sn = $('#stoneNow'); if (sn) setTimeout(() => sn.scrollIntoView({ block:'center', behavior:'instant' in window ? 'instant' : 'auto' }), 60);
@@ -222,9 +250,9 @@ function ayahBox(k) {
 }
 const qOpts = (q, r, w1, w2) => ({ q, opts:shuffle([r, w1, w2]), r });
 function renderItem(it) {
-  if (!it) { location.hash = '#belajar'; return; }
+  if (!it) { location.hash = '#belajar/jalur'; return; }
   if (!LS || LS.id !== it.id) {
-    if (!itemOpen(it)) { location.hash = '#belajar'; return; }
+    if (!itemOpen(it)) { location.hash = '#belajar/jalur'; return; }
     if (it.kind !== 'step' && triedToday(it.kind === 'exam' ? 'e:u' + (it.u + 1) : 'b:' + (it.isl + 1))) { LS = { id:it.id, blocked:true }; return paintItem(it); }
     const l = it.l, intro = it.kind === 'step' && l.t !== 'kuis';
     LS = { id:it.id, phase:intro ? 'intro' : 'q', qs:itemQs(it), qi:0, pick:null, ok:0, asked:0, wrongs:0, page:0, placed:[], put:{}, checked:false, replay:itemDone(it) };
@@ -237,10 +265,10 @@ function renderItem(it) {
 function paintItem(it) {
   const exam = it.kind !== 'step', l = it.l, color = it.kind === 'boss' ? ISL[it.isl][1] : UNITS[it.u][1];
   const total = LS.qs ? LS.qs.length : 0, pct = LS.phase === 'done' ? 100 : LS.phase === 'intro' ? 8 : Math.round(LS.qi / Math.max(1, total) * 100);
-  const head = `<div class="jrow" style="padding-top:8px">${back('#belajar', 'Tutup')}<div class="jbar" style="flex:1"><i style="width:${LS.blocked ? 0 : pct}%"></i></div>${jsoundBtn()}</div>
+  const head = `<div class="jrow" style="padding-top:8px">${back('#belajar/jalur', 'Tutup')}<div class="jbar" style="flex:1"><i style="width:${LS.blocked ? 0 : pct}%"></i></div>${jsoundBtn()}</div>
     <span class="jmut" style="font-weight:800;color:${color};text-transform:uppercase;letter-spacing:.06em">${it.kind === 'boss' ? 'Ujian pulau · ' + ISL[it.isl][0] : 'Unit ' + (it.u + 1) + ' · ' + esc(UNITS[it.u][0])}${LS.replay && !exam ? ' · ulangan' : ''}</span><h1>${esc(it.n)}</h1>`;
   let body = '';
-  if (LS.blocked) body = `<div class="jcard" style="align-items:center;text-align:center"><img src="${jimg('jimon/suasana/berpikir.webp')}" alt="" width="150" style="width:150px;height:auto"><h2>Ujian ini sudah dicoba hari ini</h2><span class="jmut">Setiap ujian boleh dicoba sekali sehari. Besok kita coba lagi ya, sambil mengulang langkah-langkahnya.</span></div><a class="jb ghost block" href="#belajar">Kembali ke peta</a>`;
+  if (LS.blocked) body = `<div class="jcard" style="align-items:center;text-align:center"><img src="${jimg('jimon/suasana/berpikir.webp')}" alt="" width="150" style="width:150px;height:auto"><h2>Ujian ini sudah dicoba hari ini</h2><span class="jmut">Setiap ujian boleh dicoba sekali sehari. Besok kita coba lagi ya, sambil mengulang langkah-langkahnya.</span></div><a class="jb ghost block" href="#belajar/jalur">Kembali ke peta</a>`;
   else if (LS.phase === 'done') body = exam ? examResultHTML(it) : stepDoneHTML(it);
   else if (LS.phase === 'intro') body = introHTML(it);
   else body = quizHTML(exam);
@@ -293,7 +321,7 @@ function stepDoneHTML(it) {
   return `<div class="jcard" style="align-items:center;text-align:center"><img src="${jimg('jimon/suasana/bangga.webp')}" alt="Jimon bangga" width="160" height="170" class="jwig" style="width:160px;height:auto">
     <h2>${LS.replay ? 'Ulangan selesai!' : 'Langkah selesai!'}</h2><span class="jmut">${LS.wrongs ? 'Ada ' + LS.wrongs + ' jawaban yang diulang. Bagus, kamu terus mencoba!' : 'Semua benar sejak pertama. MasyaAllah!'}</span>
     <img src="${jimg('anak/star_jar.webp')}" alt="" width="70" height="70"><b style="font-size:1.4rem">${LS.gain ? '+' + LS.gain + ' XP' : 'XP ulangan sudah didapat hari ini'}</b></div>
-    ${nextAfter(it)}<a class="jb ghost block" href="#belajar">Kembali ke peta</a>`;
+    ${nextAfter(it)}<a class="jb ghost block" href="#belajar/jalur">Kembali ke peta</a>`;
 }
 function examResultHTML(it) {
   const p = Math.round(LS.ok / LS.qs.length * 100), g = GRADE(p), mum = p >= 90;
@@ -301,7 +329,7 @@ function examResultHTML(it) {
     <h2>${it.kind === 'boss' ? 'Ujian pulau' : 'Ujian unit'}: ${g}</h2><b style="font-size:2rem">${LS.ok} / ${LS.qs.length}</b><span class="jmut">${p}% · Mumtaz mulai 90%</span>
     ${LS.gain ? `<b style="font-size:1.3rem;color:var(--jg)">+${LS.gain} XP</b>` : ''}
     <span>${mum ? (it.kind === 'boss' ? 'Pulau ini selesai! Pulau berikutnya terbuka paling cepat 7 hari setelah pulau ini dibuka.' : 'Jalan berikutnya terbuka.') : 'Belum Mumtaz. Ujian ini bisa dicoba lagi besok. Sambil menunggu, ulangi langkah-langkahnya ya.'}</span></div>
-    ${mum ? nextAfter(it) : ''}<a class="jb ghost block" href="#belajar">Kembali ke peta</a>`;
+    ${mum ? nextAfter(it) : ''}<a class="jb ghost block" href="#belajar/jalur">Kembali ke peta</a>`;
 }
 function finishStep(it) {
   const tk = todayK(), k = 's:' + it.id, e = L2()[k] || {};

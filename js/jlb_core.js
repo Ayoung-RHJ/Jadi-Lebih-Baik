@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb15';
+const JLB_VER = 'jlb15b';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:false };
 const JIMG = 'img/jlb/';
@@ -118,6 +118,24 @@ function petiState(id) {
   const earned = xpTotal(id);
   return { earned, spent, bal:Math.max(0, earned - spent), cap, weekMin, left:Math.max(0, cap - weekMin), reqs, wk };
 }
+
+/* ---- Family Link (jlb15): no automatic link. After a request is approved the parent adds the bonus time by hand;
+   JLB shows the steps and a summary to copy. Marking it done sets r.fl on that request. ---- */
+function flCards(kidIds) {
+  const rows = []; (kidIds || []).forEach(id => Object.entries(pget(id, 'jlb:peti', {}) || {}).forEach(([k, r]) => { if (r && r.st === 'ok' && !r.fl && Date.now() - r.at < 864e5 * 7) rows.push({ id, k, r, n:((PROFILES || []).find(p => p.id === id) || {}).name || 'anak' }); }));
+  if (!rows.length) return '';
+  return `<section class="jcard" style="border:2px solid var(--jy)"><h2>Langkah berikutnya di Family Link</h2><span class="jmut">JLB tidak terhubung ke Family Link, jadi tambahan waktunya diatur manual oleh Ayah atau Ibu.</span>
+    ${rows.map(x => `<div><b>Tambah ${x.r.min} menit hari ini untuk ${esc(x.n)}</b>
+      <ol class="jmut" style="margin:6px 0 6px 18px"><li>Buka aplikasi Family Link di HP Ayah atau Ibu.</li><li>Pilih nama anak, lalu buka pengaturan waktu layar.</li><li>Tambahkan waktu bonus untuk hari ini sebanyak ${x.r.min} menit.</li></ol>
+      <div class="jrow" style="gap:8px;flex-wrap:wrap"><button class="jb ghost" data-flcopy="${x.id}|${x.k}">Salin ringkasan</button><button class="jb" data-flmark="${x.id}|${x.k}">Tandai sudah diatur</button></div>
+      <span class="jmut">Nama menu bisa berbeda di versi Family Link HP-mu.</span></div>`).join('')}</section>`;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-flcopy]'), m = e.target.closest('[data-flmark]'); if (!c && !m) return;
+  const [id, k] = (c || m).dataset[c ? 'flcopy' : 'flmark'].split('|'), R = Object.assign({}, pget(id, 'jlb:peti', {}) || {}); if (!R[k]) return;
+  if (c) { const n = ((PROFILES || []).find(p => p.id === id) || {}).name || 'anak', t = 'JLB: ' + n + ' disetujui ' + R[k].min + ' menit waktu main (' + niceDate(new Date(R[k].at)) + '). Tambahkan ' + R[k].min + ' menit waktu bonus hari ini di Family Link.'; try { navigator.clipboard.writeText(t); jtoast('Ringkasan tersalin'); } catch (x) { jtoast(t); } return; }
+  R[k] = Object.assign({}, R[k], { fl:1 }); pset(id, 'jlb:peti', R); jtoast('Ditandai sudah diatur'); route();
+});
 
 /* ---- Jimon ---- */
 const JACC = {
@@ -255,7 +273,7 @@ function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
   return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
-const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya' };
+const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman' };
 Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
@@ -268,6 +286,7 @@ Object.assign(RENDER, {
   hijriah:() => jlazy(['rekap'], 'hijriah', () => renderHijriah()),
   keluarga:() => jlazy(['rekap'], 'keluarga', () => renderKeluarga()),
   peti:() => jlazy(['kids'], 'peti', () => renderPeti()),
+  riwayat:() => jlazy(['kids'], 'riwayat', () => renderRiwayat()),
   ortu:() => jlazy(['kids', 'soal', 'learn', 'kisahdata'], 'ortu', () => renderOrtu()),
   main:() => jlazy(['kids', 'teman', 'main2'], 'main', () => renderMain()),
   surat:() => jlazy(['kids', 'teman'], 'surat', () => renderSurat()),

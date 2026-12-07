@@ -323,12 +323,13 @@ function petiInbox() {
   const kids = (PROFILES || []).filter(p => p.id !== CUR && kidMode(p.id));
   const rows = [];
   kids.forEach(p => Object.entries(pget(p.id, 'jlb:peti', {}) || {}).forEach(([k, r]) => { if (r && r.st === 'req') rows.push({ p, k, r }); }));
-  if (!rows.length) return '';
+  const fl = typeof flCards === 'function' ? flCards(kids.map(p => p.id)) : '';
+  if (!rows.length) return fl;
   const locked = rows.some(x => !PUNL.has(x.p.id));
-  return `<section class="jcard" style="border:2px solid var(--jy)"><div class="jrow"><img src="${jimg('anak/chest.webp')}" alt="" width="48" height="48"><h2>Permintaan Peti Jumat</h2></div>
+  return `<section class="jcard" style="border:2px solid var(--jy)"><div class="jrow"><img src="${jimg('anak/chest.webp')}" alt="" width="48" height="48"><h2>Permintaan Peti Akhir Pekan</h2></div>
     ${locked ? '<label for="pqPin" class="jmut">Masukkan PIN orang tua, lalu pilih Setujui atau Tolak</label><input id="pqPin" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pqErr" class="jmut" role="alert"></p>' : ''}
-    ${rows.map(x => { const S = petiState(x.p.id); return `<div class="jrow sp" style="flex-wrap:wrap;gap:8px"><span><b>${esc(x.p.name)}</b> minta ${x.r.min} menit main<br><span class="jmut">Sisa pekan ini ${S.left} dari ${S.cap} menit · ${niceDate(new Date(x.r.at))}</span></span>
-      <span class="jrow">${jbtn('Setujui', `data-preq="${x.p.id}|${x.k}|ok"`, 'green')}${jbtn('Tolak', `data-preq="${x.p.id}|${x.k}|no"`, 'ghost')}</span></div>`; }).join('')}</section>`;
+    ${rows.map(x => { const S = petiState(x.p.id); return `<div class="jrow sp" style="flex-wrap:wrap;gap:8px"><span><b>${esc(x.p.name)}</b> minta ${x.r.min} menit main<br><span class="jmut">${niceDate(new Date(x.r.at))} · XP ${S.bal} → ${S.bal - x.r.min} · sisa batas pekan ${S.left} dari ${S.cap} menit</span></span>
+      <span class="jrow">${jbtn('Setujui', `data-preq="${x.p.id}|${x.k}|ok"`, 'green')}${jbtn('Tolak', `data-preq="${x.p.id}|${x.k}|no"`, 'ghost')}</span></div>`; }).join('')}</section>${fl}`;
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-preq]'); if (!b) return;

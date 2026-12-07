@@ -90,7 +90,7 @@ function renderKidHome() {
     <a class="jcard" href="#belajar" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ilmu')}<b>Belajar Seru</b><span class="jmut">Lanjutkan petualangan</span></a>
     <a class="jcard" href="#home" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ninja')}<b>Gerak bersama Jimon</b><span class="jmut">+10 XP tiap sesi</span></a>
     <a class="jcard" href="#jimon" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('telepon')}<b>Ngobrol dengan Jimon</b><span class="jmut">Jimon menunggumu</span></a>
-    <a class="jcard" href="#belajar/ka" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('cerita_anak', '', 'baca')}<b>Kisah Akhlak</b><span class="jmut">${(() => { const A = jget('learn2', {}) || {}; return Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length; })()} dari 10 kisah</span></a>
+    <a class="jcard" href="#belajar/kisah" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('cerita_anak', '', 'baca')}<b>Kisah Akhlak</b><span class="jmut">${(() => { const A = jget('learn2', {}) || {}; return Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length; })()} dari 10 kisah</span></a>
     <a class="jcard" href="#main" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><img class="jic" src="${jimg('jimon/barang/b_bola_benang.webp')}" alt="" width="44" height="44"><b>Main bersama Jimon</b><span class="jmut">${typeof jimonState === 'function' ? jimonState().left + ' kali lagi hari ini' : '3 kali sehari'}</span></a></div>
   <a class="jcard" href="#peti" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center;background:var(--jkidcard)"><img src="${jimg('anak/star_jar.webp')}" alt="" width="70" height="70"><span><h2>Toples bintang: ${pt.bal} XP</h2><span class="jmut">${fri ? 'Hari ini Jumat! Peti Jumat terbuka.' : 'Tukar jadi waktu main di Peti Jumat'}</span></span></a>
   </div>`;
@@ -151,19 +151,52 @@ function checkLevelUp() {   // show the level-up sheet once per new level
   if ((J.seenLv || 1) < L) { const k = Object.keys(JACC).find(x => JACC[x].lv === L); jset('jimon', Object.assign({}, J, { seenLv:L })); KPOP = k || ''; jvoice('c_naik'); }
 }
 
-/* ---------------- Peti Jumat ---------------- */
+/* ---------------- Peti Akhir Pekan (jlb15): terbuka Jumat, Sabtu, Minggu ---------------- */
+const petiOpen = (d = new Date()) => [5, 6, 0].includes(d.getDay());
+let KPK = 60;   // pilihan menit sebelum dikirim
 function renderPeti() {
   if (new Date().getDay() === 5 && KVOICE !== 'jumat' + todayK()) { KVOICE = 'jumat' + todayK(); jvoice('j_jumat'); }
-  const S = petiState(), fri = new Date().getDay() === 5, pend = Object.entries(S.reqs).filter(([, r]) => r && r.st === 'req');
-  const can = Math.min(S.bal, S.left), opts = [10, 20, 30, 60, 90].filter(m => m <= can);
-  $('#v-peti').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#taman')}<h1>Peti Jumat</h1></div>
-    <section class="jcard" style="align-items:center;text-align:center;background:var(--jkidcard)"><img src="${jimg('anak/chest.webp')}" alt="" width="120" height="120"><h2>${S.bal} XP di toples</h2>
-      <span class="jmut">10 XP = 10 menit main · Sisa pekan ini ${S.left} menit dari ${S.cap}</span></section>
-    ${fri ? `<section class="jcard" style="background:var(--jkidcard)"><h2>Tukar jadi waktu main</h2>${opts.length ? `<div class="jtick">${opts.map(m => jbtn(m + ' menit', 'data-kpeti="' + m + '"', 'gold')).join('')}</div><span class="jmut">Ayah atau Ibu akan menyetujui.</span>` : '<p class="jmut">XP atau sisa waktu pekan ini belum cukup.</p>'}</section>`
-      : `<section class="jcard" style="background:var(--jkidcard)"><p>Peti dibuka setiap hari <b>Jumat</b>. Kumpulkan XP dulu ya!</p></section>`}
+  const S = petiState(), open = petiOpen(), pend = Object.entries(S.reqs).filter(([, r]) => r && r.st === 'req'), dow = new Date().getDay();
+  const can = Math.min(S.bal, S.left), opts = [30, 60, 120].filter(m => m <= can).concat([10, 20, 90].filter(m => m <= can && ![30, 60, 120].includes(m))).sort((a, b) => a - b);
+  if (!opts.includes(KPK)) KPK = opts.includes(60) ? 60 : opts[0] || 0;
+  const days = [[5, 'Jumat'], [6, 'Sabtu'], [0, 'Minggu']], order = [5, 6, 0], ix = order.indexOf(dow);
+  const strip = days.map(([d, n], i) => { const now = d === dow, past = open ? i < ix : false; return `<span class="jpill" style="${now ? 'background:#E9C77B;color:#3D2C00' : past ? 'opacity:.55' : ''}">${n}${now ? ' · hari ini' : past ? ' · lewat' : ''}</span>`; }).join('');
+  const after = S.bal - KPK;
+  $('#v-peti').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#taman')}<h1>Peti Akhir Pekan</h1></div>
+    <section class="jcard" style="align-items:center;text-align:center;background:var(--jkidcard)"><img src="${jimg('anak/chest.webp')}" alt="" width="120" height="120" style="opacity:${open ? 1 : .5}"><h2>${open ? 'Peti terbuka hari ini' : 'Peti terbuka Jumat, Sabtu, dan Minggu'}</h2>
+      <div class="jrow" style="gap:6px;flex-wrap:wrap;justify-content:center">${strip}</div><span class="jmut">10 XP = 10 menit · Saldo ${S.bal} XP</span></section>
+    ${open ? `<section class="jcard" style="background:var(--jkidcard)"><h2>Mau pakai berapa?</h2>${opts.length ? `<div class="jtick">${opts.map(m => `<button class="jchip" data-kpick="${m}" aria-pressed="${KPK === m}">${m} mnt</button>`).join('')}</div>
+        <b style="color:#0F1D3D">Kalau ditukar ${KPK} menit: saldo jadi ${after} XP</b>
+        ${jbtn('Minta ' + KPK + ' menit ke Ayah atau Ibu', 'data-kpeti="' + KPK + '"', 'block')}
+        <span class="jmut">Ayah atau Ibu menyetujui dengan PIN. XP ditahan sampai ada keputusan, dan kembali kalau ditolak. Level tidak turun saat XP ditukar.</span>` : '<p class="jmut">XP atau sisa batas pekan ini belum cukup.</p>'}</section>`
+      : `<section class="jcard" style="background:var(--jkidcard)"><p>Peti dibuka hari <b>Jumat, Sabtu, dan Minggu</b>. Kumpulkan XP dulu ya!</p></section>`}
     ${pend.map(([, r]) => `<section class="jcard" style="background:#FFF4D6;color:#3D2C00">Menunggu persetujuan: ${r.min} menit</section>`).join('')}
+    <section class="jcard" style="background:var(--jkidcard)"><b>Batas pekan dari Ayah dan Ibu: ${S.cap / 60} jam</b><span class="jmut">Sudah ditukar pekan ini ${S.weekMin} menit · sisa ${S.left} menit.</span></section>
+    <a class="jcard" href="#riwayat" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><b>Lihat riwayat penukaran ›</b></a>
     <a class="jcard" href="#keluarga" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><b>Lihat Rekap Keluarga pekan ini</b></a></div>`;
 }
+/* ---- Riwayat penukaran ---- */
+let KRF = 'semua';
+const RST = { req:['menunggu', 'Menunggu', '#FFF1D2', '#6B4A00'], ok:['disetujui', 'Disetujui', '#E3F6EF', '#0B6B57'], no:['ditolak', 'Ditolak', '#FBE4E4', '#8A1F1F'] };
+const RDAY = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+function petiRows(id) { return Object.entries(petiState(id).reqs).filter(([, r]) => r && RST[r.st]).sort((a, b) => b[1].at - a[1].at); }
+function petiRowHTML(r) {
+  const s = RST[r.st], d = new Date(r.at), ds = dkey(d) === todayK() ? 'Hari ini' : RDAY[d.getDay()] + ' ' + niceDate(d);
+  const xp = r.st === 'no' ? '0 XP' : '−' + r.min + ' XP', sal = r.b0 !== undefined ? ' · Saldo ' + r.b0 + ' → ' + (r.st === 'no' ? r.b0 : r.b0 - r.min) + ' XP' : '';
+  return `<div class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><b>${esc(ds)}</b><span class="jpill" style="background:${s[2]};color:${s[3]}">${s[1]}</span></div>
+    <div class="jrow sp"><span>${r.min} menit</span><b>${xp}</b></div><span class="jmut">${r.st === 'req' ? 'XP ditahan sampai ada keputusan' : r.st === 'no' ? 'XP dikembalikan' : 'XP dipotong'}${sal.replace(/^ · /, ' · ')}</span></div>`;
+}
+function renderRiwayat() {
+  const S = petiState(), all = petiRows(), ok = all.filter(([, r]) => r.st === 'ok' && r.wk === S.wk).reduce((a, [, r]) => a + r.min, 0), wait = all.filter(([, r]) => r.st === 'req').reduce((a, [, r]) => a + r.min, 0);
+  const rows = all.filter(([, r]) => KRF === 'semua' || RST[r.st][0] === KRF), F = [['semua', 'Semua'], ['menunggu', 'Menunggu'], ['disetujui', 'Disetujui'], ['ditolak', 'Ditolak']];
+  $('#v-riwayat').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#peti')}<h1>Riwayat penukaran</h1></div>
+    <div class="jgrid2"><div class="jcard" style="background:var(--jkidcard);text-align:center"><b style="font-size:1.6rem">${ok}</b><span class="jmut">menit disetujui pekan ini</span></div>
+      <div class="jcard" style="background:var(--jkidcard);text-align:center"><b style="font-size:1.6rem">${wait}</b><span class="jmut">menit menunggu</span></div></div>
+    <div class="jtick" role="group">${F.map(([k2, n]) => `<button class="jchip" data-krf="${k2}" aria-pressed="${KRF === k2}">${n}</button>`).join('')}</div>
+    ${rows.length ? rows.map(([, r]) => petiRowHTML(r)).join('') : '<p class="jmut">Belum ada penukaran di kategori ini.</p>'}
+    <span class="jmut">Level tidak turun. XP yang ditolak kembali ke saldo. Sisa batas pekan ini ${S.left} menit.</span></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-krf]'); if (b) { KRF = b.dataset.krf; renderRiwayat(); } const p = e.target.closest('[data-kpick]'); if (p) { KPK = Number(p.dataset.kpick); renderPeti(); } });
 
 /* ---------------- Untuk Ayah dan Ibu ---------------- */
 let OUNLOCK = false;
@@ -180,6 +213,9 @@ function renderOrtu() {
   el.innerHTML = `<div class="jw"><div class="jrow sp" style="padding-top:8px">${back('#saya')}<h1>Untuk Ayah dan Ibu</h1>${jbtn('Kunci', 'data-olock', 'ghost')}</div>
     <section class="jcard"><h2>Permintaan waktu main</h2>${pend.length ? pend.map(([k, r]) => `<div class="jrow sp"><span>${r.min} menit · ${niceDate(new Date(r.at))}</span><span class="jrow">${jbtn('Setujui', 'data-oreq="' + k + ':ok"', 'green')}${jbtn('Tolak', 'data-oreq="' + k + ':no"', 'ghost')}</span></div>`).join('') : '<p class="jmut">Tidak ada permintaan.</p>'}
       <span class="jmut">Sisa pekan ini ${S.left} dari ${S.cap} menit. Saldo ${S.bal} XP.</span></section>
+    ${typeof flCards === 'function' ? flCards([CUR]) : ''}
+    <section class="jcard"><div class="jrow sp"><h2>Riwayat terakhir</h2><a class="jmut" href="#riwayat">Lihat semua ›</a></div>${petiRows(CUR).slice(0, 3).map(([, r]) => `<div class="jrow sp"><span>${esc(dkey(new Date(r.at)) === todayK() ? 'Hari ini' : niceDate(new Date(r.at)))} · ${r.min} menit</span><b style="color:${RST[r.st][3]}">${RST[r.st][1]}</b></div>`).join('') || '<p class="jmut">Belum ada penukaran.</p>'}</section>
+    <section class="jcard"><h2>Aturan penukaran</h2><div class="jrow sp"><span>Hari penukaran</span><b>Jumat, Sabtu, Minggu</b></div><div class="jrow sp"><span>Batas waktu main per pekan</span><b>${S.cap / 60} jam</b></div><div class="jrow sp"><span>Nilai tukar</span><b>10 XP = 10 menit</b></div></section>
     <a class="jcard" href="#me" style="text-decoration:none;color:inherit"><h2>Profil, sinkron keluarga, PIN</h2><span class="jmut">Masukkan kode keluarga di perangkat ini, ubah profil anak, atau pasang PIN profil.</span></a>
     <section class="jcard"><h2>Tampilan</h2><div class="jtick">${[['anak', 'Anak'], ['dewasa', 'Dewasa']].map(([v, t]) => `<button class="jchip" data-omode="${v}" aria-pressed="${(v === 'anak') === isKidP()}">${t}</button>`).join('')}</div><span class="jmut">Hanya Ayah atau Ibu yang bisa mengganti tampilan anak di bawah 13 tahun.</span></section>
     <section class="jcard"><h2>Batas waktu main per pekan</h2><div class="jtick">${[120, 180, 240, 300, 360].map(m => `<button class="jchip" data-ocap="${m}" aria-pressed="${O.cap === m}">${m / 60} jam</button>`).join('')}</div></section>
@@ -196,7 +232,7 @@ function renderOrtu() {
       ${typeof islandState === 'function' ? ISL.map((x, i) => { const st = islandState(i), ov = (O.isl || {})[i + 1];
         return `<div class="jrow sp" style="flex-wrap:wrap"><span><b>Pulau ${i + 1}</b> · ${x[0].replace('Pulau ', '')}<br><span class="jmut">${st.open ? 'Terbuka' : esc(st.why)}${ov ? ' · diatur orang tua' : ''}</span></span>${i ? `<span class="jrow" style="gap:6px">${jbtn('Buka', 'data-oisl="' + (i + 1) + ':open"', ov && ov.st === 'open' ? 'green' : 'ghost')}${jbtn('Kunci', 'data-oisl="' + (i + 1) + ':lock"', ov && ov.st === 'lock' ? 'navy' : 'ghost')}${ov ? jbtn('Aturan biasa', 'data-oisl="' + (i + 1) + ':auto"', 'ghost') : ''}</span>` : ''}</div>`; }).join('') : ''}</section>
     <section class="jcard"><h2>Renungan Kisah Akhlak</h2>${(() => { const R = jget('ren', {}) || {}, ks = Object.keys(R).filter(k => R[k] && R[k].t).sort((a, b) => R[b].at - R[a].at);
-      return ks.length ? ks.map(k => `<div><b>Kisah ${esc(k)}${typeof KA !== 'undefined' && KA[k - 1] ? ' · ' + esc(KA[k - 1].t) : ''}</b><br><span class="jmut">${niceDate(new Date(R[k].at))}</span><p>${esc(R[k].t)}</p></div>`).join('') : '<p class="jmut">Belum ada renungan yang disimpan.</p>'; })()}
+      return ks.length ? ks.map(k => `<div><b>Kisah ${esc(String(k).replace(/^k[rn]:/, ''))}${(() => { const K = typeof kaFind === 'function' ? kaFind(isNaN(k) ? k : Number(k)) : null; return K ? ' · ' + esc(K.t) : ''; })()}</b><br><span class="jmut">${niceDate(new Date(R[k].at))}</span><p>${esc(R[k].t)}</p></div>`).join('') : '<p class="jmut">Belum ada renungan yang disimpan.</p>'; })()}
       <span class="jmut">Jawaban renungan anak setelah menyelesaikan Kisah Akhlak. Tanpa nilai, untuk bahan ngobrol bersama.</span></section>
     <section class="jcard"><h2>Perasaan anak 14 hari terakhir</h2>${(() => { const R = jget('rasa', {}) || {}, E = { senang:['😊', 'senang'], sedih:['😢', 'sedih'], marah:['😠', 'marah'], takut:['😨', 'takut'], capek:['😴', 'capek'] };
       const days = Array.from({ length:14 }, (_, i) => dkey(jAdd(new Date(), i - 13))), n = days.filter(k => R[k]).length;
@@ -236,7 +272,7 @@ document.addEventListener('click', async e => {
     else if (JACC[k]) { const sl = JACC[k].slot; if (W[sl] === k) delete W[sl]; else { W[sl] = k; tidur = false; jvoice('j_hiasan'); } }
     jset('jimon', Object.assign({}, J, { wear:W, tidur })); KPOP = null; return renderKamar(); }
   if (ds.kpop !== undefined && (e.target === t || t.tagName === 'BUTTON')) { KPOP = null; return renderKamar(); }
-  if (ds.kpeti) { const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:Number(ds.kpeti), st:'req', at:Date.now() }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); return renderPeti(); }
+  if (ds.kpeti) { if (!petiOpen()) { jtoast('Peti terbuka Jumat, Sabtu, dan Minggu.'); return; } const S0 = petiState(), m = Number(ds.kpeti); if (m > Math.min(S0.bal, S0.left)) { jtoast('XP atau sisa batas pekan belum cukup.'); return renderPeti(); } const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:m, st:'req', at:Date.now(), b0:S0.bal }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); return renderPeti(); }
   if (ds.oopen !== undefined) { const pin = ($('#oPin').value || '').trim(), O = ortu(); if (!/^\d{4}$/.test(pin)) { $('#oErr').textContent = 'PIN harus 4 angka.'; return; }
     const h = await ortuHash(pin); if (!O.pin) { setOrtu({ pin:h }); OUNLOCK = true; } else if (h === O.pin) OUNLOCK = true; else { $('#oErr').textContent = 'PIN salah.'; return; } return renderOrtu(); }
   if (ds.olock !== undefined) { OUNLOCK = false; return renderOrtu(); }
