@@ -47,8 +47,10 @@ const kaTTS = () => 'speechSynthesis' in window;
 
 /* ---- Jimon kecil di samping teks ---- */
 function kaJimon(img, say, src, cls = '') {
+  if (!isKidP()) return `<div class="ka-jim ${cls}"><div class="ka-bub">${say}${src ? `<span class="jsrc">${esc(src)}</span>` : ''}</div></div>`;
   return `<div class="ka-jim ${cls}"><img src="${img}" alt="Jimon" class="jbreathe" width="92" height="104"><div class="ka-bub">${say}${src ? `<span class="jsrc">${esc(src)}</span>` : ''}</div></div>`;
 }
+const kaJimonR = (...a) => isKidP() ? kaJimon(...a) : '';
 const kaPoseFor = line => /\?$/.test(line) ? jimg('jimon/suasana/berpikir.webp') : /MasyaAllah|Hebat|Keren|hebat|keren|!$/.test(line) ? jimg('jimon/pose/p_lompat.webp') : jimonFace('senang');
 
 /* ---------------- Rak dan Buku Kisahku ---------------- */
@@ -104,8 +106,8 @@ function paintKAPage() {
     jim = pk === undefined && !tried.length ? kaJimon(jimg('jimon/suasana/berpikir.webp'), 'Hmm… kalau kamu jadi tokohnya, apa yang kamu lakukan?')
       : solved ? kaJimon(jimg('jimon/pose/p_lompat.webp'), 'MasyaAllah, pilihan yang baik! Ayo lihat apa yang terjadi!', '', 'ka-hop')
       : kaJimon(jimonFace('peduli'), esc(C.nudge), C.nd ? 'dalil: ' + C.nd : '');
-  } else if (KX.heard[i] && P.j) jim = kaJimon(kaPoseFor(P.j), esc(P.j), P.jd ? 'dalil: ' + P.jd : '', 'ka-rise');
-  else jim = kaJimon(KA_J0, KX.reading ? 'Aku ikut mendengarkan…' : i === 0 ? 'Tekan Bacakan, aku ikut dengar ceritanya!' : 'Lanjut! Kita baca halaman ini bersama.');
+  } else if (KX.heard[i] && P.j) jim = kaJimonR(kaPoseFor(P.j), esc(P.j), P.jd ? 'dalil: ' + P.jd : '', 'ka-rise');
+  else jim = kaJimonR(KA_J0, KX.reading ? 'Aku ikut mendengarkan…' : i === 0 ? 'Tekan Bacakan, aku ikut dengar ceritanya!' : 'Lanjut! Kita baca halaman ini bersama.');
   const choice = C ? `<span class="ka-tag">Kamu yang memilih!</span><h2>${esc(C.q)}</h2>
     <div class="ka-opts">${KX.order[i].map(j => { const ok = solved && j === C.best, no = tried.includes(j);
       return `<button data-kach="${j}" class="${ok ? 'ok' : no ? 'no' : ''}" ${solved || no ? 'disabled' : ''} aria-pressed="${ok}">${esc(C.o[j])}</button>`; }).join('')}</div>` : '';
@@ -138,7 +140,7 @@ function paintKAPesan() {
   };
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${kaHead('Setelah hal. 8')}
     <section class="ka-pesan"><img src="${KA_J0}" alt="" class="ka-pj jbreathe" width="96" height="108"><span class="ka-tag">Pesan dari kisah ini</span>${K.pesan.map(card).join('')}
-      ${kaJimon(jimonFace('senang'), esc(K.jp))}</section>
+      ${kaJimonR(jimonFace('senang'), esc(K.jp))}</section>
     ${kaTTS() ? `<button class="jb gold block" data-kapread aria-pressed="${!!KX.reading}">${KX.reading ? 'Berhenti' : 'Bacakan maknanya'}</button>` : ''}
     <p class="jmut">Bacakan hanya membaca makna dalam bahasa Indonesia. Teks Arab tidak dibacakan suara HP; ayat punya tombol rekaman Syaikh Alafasy, hadits tanpa audio.</p>
     <div class="jrow ka-nav">${jbtn('Kembali ke cerita', 'data-kaback', 'ghost')}${jbtn('Lanjut ke soal', 'data-kasoal')}</div></div>`;
@@ -279,16 +281,17 @@ function renderSeriPilih() {
   KX = null;
   const A = L2(), cnt = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
   const nR = typeof KR !== 'undefined' ? KR.length : 0, nN = typeof KN !== 'undefined' ? KN.length : 0;
-  const info = { ka: cnt('ka:') + ' dari 10 selesai', kr: nR ? cnt('kr:') + ' dari ' + nR + ' bab selesai · 4 jenjang usia' : '4 jenjang usia · segera hadir', kn: nN ? cnt('kn:') + ' dari 24 kisah selesai' : '24 kisah · segera hadir' };
+  const info = { ka: cnt('ka:') + ' dari 10 selesai', kr: nR ? cnt('kr:') + ' dari ' + nR + ' bab selesai' + (isKidP() ? ' · 4 jenjang usia' : '') : '4 jenjang usia · segera hadir', kn: nN ? cnt('kn:') + ' dari 24 kisah selesai' : '24 kisah · segera hadir' };
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
-    <div class="jrow"><img src="${KA_J0}" alt="Jimon membaca" width="84" height="94" class="jbreathe"><span class="jmsg">Mau dengar kisah apa hari ini? Aku temani!</span></div>
-    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy" onerror="this.style.visibility='hidden'">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
+    ${isKidP() ? `<div class="jrow"><img src="${KA_J0}" alt="Jimon membaca" width="84" height="94" class="jbreathe"><span class="jmsg">Mau dengar kisah apa hari ini? Aku temani!</span></div>` : ''}
+    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.filter(x => isKidP() || x[0] !== 'ka').map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy" onerror="this.style.visibility='hidden'">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
     <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
 }
 function renderKSeri(ser) {
   KX = null;
   const rasul = ser === 'kr', L = rasul ? (typeof KR !== 'undefined' ? KR : []) : (typeof KN !== 'undefined' ? KN : []), age = Number(PROF && PROF.age) || 9;
-  if (rasul && KTI === null) KTI = Math.max(0, KTIER.findIndex(t => age >= t[1] && age <= t[2]));
+  if (rasul && !isKidP()) KTI = 3;
+  else if (rasul && KTI === null) KTI = Math.max(0, KTIER.findIndex(t => age >= t[1] && age <= t[2]));
   const rows = rasul ? L.filter(k => !k.ages || k.ages.includes(KTI)) : L;
   const row = k => { const r = kaRec(k.n), pg = kaProg()[k.n], st = r.mum ? ['Mumtaz ★', 'mum'] : r.done ? ['Selesai · ' + (r.best || 0) + '/10', 'done'] : pg ? ['Hal. ' + pg, 'now'] : ['Baru', 'new'];
     return `<a class="ka-row" href="${kaRoute(k.n)}"><i style="width:96px;height:54px;border-radius:10px;overflow:hidden;display:block;background:linear-gradient(135deg,#0F1D3D,#2450D6)"><img src="${kaImg(k.n, 1)}" alt="" width="96" height="54" loading="lazy" onerror="this.remove()" style="width:100%;height:100%;object-fit:cover"></i><span class="ka-rt"><b>${esc(k.t)}</b><span class="jmut">8 halaman · 10 soal${k.tema ? ' · ' + esc(k.tema) : ''}</span></span><span class="ka-st ${st[1]}">${st[0]}</span></a>`; };
@@ -296,7 +299,7 @@ function renderKSeri(ser) {
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
     <div class="jrow ka-top">${back('#belajar/kisah')}<b>${rasul ? 'Kisah Rasulullah' : 'Kisah Para Nabi'}</b>${jsoundBtn()}</div>
     <p class="jmut">Nabi dan Rasul tidak digambar. Gambarnya hanya siluet cahaya. Isi diperiksa ustadz.</p>
-    ${rasul ? `<div class="jtick" role="group" aria-label="Jenjang usia">${KTIER.map((t, i) => `<button class="jchip" data-ktier="${i}" aria-pressed="${KTI === i}">${t[0]}</button>`).join('')}</div>` : ''}
+    ${rasul && isKidP() ? `<div class="jtick" role="group" aria-label="Jenjang usia">${KTIER.map((t, i) => `<button class="jchip" data-ktier="${i}" aria-pressed="${KTI === i}">${t[0]}</button>`).join('')}</div>` : ''}
     <div class="ka-list">${rasul ? (rows.length ? rows.map(row).join('') : '<p class="note">Bab untuk jenjang ini segera hadir.</p>') : nabi()}</div>
     ${rasul && L.length ? `<p class="jmut">Bab peperangan baru muncul mulai 10–12 tahun, difokuskan pada akhlak. Bab lain menyusul.</p>` : ''}</div>`;
 }

@@ -9,6 +9,7 @@
 let JZ = null, HX = null;
 const HF_RV = [1, 3, 7, 14];
 const HF_PH = [['dengar', 'Dengar'], ['ikuti', 'Ikuti'], ['tutup', 'Tutup teks'], ['setor', 'Setor']];
+const hfAdult = () => !isKidP();
 const hfLoad = () => JZ ? Promise.resolve(JZ) : fetch('js/jlb_juz30.json?v=' + JLB_VER).then(r => r.json()).then(j => (JZ = j));
 const hfRec = s => L2()['h:' + s] || {};
 const hfSur = s => JZ.find(x => x.s === s);
@@ -32,7 +33,7 @@ function renderHafalan(a) {
   hfPaint();
 }
 
-function hfSay(t) { return `<div class="jrow"><img src="${jimonFace('senang')}" alt="Jimon" width="56" height="62"><span class="jmsg">${t}</span></div>`; }
+function hfSay(t) { if (!isKidP()) return ''; return `<div class="jrow"><img src="${jimonFace('senang')}" alt="Jimon" width="56" height="62"><span class="jmsg">${t}</span></div>`; }
 
 function hfPeta() {
   const O = hfOrder(), done = hfDone(), due = O.filter(x => hfDue(x.s));
@@ -123,6 +124,7 @@ function hfSetor(S) {
   const r = hfRec(S.s);
   if (r.ok) return `${hfSay('Surat ini sudah hafal. MasyaAllah! Ulang lagi supaya tidak lupa.')}
     <section class="jcard"><b>Murajaah</b><p class="jmut">${hfDue(S.s) ? 'Sudah waktunya diulang hari ini.' : 'Ulang kapan saja kamu mau.'}</p>${jbtn('Mulai murajaah', 'data-hfrv="' + S.s + '"', 'gold block')}</section>`;
+  if (!isKidP()) return `<section class="jcard"><b>Setor hafalan</b><p class="jmut">Bacakan seluruh surat ${esc(S.n)} dari ingatan tanpa melihat teks. Jika sudah lancar, catat sebagai hafal. XP didapat sekali: +10.</p>${jbtn('Saya sudah hafal', 'data-hfok', 'navy block')}</section><p class="jmut">Belum yakin? Kembali ke tahap Tutup teks dan ulangi dulu.</p>`;
   return `${hfSay('Kalau sudah hafal, bacakan dari ingatan kepada Ayah atau Ibu.')}
     <section class="jcard"><b>Setor hafalan</b>
       <p class="jmut">Bacakan seluruh surat ${esc(S.n)} tanpa melihat teks. Ayah atau Ibu menyimak, lalu memasukkan PIN untuk menyetujui. XP didapat sekali: +10.</p>
@@ -146,21 +148,24 @@ function hfRvStart(s) {
 }
 
 function hfSave(S, upto) { l2put('h:' + S.s, x => { x.pr = Math.max(x.pr || 0, upto); }); }
-function hfSayJimon() { if (typeof jbuddyReact === 'function') jbuddyReact('kisah', 2200); }
+function hfSayJimon() { if (isKidP() && typeof jbuddyReact === 'function') jbuddyReact('kisah', 2200); }
 
 async function hfApprove() {
-  const S = hfSur(HX.s), pin = ($('#hfPin') && $('#hfPin').value || '').trim();
-  if (!/^\d{4}$/.test(pin)) { HX.err = 'PIN harus 4 angka.'; return hfPaint(); }
-  if (typeof ortu !== 'function' || typeof ortuHash !== 'function') { HX.err = 'Muat ulang halaman, lalu coba lagi.'; return hfPaint(); }
-  const O = ortu();
-  if (!O.pin) { HX.err = 'PIN orang tua belum dibuat. Buat dulu di Saya, Untuk Ayah dan Ibu.'; return hfPaint(); }
-  const h = await ortuHash(pin);
-  if (h !== O.pin) { HX.err = 'PIN salah.'; return hfPaint(); }
+  const S = hfSur(HX.s);
+  if (isKidP()) {
+    const pin = ($('#hfPin') && $('#hfPin').value || '').trim();
+    if (!/^\d{4}$/.test(pin)) { HX.err = 'PIN harus 4 angka.'; return hfPaint(); }
+    if (typeof ortu !== 'function' || typeof ortuHash !== 'function') { HX.err = 'Muat ulang halaman, lalu coba lagi.'; return hfPaint(); }
+    const O = ortu();
+    if (!O.pin) { HX.err = 'PIN orang tua belum dibuat. Buat dulu di Saya, Untuk Ayah dan Ibu.'; return hfPaint(); }
+    const h = await ortuHash(pin);
+    if (h !== O.pin) { HX.err = 'PIN salah.'; return hfPaint(); }
+  }
   let first = false;
   l2put('h:' + S.s, x => { if (!x.ok) { x.ok = 1; x.d = todayK(); x.rv = 0; x.xp = (x.xp || 0) + 10; first = true; } });
   HX.ask = false; HX.err = '';
   hfSayJimon(); jvoice('b_mumtaz'); if (typeof bell !== 'undefined' && bell) ding();
-  jtoast(first ? 'MasyaAllah! Surat ' + S.n + ' hafal. +10 XP' : 'Sudah tercatat hafal.');
+  jtoast(first ? (isKidP() ? 'MasyaAllah! Surat ' : 'Alhamdulillah. Surat ') + S.n + ' hafal. +10 XP' : 'Sudah tercatat hafal.');
   hfPaint();
 }
 

@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb18';
+const JLB_VER = 'jlb19';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:false };
 const JIMG = 'img/jlb/';
@@ -186,7 +186,7 @@ function jaudio(id) { let a = JACACHE[id]; if (!a) { a = JACACHE[id] = new Audio
 function jpreload(ids) { if (jsoundOn()) ids.forEach(id => { try { jaudio(id).load(); } catch (e) {} }); }
 function jvoice(id, then) {   // then() always runs: after the clip, or soon when sound is off or the clip cannot play
   const later = () => { if (then) setTimeout(then, 900); };
-  if (!id || !jsoundOn()) return later();
+  if (!id || !jsoundOn() || !isKidP()) return later();
   try { if (JAU) { JAU.onended = null; JAU.pause(); } const a = JAU = jaudio(id); a.currentTime = 0;
     a.onended = () => { if (JAU === a) JAU = null; if (then) then(); }; a.play().catch(() => { if (JAU === a) { JAU = null; a.onended = null; later(); } }); } catch (e) { later(); }
 }
@@ -271,7 +271,7 @@ function jlazy(mods, view, fn) {
 /* ---- tabs and routes ---- */
 function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
-  return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
+  return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['belajar', tt('Learn','Belajar'), 'book'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
 const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman' };
 Object.assign(RENDER, {

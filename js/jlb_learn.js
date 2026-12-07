@@ -173,7 +173,9 @@ let LS = null, AYAT_L = null;
 function renderBelajar() {
   if (!AYAT_L) loadAyatL();
   if (!L2()['i:1']) l2put('i:1', e => { e.d = todayK(); });
-  const a = ROUTE_ARG;
+  const a = ROUTE_ARG, ad = !isKidP();
+  if (ad && (a === 'roda' || /^k[ap](-|$)/.test(a || ''))) { location.hash = '#belajar'; return; }
+  if (ad && !a) return renderHubAdult();
   if (a === 'roda') return renderRoda();
   if (a === 'hafalan' || /^hf-\d+$/.test(a || '')) return jlazy(['hafalan', 'kids'], 'belajar', () => renderHafalan(a));
   if (a === 'kisah' || (a && /^k[aprn](-|$)/.test(a))) {
@@ -186,10 +188,24 @@ function renderBelajar() {
 }
 /* ---------------- Pintu Belajar (jlb15): four doors + today's suggested order ---------------- */
 function pintuNav(cur) {
-  const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur', '#belajar/jalur'], ['roda', 'Putaran', '#belajar/roda']];
-  return `<nav class="jsub" aria-label="Pintu Belajar"><a href="#belajar" aria-label="Semua pintu">‹</a>${it.map(([k, t, h]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('')}<span class="jmut" style="padding:6px 8px;opacity:.6">Hafalan segera</span></nav>`;
+  const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur', '#belajar/jalur'], ['roda', 'Putaran', '#belajar/roda']].filter(x => x[0] !== 'roda' || isKidP());
+  return `<nav class="jsub" aria-label="Pintu Belajar"><a href="#belajar" aria-label="Semua pintu">‹</a>${it.map(([k, t, h]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('')}<a href="#belajar/hafalan" ${cur === 'hafalan' ? 'aria-current="page"' : ''}>Hafalan</a></nav>`;
 }
 const hafDone = () => Object.keys(L2()).filter(k => /^h:\d+$/.test(k) && L2()[k].ok).length;
+/* Tab Belajar untuk Dewasa (jlb18): tiga kartu, tanpa Jimon dan tanpa Roda Ilmu */
+function renderHubAdult() {
+  LS = null;
+  const A = L2(), P = pathItems(), done = P.filter(itemDone).length, kd = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
+  const nk = kd('kr:') + kd('kn:'), nAll = (typeof KR !== 'undefined' ? KR.length : 25) + 24;
+  const card = (t, d, href, sub, pct) => `<a class="jcard" href="${href}" style="text-decoration:none;color:inherit;gap:6px"><b>${t}</b><span class="jmut">${d}</span><div class="jbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="jmut">${sub}</span></a>`;
+  const cur = curItem(), curOpen = cur && islandState(cur.isl).open;
+  $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><h1>${tt('Learn', 'Belajar')}</h1><span class="jpill">${xpTotal()} XP</span></div>
+    <p class="jmut" style="margin:0">Kisah, hafalan, dan pelajaran untuk Ayah dan Ibu.</p>
+    ${curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjutkan: ${esc(cur.n)}</a>` : ''}
+    ${card('Kisah', 'Rasulullah dan para nabi, jenjang 13 tahun ke atas.', '#belajar/kisah', nk + ' dari ' + nAll + ' selesai', Math.round(nk / nAll * 100))}
+    ${card('Hafalan Juz 30', '37 surat, mulai dari An-Nas.', '#belajar/hafalan', hafDone() + ' dari 37 surat hafal', Math.round(hafDone() / 37 * 100))}
+    ${card('Jalur pelajaran', 'Langkah belajar bertahap.', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100))}</div>`;
+}
 function renderHub() {
   LS = null;
   const tk = todayK(), A = L2(), P = pathItems(), done = P.filter(itemDone).length, cur = curItem(), curOpen = cur && islandState(cur.isl).open;
