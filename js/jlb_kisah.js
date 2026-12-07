@@ -148,9 +148,18 @@ function paintKAPesan() {
 
 /* ---------------- Soal ---------------- */
 const KA_TY = { pg:'Pilihan ganda', bs:'Benar atau salah?', ur:'Urutkan kejadian', sb:'Siapa yang berkata?', sa:'Sebab dan akibat', pt:'Perasaan tokoh', kb:'Kata baru', dl:'Dalil yang cocok' };
-const KA_FACE = { senang:'M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2', sedih:'M8 16.5c1-1.5 2.4-2.2 4-2.2s3 .7 4 2.2', takut:'', marah:'M8 16h8', datar:'M8.5 15.5h7' };
+const KA_FACE = { senang:'M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2', sedih:'M8 16.5c1-1.5 2.4-2.2 4-2.2s3 .7 4 2.2', takut:'', marah:'M8 16h8', datar:'M8.5 15.5h7', tenang:'M9 15c.9.7 1.9 1 3 1s2.1-.3 3-1' };
+const KA_FACE_RX = [
+  ['senang', /senang|bangga|lega|gembira|bahagia|syukur|terima kasih|puas|cerah|tertarik|kagum|takjub|haru|sayang|lembut|penyayang/],
+  ['sedih', /sedih|kecewa|malu|menangis|menyesal/],
+  ['takut', /takut|cemas|khawatir|gemetar|gelisah|bingung/],
+  ['marah', /marah|benci|kasar|mengeluh/],
+  ['tenang', /tenang|sabar|tenteram|aman|sungguh|bersandar|memaafkan|menguatkan/]
+];
 function kaFace(label) {
-  const l = label.toLowerCase(), k = /senang|bangga|lega|gembira/.test(l) ? 'senang' : /sedih|kecewa|malu/.test(l) ? 'sedih' : /takut/.test(l) ? 'takut' : /marah/.test(l) ? 'marah' : 'datar';
+  const l = label.toLowerCase();
+  let k = 'datar', at = 1e9;
+  KA_FACE_RX.forEach(([n, r]) => { const m = r.exec(l); if (m && m.index < at) { at = m.index; k = n; } });
   return `<svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10.5" r=".9" fill="currentColor"/><circle cx="15" cy="10.5" r=".9" fill="currentColor"/>${k === 'takut' ? '<ellipse cx="12" cy="15.5" rx="2" ry="2.4"/>' : `<path d="${KA_FACE[k]}"/>`}${k === 'marah' ? '<path d="M7 8.5l3 1.2M17 8.5l-3 1.2"/>' : ''}</svg>`;
 }
 function kaStartSoal() {
