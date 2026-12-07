@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb22';
+const JLB_VER = 'jlb23';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -134,7 +134,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-flcopy]'), m = e.target.closest('[data-flmark]'); if (!c && !m) return;
   const [id, k] = (c || m).dataset[c ? 'flcopy' : 'flmark'].split('|'), R = Object.assign({}, pget(id, 'jlb:peti', {}) || {}); if (!R[k]) return;
   if (c) { const n = ((PROFILES || []).find(p => p.id === id) || {}).name || 'anak', t = 'JLB: ' + n + ' disetujui ' + R[k].min + ' menit waktu main (' + niceDate(new Date(R[k].at)) + '). Tambahkan ' + R[k].min + ' menit waktu bonus hari ini di Family Link.'; try { navigator.clipboard.writeText(t); jtoast('Ringkasan tersalin'); } catch (x) { jtoast(t); } return; }
-  R[k] = Object.assign({}, R[k], { fl:1 }); pset(id, 'jlb:peti', R); jtoast('Ditandai sudah diatur'); route();
+  R[k] = Object.assign({}, R[k], { fl:Date.now() }); pset(id, 'jlb:peti', R); if (typeof syncSoon === 'function') syncSoon(1500); jtoast('Ditandai sudah diatur'); route();
 });
 
 /* ---- Jimon ---- */
@@ -316,7 +316,8 @@ function jlbMerge(k, local, remote) {
   if (!/^p:[^:]+:jlb:(day|learn|learn2|peti|roda|jalan|ren|rasa)$/.test(k)) return undefined;
   if (!local || !remote || typeof local !== 'object' || typeof remote !== 'object') return undefined;
   const m = Object.assign({}, local);
-  Object.keys(remote).forEach(d => { const a = m[d], b = remote[d]; if (!a || ((b && b.at) || 0) >= ((a && a.at) || 0)) m[d] = b; });
+  const st = x => Math.max((x && x.at) || 0, (x && x.fl) || 0);   // a later 'fl' mark (Family Link done) must beat the older copy with the same 'at'
+  Object.keys(remote).forEach(d => { const a = m[d], b = remote[d]; if (!a || st(b) >= st(a)) m[d] = b; });
   return m;
 }
 
