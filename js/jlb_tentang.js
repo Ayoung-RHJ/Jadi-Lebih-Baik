@@ -4,11 +4,11 @@
    Pop-up Jumat aktif hanya bila DONASI.aktif = true di js/jlb_core.js (sekarang false).
    ========================================================= */
 const TENTANG_CFG = {
-  pt: '',                    // nama PT pengelola dan penerima donasi, mis. 'PT Contoh Nama'
-  wa: '',                    // nomor WhatsApp, mis. '6281234567890' (tanpa + dan spasi)
-  email: '',                 // mis. 'halo@contoh.id'
+  pt: 'PT Wahana Insan Raharja',                    // nama PT pengelola dan penerima donasi, mis. 'PT Contoh Nama'
+  wa: '628118121742',                    // nomor WhatsApp, mis. '6281234567890' (tanpa + dan spasi)
+  email: 'septian.raharja@usewirtix.com',                 // mis. 'halo@contoh.id'
   ig: '',                    // nama akun Instagram tanpa @
-  qris: '',                  // jalur gambar QRIS, mis. 'img/jlb/donasi/qris.webp'
+  qris: 'img/jlb/donasi/qris.webp',                  // jalur gambar QRIS, mis. 'img/jlb/donasi/qris.webp'
   laporan: []                // mis. [{ m:'Desember 2026', t:'Rp 500.000', d:'Untuk biaya server dan domain.' }]
 };
 const DONASI_PAKAI = ['Biaya server dan domain', 'Pembuatan kisah, suara, dan gambar baru', 'Pemeriksaan isi oleh ustadz'];
@@ -37,7 +37,7 @@ function renderDonasi() {
   $('#v-donasi').innerHTML = `<div class="jw"><nav class="jsub"><a href="#tentang">‹ Tentang dan kontak</a></nav>
     <section class="jcard"><h1>Donasi dakwah digital</h1><b>Ikut menebar kebaikan lewat JLB</b>
       <p>JLB dibuat gratis agar setiap keluarga bisa belajar dan bertumbuh bersama. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup, supaya kebaikannya sampai ke lebih banyak keluarga. Tidak ada kewajiban, dan berapa pun nilainya berarti.</p>
-      <p class="jmut">“Sedekah tidak mengurangi harta.” (HR. Muslim) · redaksi diperiksa ustadz sebelum rilis</p></section>
+      <p class="jmut">“Sedekah tidak akan mengurangi harta.” (HR. Muslim) · sudah diperiksa ustadz</p></section>
     <section class="jcard" style="text-align:center">${C.qris
       ? `<span class="jmut">Scan dengan dompet digital atau m-banking</span><img src="${tEsc(C.qris)}" alt="QRIS" style="width:min(260px,80%);margin:8px auto;background:#fff;padding:8px;border-radius:12px">
          ${C.pt ? `<b>${tEsc(C.pt)}</b>` : ''}<span class="jmut">Nominal bebas · ditentukan saat scan</span>
@@ -67,7 +67,7 @@ function donasiCek() {
   el.innerHTML = `<div role="dialog" aria-modal="true" style="text-align:center"><h1>Ikut menebar kebaikan lewat JLB</h1>
     <p>${kid ? 'Kata Rasulullah: siapa yang menunjukkan kebaikan, pahalanya seperti orang yang mengerjakannya. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup, supaya kebaikannya sampai ke lebih banyak keluarga. Tidak ada hadiah atau XP, cukup doa kebaikan.'
       : 'JLB dibuat gratis agar setiap keluarga bisa belajar dan bertumbuh bersama. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup. Tidak ada kewajiban, dan berapa pun nilainya berarti.'}</p>
-    <p class="jmut">${kid ? 'HR. Muslim · menunggu pemeriksaan ustadz' : 'Sedekah tidak akan mengurangi harta (HR. Muslim) · diperiksa ustadz sebelum rilis'}</p>
+    <p class="jmut">${kid ? 'HR. Muslim · sudah diperiksa ustadz' : 'Sedekah tidak akan mengurangi harta (HR. Muslim) · sudah diperiksa ustadz'}</p>
     <button class="jb navy block" data-donasi="go">Lihat QRIS</button><button class="jb ghost block" data-donasi="x">${kid ? 'Nanti ya' : 'Nanti saja'}</button>
     <span class="jmut">Muncul sekali tiap Jumat. Selalu ada di Saya → Tentang dan kontak.</span></div>`;
   document.body.appendChild(el);
