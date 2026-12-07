@@ -162,6 +162,10 @@ All punch, defence, exercise and warm-up pictures are in. The rear hook photos w
 - Sign-up asks only name and age (4–90). Under 13 gets the kids view by itself; an optional family code can be typed on the same screen. The new profile has `pend:1`.
 - **Gate**: while `PROF.pend` is set, Latihan screens (`home`, `plan`, `workouts`, `progress`) show `renderGate` in `ui.js`. "Mulai cek awal" opens the old check-up wizard from step 2; finishing it deletes `pend`. People created before jlb15 have no `pend`, so they never see the gate.
 - Puasa: the fasting card is gone from the Latihan home; the fasting tip on the today card only shows once fasting was logged in Misi.
+- **jlb15b (batches 3 and 4).** Belajar is now the *Pintu Belajar* hub (`renderHub` in `jlb_learn.js`): doors Kisah, Jalur Belajar, Putaran Ilmu, Hafalan (disabled until batch 7). The old map moved to `#belajar/jalur`.
+- Kisah series: `#belajar/kisah` picks the series; `ka` = Akhlak (old), `kr` = Rasulullah (age tiers via `ages`), `kn` = Para Nabi (24 names in `KNABI`). One reader (`jlb_kisah.js`) serves all three; Rasulullah/Nabi ids are strings `kr:<bab>` / `kn:<n>` with data in `js/jlb_kisah_rasul.js` (`KR`) and `js/jlb_kisah_nabi.js` (`KN`), both empty until batches 5 and 6. Pictures: `img/jlb/kisah/<img>_p1..p8.webp`.
+- Peti Akhir Pekan: open Friday, Saturday, Sunday (`petiOpen`), shows saldo before and after, new `#riwayat`, Family Link steps (`flCards` in `jlb_core.js`, no automatic link). Requests keep the balance before in `b0`.
+- Version string is now `jlb15b` so phones that cached the first jlb15 files fetch the new ones.
 - Tentang/Donasi pages are routes `tentang` and `donasi`; entry is a card in Saya (adult and kids).
 
 ## jlb14 (Main bersama Musim 2)
