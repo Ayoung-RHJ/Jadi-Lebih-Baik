@@ -81,11 +81,67 @@ const JOINTS = [['shoulder',['Shoulder','Bahu']],['wrist',['Wrist','Pergelangan 
 const STEPS_WZ = ['welcome','about','health','exp','goal','sched','equip','coach','result'];
 const wzSteps = D => ageGroup(D.age) === 'kid' ? ['welcome','about','health','exp','sched','coach','result'] : STEPS_WZ;
 let WZ = null;
-function openWizard(isNew) {
+function openWizard(isNew, gate) {
   const base = isNew ? {} : (PROF || {});
-  WZ = { i:0, shown:-1, isNew:!!isNew, D:JSON.parse(JSON.stringify(Object.assign({}, WZ_DEFAULT, base))), err:'' };
+  WZ = { i:gate ? 1 : 0, shown:-1, isNew:!!isNew, gate:!!gate, signup:!!isNew, D:JSON.parse(JSON.stringify(Object.assign({}, WZ_DEFAULT, base))), err:'' };
+  if (isNew) WZ.D.age = 25;
   $('#wizard').hidden = false; document.body.classList.add('locked'); wzRender();
 }
+/* ---- jlb15: sign-up is only name and age; the full check-up waits behind the first Latihan (the gate) ---- */
+function szRender() {
+  const D = WZ.D, a = Number(D.age) || 25, kid = a < 13, teen = a >= 13 && a < 18;
+  const mode = kid ? tt('Kids mode, with Jimon', 'Mode anak · ditemani Jimon') : teen ? tt('Teen mode', 'Mode remaja') : tt('Adult mode', 'Mode dewasa');
+  $('#wizard').classList.remove('wzk');
+  $('#wzIn').innerHTML = `<div class="sheet-top"><div class="lang" role="group"><button data-lang="en" aria-pressed="${LANG === 'en'}">EN</button><button data-lang="id" aria-pressed="${LANG === 'id'}">ID</button></div></div>
+    <img class="hero-logo" src="img/jlb/brand/emblem.webp" alt="JLB" width="96" height="95">
+    ${kid ? `<img src="${jimg('jimon/suasana/melambai.webp')}" alt="Jimon" width="120" style="display:block;margin:0 auto 6px">` : ''}
+    <h1 class="h1">${tt('Welcome', 'Selamat datang')}</h1>
+    <p class="lede">${kid ? tt('I’m Jimon! Let’s sign up: type your name and age.', 'Aku Jimon! Yuk daftar dulu: isi nama dan umurmu ya.') : tt('Sign up first: just a name and an age.', 'Daftar dulu, cukup nama dan umur.')}</p>
+    <label class="lbl-top" for="sz-name">${tt('What is your name?', 'Siapa namamu?')}</label>
+    <input class="inp" id="sz-name" data-sz="name" value="${esc(D.name)}" autocomplete="given-name" maxlength="30">
+    <span class="lbl-top">${tt('How old are you?', 'Umurmu berapa?')}</span>
+    <div class="tw-row" style="align-items:center;gap:10px"><button class="btn ghost" data-szage="-1" aria-label="${tt('Younger', 'Kurangi')}">−</button><b style="font-size:1.6rem;min-width:3ch;text-align:center">${a}</b><button class="btn ghost" data-szage="1" aria-label="${tt('Older', 'Tambah')}">+</button><span class="small">${tt('years', 'tahun')}</span></div>
+    <p class="small"><b>${mode}</b></p>
+    <div class="note info">${tt('Begin with intention. “Actions are judged by their intentions.” (Bukhari and Muslim)', 'Mulailah dengan niat. “Sesungguhnya setiap amal tergantung pada niatnya.” (HR. Bukhari dan Muslim)')}</div>
+    <div class="wz-err" role="alert">${WZ.err || ''}</div>
+    <div class="wz-nav">${PROFILES.length ? `<button class="btn ghost" data-szgo="close">${tt('Cancel', 'Batal')}</button>` : ''}<button class="btn primary" data-szgo="ok">${tt('Sign up and start', 'Daftar dan mulai')}</button></div>
+    <p style="margin:14px 0 0">${WZ.fam ? `<span class="lbl-top">${tt('Family code', 'Kode keluarga')}</span><input class="inp" id="sz-fam" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${tt('at least 8 characters', 'minimal 8 karakter')}"><button class="btn primary sm" data-szgo="join" style="margin-top:8px">${tt('Join family', 'Gabung')}</button>` : `<button class="linkish" data-szgo="fam">${tt('Already have a family code? Join', 'Sudah punya kode keluarga? Gabung')}</button>`}</p>
+    <p class="small">${tt('Your name stays on this device.', 'Namamu hanya tersimpan di HP ini.')}</p>`;
+}
+function szFinish() {
+  const D = WZ.D, name = String(D.name || '').trim(), a = Number(D.age);
+  if (!name) { WZ.err = tt('Type your name.', 'Isi namamu dulu.'); return szRender(); }
+  if (!(a >= 4 && a <= 90)) { WZ.err = tt('Age must be between 4 and 90.', 'Umur antara 4 dan 90.'); return szRender(); }
+  const kid = a < 13, id = 'p' + Date.now();
+  PROFILES.push({ id, name, sex:'', color:PROFILES.length % PCOLORS.length });
+  CUR = id; store.set('cur', id); store.set('profiles', PROFILES);
+  const P = Object.assign({}, WZ_DEFAULT, { name, age:a, goal:kid ? 'play' : 'health', min:kid ? 15 : 30, start:dkey(new Date()), adj:0, lang:LANG, pend:1 });
+  if (kid) Object.assign(P, { push:'calm', calls:'names', voice:'female', box:'none', kidDef:1 });
+  PROF = P; saveProf();
+  closeWizard(); paintChrome(); PLANSEL = null;
+  if (location.hash !== '#taman') location.hash = '#taman'; else route();
+}
+/* The gate: shown the first time a new person taps Latihan. Existing people have no `pend` flag, so they never see it. */
+const TRAIN_V = ['home', 'plan', 'workouts', 'progress'];
+function renderGate(v) {
+  const kid = ageGroup(PROF.age) === 'kid';
+  const adult = [['Tinggi dan berat badan', 'Untuk mengatur takaran dan tingkat latihan.'], ['Kesehatan dan persetujuan', 'Beberapa pertanyaan singkat supaya latihan aman.'], ['Tujuan dan pengalaman', 'Mau apa dari latihan ini, dan sudah pernah apa.'], ['Jadwal dan alat', 'Hari yang cocok, dan alat yang ada di rumah.']];
+  const child = [['Panggil Ayah atau Ibu', 'Pegang HP bersama sebentar.'], ['Mereka mengisi beberapa hal', 'Kesehatan dan jadwal main, sekitar 2 menit.'], ['Jimon siap melatihmu', 'Gerakan anak, tanpa dumbel.']];
+  $('#v-' + v).innerHTML = `<div class="jw"><section class="jcard" style="text-align:center">
+    ${kid ? `<img src="${jimg('jimon/suasana/melambai.webp')}" alt="Jimon" width="130" style="display:block;margin:0 auto">` : ''}
+    <span class="jmut">${kid ? 'Kamu menekan Gerak untuk pertama kali' : 'Kamu menekan Latihan untuk pertama kali'}</span>
+    <h1>${kid ? 'Latihan bareng Jimon' : 'Sebelum latihan pertama'}</h1>
+    <p>${kid ? 'Supaya gerakannya aman untukmu, Ayah atau Ibu mengisi dulu. Cuma sekali.' : 'Supaya programnya aman dan pas untukmu, kami perlu beberapa hal. Cuma sekali, sekitar 2 menit.'}</p></section>
+    <section class="jcard">${(kid ? child : adult).map(([t, d], i) => `<div class="jrow" style="gap:12px;align-items:flex-start"><b class="jpill">${i + 1}</b><span><b>${t}</b><br><span class="jmut">${d}</span></span></div>`).join('')}</section>
+    <p class="jmut" style="text-align:center">Tombol Latihan tetap terkunci sampai cek awal selesai. Misi, Belajar, dan Amal bisa dipakai seperti biasa.</p>
+    <button class="jb navy block" data-gate="go">${kid ? 'Panggil Ayah atau Ibu' : 'Mulai cek awal'}</button>
+    <button class="jb ghost block" data-gate="later">${kid ? 'Nanti ya' : 'Nanti saja'}</button></div>`;
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-gate]'); if (!g || !PROF) return;
+  if (g.dataset.gate === 'later') { location.hash = '#taman'; return; }
+  openWizard(false, true);
+});
 function closeWizard() { $('#wizard').hidden = true; $('#wizard').classList.remove('wzk'); document.body.classList.remove('locked'); WZ = null; }
 const wseg = (k, opts, cur) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-wseg="${k}" data-val="${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`).join('')}</div>`;
 const wchips = (k, opts, cur) => `<div class="chips">${opts.map(([v, t]) => `<button class="chip-b" data-wchip="${k}" data-val="${v}" aria-pressed="${cur.map(String).includes(String(v))}">${t}</button>`).join('')}</div>`;
@@ -156,6 +212,7 @@ function wzKid(D, s) {
   return h;
 }
 function wzRender() {
+  if (WZ.signup) return szRender();
   const D = WZ.D, ST = wzSteps(D), s = ST[WZ.i], total = ST.length - 1;
   const kidUI = ageGroup(D.age) === 'kid' && D.age >= 6 && s !== 'welcome' && s !== 'about';
   $('#wizard').classList.toggle('wzk', kidUI);
@@ -230,7 +287,7 @@ function wzRender() {
     h += art('scene', 'celebrate') + wzResult(D);
   }
   h += `<div class="wz-err" role="alert">${WZ.err || ''}</div><div class="wz-nav">
-    ${WZ.i > 0 ? `<button class="btn ghost" data-wz="back">${tt('Back','Kembali')}</button>` : (PROFILES.length ? `<button class="btn ghost" data-wz="close">${tt('Cancel','Batal')}</button>` : '')}
+    ${WZ.i > (WZ.gate ? 1 : 0) ? `<button class="btn ghost" data-wz="back">${tt('Back','Kembali')}</button>` : (PROFILES.length || WZ.gate ? `<button class="btn ghost" data-wz="close">${tt('Cancel','Batal')}</button>` : '')}
     <button class="btn primary" data-wz="next">${s === 'welcome' ? tt('Start check-up','Mulai cek awal') : s === 'result' ? tt('Start my plan','Mulai programku') : tt('Next','Lanjut')}</button></div>`;
   $('#wzIn').innerHTML = h;
   mountFigs($('#wzIn'));
@@ -313,7 +370,7 @@ function wzFinish() {
   if (isMinor(D)) { D.tw = ''; if (D.goal === 'fat') D.goal = 'health'; }
   if (ageGroup(D.age) === 'kid') { D.goal = 'play'; if (!D.kidDef) { D.push = 'calm'; D.calls = 'names'; D.voice = 'female'; D.box = 'none'; D.hq.chest = 'no'; D.hq.bp = 'no'; D.kidDef = 1; } if (D.push === 'hard') D.push = 'steady'; if (!(D.min <= 20)) D.min = 15; }
   if (!(D.tw !== '' && ((D.goal === 'fat' && D.tw < D.w) || (D.goal === 'muscle' && D.tw > D.w)))) D.tw = '';
-  D.lang = LANG;
+  D.lang = LANG; delete D.pend;
   const old = getW().length ? curW() : null;
   if (D.tw && (!D.wplan || !PROF || PROF.tw !== D.tw)) D.wplan = { d:dkey(new Date()), kg:D.w };
   if (!D.tw) delete D.wplan;
@@ -322,8 +379,26 @@ function wzFinish() {
   closeWizard(); paintChrome(); PLANSEL = null;
   if (location.hash !== '#home') location.hash = '#home'; else route();
 }
-$('#wizard').addEventListener('click', e => {
+$('#wizard').addEventListener('click', async e => {
   if (!WZ) return;
+  if (WZ.signup) {
+    const ag = e.target.closest('[data-szage]'), go = e.target.closest('[data-szgo]');
+    if (ag) { WZ.D.age = Math.max(4, Math.min(90, (Number(WZ.D.age) || 25) + Number(ag.dataset.szage))); WZ.err = ''; szRender(); const n = $('#sz-name'); if (n) n.value = WZ.D.name || ''; return; }
+    if (go) { const a = go.dataset.szgo;
+      if (a === 'ok') return szFinish();
+      if (a === 'close') { closeWizard(); if (!PROF) openPicker(); return; }
+      if (a === 'fam') { WZ.fam = true; szRender(); return; }
+      if (a === 'join') {
+        const code = ($('#sz-fam').value || '').trim();
+        if (code.length < 8) { WZ.err = tt('Use at least 8 characters.', 'Pakai minimal 8 karakter.'); szRender(); return; }
+        if (!navigator.onLine) { WZ.err = tt('You’re offline. Connect to the internet first.', 'Kamu offline. Sambungkan ke internet dulu.'); szRender(); return; }
+        famSet({ code }); go.disabled = true; await syncNow(true);
+        const F = famGet();
+        if (F && F.err) { const msg = syncStatusTxt(); famSet(null); WZ.err = msg; szRender(); return; }
+        PROFILES = store.get('profiles', []); closeWizard(); openPicker(); return;
+      } }
+    return;
+  }
   const D = WZ.D;
   const wk = e.target.closest('[data-wkid],[data-wzpet]');
   if (wk) {
@@ -354,13 +429,14 @@ $('#wizard').addEventListener('click', e => {
     D[k] = D[k].includes(v) ? D[k].filter(x => x !== v) : D[k].concat(v); WZ.err = ''; wzRender(); return; }
   if (e.target.id === 'wzTest') { audio(); say(tt(`Hi ${D.name || 'there'}, I’m Coach ${COACHN[D.voice]}. Let’s get to work.`, `Hai ${D.name || ''}, saya Coach ${COACHN[D.voice]}. Ayo mulai latihan.`), { voice:D.voice }); return; }
   const nav = e.target.closest('[data-wz]'); if (!nav) return;
-  if (nav.dataset.wz === 'close') { closeWizard(); if (!PROF) openPicker(); return; }
+  if (nav.dataset.wz === 'close') { const g = WZ.gate; closeWizard(); if (!PROF) openPicker(); else if (g) route(); return; }
   if (nav.dataset.wz === 'back') { WZ.i--; WZ.err = ''; wzRender(); return; }
   const err = wzValidate(); if (err) { WZ.err = err; wzRender(); return; }
   if (wzSteps(WZ.D)[WZ.i] === 'result') { if ($('#wizard').classList.contains('wzk')) jvoice('c_mulai'); return wzFinish(); }
   WZ.i++; WZ.err = ''; wzRender();
 });
 $('#wizard').addEventListener('input', e => {
+  if (WZ && WZ.signup) { const z = e.target.closest('[data-sz]'); if (z) WZ.D.name = z.value; return; }
   const t = e.target.closest('[data-k]'); if (!t || !WZ) return;
   WZ.D[t.dataset.k] = t.hasAttribute('data-num') ? (t.value === '' ? '' : Number(t.value.replace(',', '.'))) : t.value;
   if ((t.dataset.k === 'h' || t.dataset.k === 'w') && !isMinor(WZ.D)) { const b = bmiOf(WZ.D), el = $('#wzBmi'); if (el) el.innerHTML = b ? `<b>${b.toFixed(1)}</b><span>BMI, ${bmiCat(b)}</span>` : ''; }
@@ -493,14 +569,13 @@ function renderToday() {
         <div class="tc-fig">${fig}</div></div>
       <div class="pills">${pills.join('')}</div>
       ${dTags.length ? `<div class="dtags">${tagHTML(dTags)}</div>` : ''}
-      ${dInfo.fasting && !doneToday ? `<p class="small tc-fast">${fastTip(p)}</p>` : ''}
+      ${dInfo.fasting && !doneToday && fastAt(dkey(now)) && FASTED(fastAt(dkey(now)).s) ? `<p class="small tc-fast">${fastTip(p)}</p>` : ''}
       <div class="tc-coach">${coachAv()}<p>${coachMsg(ses)}</p></div>
       <button class="btn ${ses ? 'primary' : 'ghost'} block" data-start="${s.type}">${I('play')}${ses ? tt('Start today’s session','Mulai sesi hari ini') : tt('Start mobility','Mulai mobilitas')}</button>${wrapLinkHTML(s.type)}</section>`;
   $('#v-home').innerHTML = `
     <div class="hello"><div class="hello-txt"><p class="hello-date">${dayName(now.getDay())}, ${niceDate(now)}</p><h1 class="hello-t">${hi}, ${esc(p.name)}</h1></div>
       <button class="hello-av" data-who aria-label="${tt('Switch person','Ganti orang')}">${avatarSVG({ sex:p.sex, color:PCOLORS[(me.color || 0) % PCOLORS.length], age:p.age })}</button></div>
     ${carouselHTML()}
-    ${fastHomeCard(now)}
     ${homeDalilHTML(now)}
     <section class="hero-card" aria-label="${tt('This week','Minggu ini')}"><div class="hero-row">${ringHTML(done, goal)}
       <div class="hero-txt"><h2>${tt('This week','Minggu ini')}</h2><p>${weekMsg}</p><p>${tt(`Week ${wk}, ${ph.n.toLowerCase()} phase`, `Minggu ${wk}, fase ${ph.n.toLowerCase()}`)}</p></div></div>
@@ -848,7 +923,7 @@ function renderMe() {
   const p = PROF, b = bmiOf({ h:p.h, w:curW() }), me = PROFILES.find(x => x.id === CUR) || {};
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button data-pset="${k}" data-val="${v}" aria-pressed="${String(p[k]) === String(v)}">${t}</button>`).join('')}</div>`;
   $('#v-me').innerHTML = `<div class="me-card">${avatarSVG({ sex:p.sex, color:PCOLORS[(me.color || 0) % PCOLORS.length], age:p.age })}<div><h1>${esc(p.name)}</h1><span class="agechip">${I('me', 'sm')}${ageLabel(p.age)}</span></div></div>
-    <p class="lede" style="margin-top:4px">${p.age} ${tt('years','tahun')}${isMinor(p) ? '' : `, ${p.h} cm, ${curW()} kg, BMI ${b.toFixed(1)}`}. ${tt('Goal','Tujuan')}: ${L(GOAL[p.goal].n).toLowerCase()}. ${p.days.length} ${tt('days a week','hari seminggu')}, ${p.min} ${tt('minutes','menit')}.</p>
+    <p class="lede" style="margin-top:4px">${p.age} ${tt('years','tahun')}${isMinor(p) || !p.h ? '' : `, ${p.h} cm, ${curW()} kg, BMI ${b.toFixed(1)}`}. ${tt('Goal','Tujuan')}: ${L(GOAL[p.goal].n).toLowerCase()}. ${p.days.length} ${tt('days a week','hari seminggu')}, ${p.min} ${tt('minutes','menit')}.</p>
     ${isGentle(p) && !isKid(p) ? `<div class="note">${healthFlag(p) ? tt('Gentle mode is on. When your doctor says you’re good to go, redo the check-up.','Mode ringan aktif. Kalau dokter sudah mengizinkan, ulangi cek awal.') : tt('Gentle mode is on: longer rests, calmer coaching and shorter rounds. You can change it in Program settings.','Mode ringan aktif: istirahat lebih lama, pelatih lebih tenang, dan ronde lebih pendek. Bisa diubah di Pengaturan program.')}</div>` : ''}${isKid(p) ? `<div class="note">${kidSupTxt()}</div>` : isTeen(p) ? `<div class="note info">${teenTxt()}</div>` : ''}
     <h2 class="h2">${tt('Program and coach','Program dan pelatih')}</h2>
     <button class="qa me-set" data-settings=""><span class="qi">${I('plan')}</span><span><b>${tt('Program settings','Pengaturan program')}</b><small>${tt('Days, rounds, sets, exercises, warm-up, coach Rani or Bima','Hari, ronde, set, latihan, pemanasan, pelatih Rani atau Bima')}</small></span>${I('chev')}</button>
@@ -873,7 +948,7 @@ function route() {
   document.body.classList.toggle('jkid', typeof isKidP === 'function' && isKidP());
   document.body.dataset.view = v;
   Object.keys(RENDER).forEach(k => { const el = $('#v-' + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ''; });
-  RENDER[v]();
+  (PROF.pend && TRAIN_V.includes(v) ? () => renderGate(v) : RENDER[v])();
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);

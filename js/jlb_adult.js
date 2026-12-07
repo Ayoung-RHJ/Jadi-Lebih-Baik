@@ -185,7 +185,8 @@ function renderSaya() {
     <label class="jrow sp"><span>Tampilkan sholat rawatib</span><input type="checkbox" data-jset="rawatib" ${setting('rawatib', true) ? 'checked' : ''} style="width:24px;height:24px"></label>
     <label class="jrow sp"><span>Kota untuk waktu sholat</span><select data-jset="city" class="inp" style="max-width:170px">${Object.keys(CITIES).sort().map(c => `<option ${c === setting('city', 'Jakarta') ? 'selected' : ''}>${c}</option>`).join('')}</select></label></section>
   ${ageKid() ? '<a href="#ortu" class="jmut" style="text-align:center;padding:12px">Untuk Ayah dan Ibu (PIN)</a>' : modeCard()}
-  <a class="jcard" href="#me" style="text-decoration:none;color:inherit"><h2>Profil, latihan, sinkron keluarga, PIN</h2><span class="jmut">Pengaturan Jurnal Sehat Kita</span></a></div>`;
+  <a class="jcard" href="#me" style="text-decoration:none;color:inherit"><h2>Profil, latihan, sinkron keluarga, PIN</h2><span class="jmut">Pengaturan Jurnal Sehat Kita</span></a>
+  <a class="jcard" href="#tentang" style="text-decoration:none;color:inherit"><h2>Tentang dan kontak</h2><span class="jmut">Tentang JLB, hubungi kami, donasi dakwah digital</span></a></div>`;
 }
 
 /* ---------------- Perjalanan langit ---------------- */

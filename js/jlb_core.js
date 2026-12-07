@@ -3,7 +3,9 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb14';
+const JLB_VER = 'jlb15';
+/* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
+const DONASI = { aktif:false };
 const JIMG = 'img/jlb/';
 const PR = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
 const PRN = { subuh:'Subuh', dzuhur:'Dzuhur', ashar:'Ashar', maghrib:'Maghrib', isya:'Isya' };
@@ -253,7 +255,7 @@ function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
   return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
-const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman' };
+const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya' };
 Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
@@ -270,8 +272,12 @@ Object.assign(RENDER, {
   main:() => jlazy(['kids', 'teman', 'main2'], 'main', () => renderMain()),
   surat:() => jlazy(['kids', 'teman'], 'surat', () => renderSurat()),
   jimon:() => jlazy(['kids', 'jimon'], 'jimon', () => renderJimonChat()),
-  belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar())
+  belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar()),
+  tentang:() => jlazy(['tentang'], 'tentang', () => renderTentang()),
+  donasi:() => jlazy(['tentang'], 'donasi', () => renderDonasi())
 });
+/* Friday donation pop-up: the module only loads when the switch is on */
+{ const f = RENDER.taman; RENDER.taman = function () { f(); if (DONASI.aktif && !JMOD.tentang) jmod('tentang').then(() => { JMOD.tentang.done = true; donasiCek(); }).catch(() => {}); else if (DONASI.aktif) donasiCek(); }; }
 (function addViews() {
   const main = document.querySelector('main');
   Object.keys(RENDER).forEach(k => { if (!$('#v-' + k)) { const s = document.createElement('section'); s.id = 'v-' + k; s.className = 'view'; s.hidden = true; main.appendChild(s); } });
