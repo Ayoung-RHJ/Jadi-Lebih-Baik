@@ -69,7 +69,7 @@ function jbSay(id, o = {}) {
   const host = $('#jbuddy:not(.mini) .jbd-bub') || (document.body.dataset.view === 'taman' && $('#v-taman .jhero') ? jbHeroBub() : null) || (document.body.dataset.view === 'saya' && $('.jk-bub'));
   if (host && txt) { host.textContent = txt; host.hidden = false; host.classList.remove('jbd-pop'); void host.offsetWidth; host.classList.add('jbd-pop'); }
   clearTimeout(JBT);
-  const hide = () => { JBT = setTimeout(() => { const b = $('#jbuddy .jbd-bub'); if (b) b.hidden = true; const h = $('.jbd-hbub'); if (h) h.remove(); }, 1800); };
+  const hide = () => { JBT = setTimeout(() => { const b = $('#jbuddy .jbd-bub'); if (b) b.hidden = true; const h = $('.jbd-hbub'); if (h) h.remove(); }, o.hold || 1800); };
   if (o.pose) jbPose(o.pose, o.poseMs || 2200);
   if (!clip || !jsoundOn()) { hide(); if (o.then) setTimeout(o.then, 1500); return; }
   jvoice(clip, () => { if (name) jsayName(name, () => { hide(); o.then && o.then(); }); else { hide(); o.then && o.then(); } });
@@ -134,6 +134,7 @@ function jbGreet(view) {
   else if ([0, 6].includes(dow) && ['pagi', 'siang', 'subuh'].includes(sl)) id = 'v_sapa_libur';
   else id = { malam:now.getHours() >= 4 ? 'v_sapa_pagi' : 'v_sapa_malam', subuh:'v_sapa_pagi', pagi:'v_sapa_pagi', siang:'v_sapa_siang', sore:'v_sapa_sore', maghrib:'v_sapa_maghrib', isya:'v_sapa_malam' }[sl];
   jbPut(x => { x.greet = tk; x.last = tk; });
+  if (!then && Object.keys(jget('kaprog', {}) || {}).length) then = () => setTimeout(() => jbSay('', { text:'Ada kisah yang belum selesai kamu baca. Lanjut, yuk? Buka menu Belajar.', hold:4800 }), 400);
   setTimeout(() => { if (view === 'saya' && typeof renderKamar === 'function' && document.body.dataset.view === 'saya') renderKamar(); jbSay(id, { name:true, then }); }, view === 'taman' || view === 'saya' ? 700 : 1700);
 }
 
@@ -161,7 +162,7 @@ function jbLines() {
     if (l.includes('rapikan') && !dm.rapikan && ['subuh', 'pagi'].includes(slotNow(new Date()))) out.push(['v_ajak_rapi', '']);
     if (l.length && l.every(m => dm[m])) out.push(['v_puji_bangga', 'Semua misi selesai. Aku bangga padamu.']);
   }
-  if (v === 'belajar') out.push(['v_ajak_kisah', '']);
+  if (v === 'belajar') out.push(Object.keys(jget('kaprog', {}) || {}).length ? ['v_ajak_kisah', 'Ada kisah yang belum selesai. Ayo lanjutkan bersamaku!'] : ['v_ajak_kisah', '']);
   if (M.makan) out.push(['v_pendek_ehem', 'Ehem. Kamu pernah bilang suka ' + M.makan + '. Jangan lupa makan, ya!']);
   if (M.cita) out.push(['v_pendek_wah', 'Wah, calon ' + M.cita + '! Ayo rajin belajar dan minum air.']);
   if (M.teman) out.push(['v_pendek_hmm', 'Hmm? Sudah berbuat baik kepada ' + M.teman + ' hari ini?']);

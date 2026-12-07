@@ -209,7 +209,8 @@ function kaStartSoal() {
     ord: q.ty === 'ur' ? shuffle(q.o.map((_, j) => j)) : q.ty === 'sa' ? shuffle(q.o.map((_, j) => j)) : q.ty === 'bs' || q.ty === 'pt' ? q.o.map((_, j) => j) : shuffle(q.o.map((_, j) => j)) }));
   kaNewQ(); jvoice('o_kuis');
 }
-function kaNewQ() { KX.sel = null; KX.seq = []; KX.pair = {}; KX.left = 0; KX.chk = false; }
+function kaNewQ() { KX.sel = null; KX.seq = []; KX.pair = {}; KX.left = 0; KX.chk = false; KX.hint = null; }
+const kaCanHint = q => !KX.chk && KX.hint == null && ['pg', 'sb', 'kb', 'dl', 'pt'].includes(q.ty) && q.o.length >= 3;
 function kaRight(q) {
   if (q.ty === 'ur') return KX.seq.length === q.o.length && KX.seq.every((v, k) => v === k);
   if (q.ty === 'sa') return q.o.every((_, k) => KX.pair[k] === k);
@@ -219,7 +220,8 @@ const kaReady = q => q.ty === 'ur' ? KX.seq.length === q.o.length : q.ty === 'sa
 function paintKASoal() {
   const q = KX.qs[KX.qi], n = KX.qs.length, ok = KX.chk && kaRight(q);
   const bar = KX.qs.map((_, k) => `<i class="${k < KX.qi ? (KX.res[k] ? 'ok' : 'no') : k === KX.qi ? 'now' : ''}"></i>`).join('');
-  const cls = j => { const on = KX.sel === j; if (!KX.chk) return on ? 'sel' : ''; return j === q.r ? 'ok' : on ? 'no' : ''; };
+  const cls = j => { const on = KX.sel === j; if (!KX.chk) return (on ? 'sel' : '') + (KX.hint === j ? ' ka-gone' : ''); return j === q.r ? 'ok' : on ? 'no' : ''; };
+  const gone = j => !KX.chk && KX.hint === j ? 'disabled' : '';
   let body = '';
   if (q.ty === 'ur') body = `<span class="jmut">Ketuk kejadian sesuai urutannya. Ketuk lagi untuk membatalkan.</span><div class="ka-opts">${q.ord.map(j => { const pos = KX.seq.indexOf(j), good = KX.chk && pos === j;
       return `<button data-kaur="${j}" class="ka-ur ${pos >= 0 ? 'sel' : ''} ${KX.chk ? (good ? 'ok' : 'no') : ''}" ${KX.chk ? 'disabled' : ''}><span class="ka-n">${pos >= 0 ? pos + 1 : ''}</span>${esc(q.o[j])}${KX.chk && !good ? `<small>urutan ke-${j + 1}</small>` : ''}</button>`; }).join('')}</div>`;
@@ -229,16 +231,17 @@ function paintKASoal() {
         return `<button data-kasal="${k}" class="ka-cause ${KX.left === k ? 'sel' : ''} ${KX.chk ? (good ? 'ok' : 'no') : ''}" ${KX.chk ? 'disabled' : ''}><b>${esc(p[0])}</b><span class="ka-arrow">→ ${e !== undefined ? esc(q.o[e][1]) : '<i class="jmut">pilih akibatnya</i>'}</span>${KX.chk && !good ? `<small>Yang benar: ${esc(p[1])}</small>` : ''}</button>`; }).join('')}</div>
       ${KX.chk ? '' : `<div class="ka-pool">${q.ord.map(j => `<button data-kasar="${j}" class="jchip" ${used.includes(j) || KX.left === null ? 'disabled' : ''}>${esc(q.o[j][1])}</button>`).join('')}</div>`}`;
   }
-  else if (q.ty === 'pt') body = `<div class="ka-faces">${q.ord.map(j => `<button data-kaopt="${j}" class="${cls(j)}" ${KX.chk ? 'disabled' : ''} aria-pressed="${KX.sel === j}">${kaFace(q.o[j])}<b>${esc(q.o[j])}</b></button>`).join('')}</div>`;
-  else body = `<div class="ka-opts ${q.ty === 'bs' ? 'two' : ''}">${q.ord.map(j => `<button data-kaopt="${j}" class="${cls(j)}" ${KX.chk ? 'disabled' : ''} aria-pressed="${KX.sel === j}">${esc(q.o[j])}</button>`).join('')}</div>`;
+  else if (q.ty === 'pt') body = `<div class="ka-faces">${q.ord.map(j => `<button data-kaopt="${j}" class="${cls(j)}" ${KX.chk ? 'disabled' : gone(j)} aria-pressed="${KX.sel === j}">${kaFace(q.o[j])}<b>${esc(q.o[j])}</b></button>`).join('')}</div>`;
+  else body = `<div class="ka-opts ${q.ty === 'bs' ? 'two' : ''}">${q.ord.map(j => `<button data-kaopt="${j}" class="${cls(j)}" ${KX.chk ? 'disabled' : gone(j)} aria-pressed="${KX.sel === j}">${esc(q.o[j])}</button>`).join('')}</div>`;
   const qtext = q.ty === 'sb' ? `<b class="ka-qh">Siapa yang berkata seperti ini?</b><div class="ka-quote">${esc(q.q)}</div>`
     : q.ty === 'kb' ? `<b class="ka-qh">${esc(q.q).replace(esc(q.w), '<mark>' + esc(q.w) + '</mark>')}</b>` : `<b class="ka-qh">${esc(q.q)}</b>`;
   const tip = { pg:'Ingat lagi ceritanya. Pelan-pelan saja!', bs:'Benar atau salah, ya?', ur:'Ingat lagi urutan ceritanya.', sb:'Siapa ya yang berkata begitu?', sa:'Apa yang terjadi karena perbuatan itu?', pt:'Coba bayangkan jadi tokohnya saat itu…', kb:'Ingat kalimatnya di cerita.', dl:'Ingat Pesan dari kisah ini.' }[q.ty];
-  const fb = !KX.chk ? kaJimon(KA_J0, tip) : ok ? kaJimon(jimonFace('tertawa'), jpick(['MasyaAllah, benar!', 'Tepat! Kamu menyimak dengan baik.', 'Hebat, kamu ingat!']) + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise')
+  const hinted = KX.hint != null;
+  const fb = !KX.chk ? kaJimon(KA_J0, hinted ? 'Aku coret satu jawaban yang salah. Sekarang pilih yang paling tepat, ya!' : tip) : ok ? kaJimon(jimonFace('tertawa'), (hinted ? 'Benar! Kamu mau bertanya dan berusaha. Itu hebat.' : jpick(['MasyaAllah, benar!', 'Tepat! Kamu menyimak dengan baik.', 'Hebat, kamu ingat!'])) + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise')
     : kaJimon(jimonFace('peduli'), 'Hampir! Lihat jawaban yang benar ya. Kita belajar bersama.' + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise');
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${kaHead('Soal ' + (KX.qi + 1) + ' / ' + n)}<div class="ka-qbar" aria-hidden="true">${bar}</div>
     <section class="jcard ka-q" style="background:var(--jkidcard)"><span class="ka-tag b">${KA_TY[q.ty]}</span>${qtext}${body}</section>${fb}
-    ${!KX.chk ? jbtn('Periksa', 'data-kacheck ' + (kaReady(q) ? '' : 'disabled'), 'block') : KX.qi < n - 1 ? jbtn('Soal berikutnya', 'data-kaqn', 'block') : jbtn('Lihat hasil', 'data-kaqn', 'green block')}</div>`;
+    ${kaCanHint(q) ? jbtn('Minta petunjuk Jimon', 'data-kahint', 'ghost block') : ''}${!KX.chk ? jbtn('Periksa', 'data-kacheck ' + (kaReady(q) ? '' : 'disabled'), 'block') : KX.qi < n - 1 ? jbtn('Soal berikutnya', 'data-kaqn', 'block') : jbtn('Lihat hasil', 'data-kaqn', 'green block')}</div>`;
 }
 
 /* ---------------- Hasil dan renungan ---------------- */
@@ -282,7 +285,7 @@ function renderKA(a) {
   const n = Number(a.slice(3)); return renderKAStory(n);
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-kapet],[data-karead],[data-kach],[data-kaprev],[data-kanext],[data-kapread],[data-kaback],[data-kasoal],[data-kaopt],[data-kaur],[data-kasal],[data-kasar],[data-kacheck],[data-kaqn],[data-karen],[data-kagul],[data-kagulback],[data-kagulnext],[data-kagulshare]');
+  const t = e.target.closest('[data-kapet],[data-karead],[data-kach],[data-kaprev],[data-kanext],[data-kapread],[data-kaback],[data-kasoal],[data-kaopt],[data-kaur],[data-kasal],[data-kasar],[data-kacheck],[data-kahint],[data-kaqn],[data-karen],[data-kagul],[data-kagulback],[data-kagulnext],[data-kagulshare]');
   if (!t || t.disabled) return;
   const ds = t.dataset;
   if (ds.kapet !== undefined) { KAPET++; jvoice(KAPET % 3 ? 'dengkur' : 'tertawa'); if (typeof jimonMood === 'function') jimonMood('elus'); return renderKARak(); }
@@ -311,6 +314,7 @@ document.addEventListener('click', e => {
   if (ds.kaur !== undefined && !KX.chk) { const j = Number(ds.kaur), p = KX.seq.indexOf(j); if (p >= 0) KX.seq = KX.seq.filter(x => x !== j); else KX.seq.push(j); return paintKASoal(); }
   if (ds.kasal !== undefined && !KX.chk) { const k = Number(ds.kasal); if (KX.pair[k] !== undefined) { delete KX.pair[k]; KX.left = k; } else KX.left = KX.left === k ? null : k; return paintKASoal(); }
   if (ds.kasar !== undefined && !KX.chk && KX.left !== null) { KX.pair[KX.left] = Number(ds.kasar); const nx = q.o.findIndex((_, k) => KX.pair[k] === undefined); KX.left = nx >= 0 ? nx : null; return paintKASoal(); }
+  if (ds.kahint !== undefined && kaCanHint(q) && !KX.chk) { const c = q.o.map((_, j) => j).filter(j => j !== q.r && j !== KX.sel); KX.hint = c[Math.floor(Math.random() * c.length)]; jvoice('meong_3'); return paintKASoal(); }
   if (ds.kacheck !== undefined) { if (!kaReady(q)) return; KX.chk = true; const ok = kaRight(q); KX.res[KX.qi] = ok; if (ok) KX.ok++;
     jvoice(ok ? jpick(['b_benar1', 'b_benar2', 'b_benar3']) : 'b_hampir1'); return paintKASoal(); }
   if (ds.kaqn !== undefined) { window.scrollTo(0, 0); if (KX.qi < KX.qs.length - 1) { KX.qi++; kaNewQ(); return paintKASoal(); } return kaFinish(); }
