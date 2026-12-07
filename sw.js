@@ -9,14 +9,15 @@
    jlb12 adds new pictures and sounds under new names only (img/jlb/kisah, Jimon pose/barang/stiker/suara t_*), so IMG stays v4
    and phones do not download every old picture again. Kisah pictures are cached when a story is first opened.
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
-   jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4. */
-const VER = 'jlb14';
+   jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
+   jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
+const VER = 'jlb15';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v4';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb14', 'css/jlb.css?v=jlb14',
-  'js/core.js?v=jlb14', 'js/sync.js?v=jlb14', 'js/figures.js?v=jlb14', 'js/data.js?v=jlb14', 'js/engine.js?v=jlb14',
-  'js/calendar.js?v=jlb14', 'js/dalil_data.js?v=jlb14', 'js/journal.js?v=jlb14', 'js/ui.js?v=jlb14', 'js/player.js?v=jlb14',
-  'js/handwrap.js?v=jlb14', 'js/workouts.js?v=jlb14', 'js/jlb_core.js?v=jlb14', 'js/jlb_gerak.js?v=jlb14', 'js/boot.js?v=jlb14',
+  'css/app.css?v=jlb15', 'css/jlb.css?v=jlb15',
+  'js/core.js?v=jlb15', 'js/sync.js?v=jlb15', 'js/figures.js?v=jlb15', 'js/data.js?v=jlb15', 'js/engine.js?v=jlb15',
+  'js/calendar.js?v=jlb15', 'js/dalil_data.js?v=jlb15', 'js/journal.js?v=jlb15', 'js/ui.js?v=jlb15', 'js/player.js?v=jlb15',
+  'js/handwrap.js?v=jlb15', 'js/workouts.js?v=jlb15', 'js/jlb_core.js?v=jlb15', 'js/jlb_gerak.js?v=jlb15', 'js/boot.js?v=jlb15',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {

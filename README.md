@@ -30,6 +30,7 @@ Keep it on the same Netlify site address so everyone's saved data (browser stora
 - `js/jlb_kisahdata.js`: the 10 Kisah Akhlak stories (8 pages, choices, Pesan, 10 questions, renungan), copied from the approved Naskah Kisah Akhlak (Lembar Periksa bagian 13)
 - `js/jlb_kisah.js`: Kisah Akhlak screens (#belajar/ka): shelf and Buku Kisahku, pages with Bacakan, choices, Pesan, 8 question types, result and renungan (loaded on demand)
 - `js/jlb_buddy.js`: Jimon Teman Setia (jlb13, kid mode only): floating Jimon, greetings with the child's name, mission companion, eye rest, Perasaanku, night routine, gifts, room decorating, question of the day (loaded on demand by the hook at the end of `jlb_core.js`)
+- `js/jlb_tentang.js`: Tentang dan kontak, Donasi dakwah digital, Friday pop-up (jlb15). Fill `TENTANG_CFG` (PT name, WhatsApp, email, Instagram, QRIS picture path, monthly reports). The pop-up stays off until `DONASI.aktif = true` in `js/jlb_core.js`.
 - `js/jlb_main2.js`: Main bersama Musim 2 (jlb14): five canvas games (Pulang, Hujan Bintang, Menara Kardus, Kejar Tikus, Masak Sup) adapted from the WIRTIX game engines; pictures in `img/jlb/main2/` (loaded with #main)
 - `js/jlb_teman.js`: Jimon lebih hidup: moods, new room, feeding, Main bersama (#main, 5 games), Surat Jumat and weekly stickers (#surat) (loaded on demand)
 - `js/jlb_rekap.js`: Rekap, Hijriah and Ramadan, Keluarga (loaded on demand)
@@ -156,6 +157,12 @@ All punch, defence, exercise and warm-up pictures are in. The rear hook photos w
 - **Gifts**: toys for Jimon open at 10/25/45/70 missions (`jimon.gift.toys`); Jimon gives one furniture piece per week with 7+ missions (`jimon.gift.furn`).
   Everything owned appears in the room; "Tata kamar" drags them (`jimon.room` {item:{x, y, on}} in % of the room).
 - **Question of the day** in Ngobrol (makanan, warna, cita-cita, hewan, teman, pelajaran; at night "apa yang membuatmu senang" is not kept). Answers in `_ingat:<id>`, this phone only, used in Jimon's lines.
+
+## jlb15 (batch 2: foundation)
+- Sign-up asks only name and age (4–90). Under 13 gets the kids view by itself; an optional family code can be typed on the same screen. The new profile has `pend:1`.
+- **Gate**: while `PROF.pend` is set, Latihan screens (`home`, `plan`, `workouts`, `progress`) show `renderGate` in `ui.js`. "Mulai cek awal" opens the old check-up wizard from step 2; finishing it deletes `pend`. People created before jlb15 have no `pend`, so they never see the gate.
+- Puasa: the fasting card is gone from the Latihan home; the fasting tip on the today card only shows once fasting was logged in Misi.
+- Tentang/Donasi pages are routes `tentang` and `donasi`; entry is a card in Saya (adult and kids).
 
 ## jlb14 (Main bersama Musim 2)
 - Five new games in Main bersama, code in `js/jlb_main2.js` (one shared canvas runner `g2Run`, one object per game in `G2`).
