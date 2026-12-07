@@ -587,3 +587,5 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jscroll ol{margin:0;padding-left:26px}.jscroll li{margin:10px 0;padding-left:2px;font-size:16px}.jscroll li::marker{color:#A85705;font-weight:700}
 .jscroll .sc-src{display:block;margin-top:18px;text-align:center;color:#8A6B3A;font-size:12px}
 :root[data-theme="dark"] .jscroll .sc-body{background-color:#F3E7C8}
+
+.ka-opts button.ka-gone,.ka-faces button.ka-gone{opacity:.35;text-decoration:line-through;border-style:dashed}
