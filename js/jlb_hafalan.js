@@ -19,6 +19,7 @@ function hfDue(s) {
   return !!(r.ok && r.d && i < HF_RV.length && todayK() >= addDays(r.d, HF_RV[i]));
 }
 const hfShuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const hfImg = n => `<img class="hf-bg" src="img/jlb/hafalan/hf-${n}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
 const hfWords = t => t.split(/\s+/).filter(Boolean);
 
 function renderHafalan(a) {
@@ -39,7 +40,7 @@ function hfPeta() {
   const tile = x => {
     const r = hfRec(x.s), st = r.ok ? (hfDue(x.s) ? 'due' : 'ok') : (r.pr ? 'go' : '');
     const lab = r.ok ? (st === 'due' ? 'Waktunya diulang' : 'Sudah hafal') : (r.pr ? 'Sedang dihafal' : 'Belum');
-    return `<a class="hf-tile ${st}" href="#belajar/hf-${x.s}" aria-label="${esc(x.n)}, ${x.v.length} ayat, ${lab}"><b>${x.s}</b><span>${esc(x.n)}</span><small>${x.v.length} ayat</small><i aria-hidden="true">${r.ok ? (st === 'due' ? '⟳' : '✓') : ''}</i></a>`;
+    return `<a class="hf-tile ${st}" href="#belajar/hf-${x.s}" aria-label="${esc(x.n)}, ${esc(x.m)}, ${x.v.length} ayat, ${lab}">${hfImg(x.s)}<b>${x.s}</b><span>${esc(x.n)}</span><em>${esc(x.m)}</em><small>${x.v.length} ayat</small><i aria-hidden="true">${r.ok ? (st === 'due' ? '⟳' : '✓') : ''}</i></a>`;
   };
   $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><span class="jrow" style="gap:6px">${back('#belajar', 'Ke Belajar')}<h1>Hafalan Juz 30</h1></span>${jsoundBtn()}</div>
     ${hfSay(due.length ? 'Ada ' + due.length + ' surat yang waktunya diulang. Yuk murajaah dulu!' : nxt ? 'Mulai dari yang pendek ya. Coba surat ' + esc(nxt.n) + '.' : 'MasyaAllah, semua surat sudah hafal!')}
@@ -53,6 +54,8 @@ function hfPeta() {
 function hfHead(S) {
   const r = hfRec(S.s);
   return `<div class="jrow sp" style="padding-top:8px"><span class="jrow" style="gap:6px">${back('#belajar/hafalan', 'Ke peta surat')}<span><b>${esc(S.n)}</b><br><span class="jmut">QS ${S.s} · ${S.v.length} ayat · ${esc(S.m)}</span></span></span>${jsoundBtn()}</div>
+    <div class="hf-ban">${hfImg(S.s)}<div><b>${esc(S.n)}</b><span>${esc(S.m)}</span></div></div>
+    <details class="hf-sum"><summary>Rangkuman surat</summary><ul>${(S.r || []).map(t => '<li>' + esc(t) + '</li>').join('')}</ul><p class="jmut">Ringkasan pengantar, bukan terjemah. Terjemah resmi ada di bawah setiap ayat.</p></details>
     ${r.ok ? '<p class="jmut" style="margin:0">✓ Sudah hafal. Boleh diulang kapan saja.</p>' : ''}
     <div class="jtick" role="group" aria-label="Tahap hafalan">${HF_PH.map(([k, n]) => `<button class="jchip" data-hfph="${k}" aria-pressed="${HX.ph === k}">${n}</button>`).join('')}</div>`;
 }
