@@ -175,6 +175,7 @@ function renderBelajar() {
   if (!L2()['i:1']) l2put('i:1', e => { e.d = todayK(); });
   const a = ROUTE_ARG;
   if (a === 'roda') return renderRoda();
+  if (a === 'hafalan' || /^hf-\d+$/.test(a || '')) return jlazy(['hafalan', 'kids'], 'belajar', () => renderHafalan(a));
   if (a === 'kisah' || (a && /^k[aprn](-|$)/.test(a))) {
     const mods = ['kisahdata', 'kisah'].concat(a === 'kisah' ? ['kisah_rasul', 'kisah_nabi'] : a.startsWith('kr') ? ['kisah_rasul'] : a.startsWith('kn') ? ['kisah_nabi'] : []);
     return jlazy(mods, 'belajar', () => a === 'kisah' ? renderSeriPilih() : renderKA(a.startsWith('kp') ? 'ka' : a));
@@ -188,6 +189,7 @@ function pintuNav(cur) {
   const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur', '#belajar/jalur'], ['roda', 'Putaran', '#belajar/roda']];
   return `<nav class="jsub" aria-label="Pintu Belajar"><a href="#belajar" aria-label="Semua pintu">‹</a>${it.map(([k, t, h]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('')}<span class="jmut" style="padding:6px 8px;opacity:.6">Hafalan segera</span></nav>`;
 }
+const hafDone = () => Object.keys(L2()).filter(k => /^h:\d+$/.test(k) && L2()[k].ok).length;
 function renderHub() {
   LS = null;
   const tk = todayK(), A = L2(), P = pathItems(), done = P.filter(itemDone).length, cur = curItem(), curOpen = cur && islandState(cur.isl).open;
@@ -199,7 +201,7 @@ function renderHub() {
     ['Kisah', 'cerita_anak', 'baca', '#belajar/kisah', 'Akhlak ' + kdone('ka:') + ' dari 10 selesai', Math.round(kdone('ka:') / 10 * 100), true],
     ['Jalur Belajar', 'ilmu', '', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100), true],
     ['Putaran Ilmu', 'roda', '', '#belajar/roda', rodaToday ? 'Sudah diputar hari ini' : 'Putar roda, jawab soalnya', rodaToday ? 100 : 0, true],
-    ['Hafalan Juz 30', 'tilawah', '', '', 'Segera hadir', 0, false]];
+    ['Hafalan Juz 30', 'tilawah', '', '#belajar/hafalan', hafDone() + ' dari 37 surat hafal', Math.round(hafDone() / 37 * 100), true]];
   $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><h1>Belajar</h1><span class="jrow" style="gap:6px"><span class="jpill">${xpTotal()} XP</span>${jsoundBtn()}</span></div>
     <div class="jrow"><img src="${jimonFace('dengar')}" alt="Jimon" width="72" height="78"><span class="jmsg">Mau belajar apa hari ini? Pilih satu pintu, atau ikuti saranku.</span></div>
     ${curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjutkan: ${esc(cur.n)}</a>` : ''}
