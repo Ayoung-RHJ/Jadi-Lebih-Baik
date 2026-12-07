@@ -564,3 +564,10 @@ body.jaudio .jqari{display:block}
 .hf-sum ul{margin:8px 0;padding-left:20px;display:grid;gap:6px}
 .hf-sum{border:2px solid var(--jline);border-radius:14px;background:var(--jcard);padding:2px 14px}
 .hf-sum summary{cursor:pointer;font:800 .95rem var(--jfont);padding:12px 0;min-height:44px;display:flex;align-items:center}
+
+/* Tab Belajar Dewasa (jlb18): tanpa tampilan anak */
+body:not(.jkid) #v-belajar .jkidw{background:transparent}
+body:not(.jkid) #v-belajar .ka-cheer{display:none}
+/* Navigasi bawah: 5 atau 6 tab muat satu baris (jlb18) */
+.tabs nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tabs nav:has(a:nth-child(6)) a{font-size:.68rem;padding-left:0;padding-right:0}
