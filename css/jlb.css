@@ -589,3 +589,12 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 :root[data-theme="dark"] .jscroll .sc-body{background-color:#F3E7C8}
 
 .ka-opts button.ka-gone,.ka-faces button.ka-gone{opacity:.35;text-decoration:line-through;border-style:dashed}
+
+.jletter .kcov{display:block;width:60%;height:auto;border-radius:8px;margin:2px 0 4px;transform:rotate(1.5deg);box-shadow:0 2px 8px rgba(15,29,61,.18)}
+.jsheet>.jbs-calm{background:#0F1D3D;color:#E7EEFF}
+.jbs-calm h2{color:#fff}
+.jbs-calm .jmut{color:#B9C6E8}
+.jbs-calm .jbdoa{background:#1C2C57;color:#F4E6B8}
+.jbbreath{display:block;width:120px;height:120px;border-radius:50%;background:#2F80ED;opacity:.8;animation:jbbr 8s ease-in-out infinite}
+.jbbreath.still{animation:none}
+@keyframes jbbr{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}
