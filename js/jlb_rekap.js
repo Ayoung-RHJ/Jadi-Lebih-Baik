@@ -95,10 +95,15 @@ function renderKeluarga() {
   const del = new Set(store.get('pdel', [])), fam = PROFILES.filter(p => !del.has(p.id)), to = todayK(), from = dkey(jAdd(new Date(), -6)), pf = dkey(jAdd(new Date(), -13)), pt = dkey(jAdd(new Date(), -7));
   const rows = fam.map(p => { const now = xpRange(p.id, from, to), was = xpRange(p.id, pf, pt), d = pget(p.id, 'jlb:day', {}); let f = 0;
     for (let i = 0; i < 7; i++) { const r = d[dkey(jAdd(new Date(), -i))]; if (r) f += PR.filter(x => r.s && r.s[x] && r.s[x].f).length; }
-    return { p, now, up:now - was, f }; });
+    let sb = 0, ak = 0; for (let i = 0; i < 7; i++) { const r = d[dkey(jAdd(new Date(), -i))]; if (r) { if (r.s && r.s.subuh && r.s.subuh.f) sb++; if (Object.keys(r.m || {}).some(m => r.m[m]) || PR.some(x => r.s && r.s[x] && r.s[x].f)) ak++; } }
+    return { p, now, up:now - was, f, sb, ak }; });
   const top = rows.slice().sort((a, b) => b.up - a.up)[0], max = Math.max(1, ...rows.map(r => r.now));
+  const CH = [{ t:'Sholat fardhu 20 kali', k:'f', n:20 }, { t:'Sholat Subuh 5 hari', k:'sb', n:5 }, { t:'Aktif beramal 6 hari', k:'ak', n:6 }][Math.floor(kOf(to).getTime() / 6048e5) % 3];
+  const chDone = rows.filter(r => r[CH.k] >= CH.n).length;
   $('#v-keluarga').innerHTML = `<div class="jw"><section class="jhero" style="min-height:280px"><img class="bg" src="${jimg('keluarga/keluarga.webp')}" alt="Keluarga" loading="lazy"><div class="shade"></div><div class="jtop">${back('#taman')}</div>
     <span style="color:#F4D58A;font-weight:800;font-size:.8rem">REKAP KELUARGA JUMAT</span><h1>Pekan ini bersama</h1><span>${niceDate(kOf(from))} – ${niceDate(kOf(to))}</span></section>
+    <section class="jcard"><h2>Tantangan keluarga pekan ini</h2><b>${CH.t} per orang</b>${rows.map(r => `<div class="jrow" style="gap:8px"><span style="flex:0 0 64px;font-size:.85rem">${esc(r.p.name)}</span><div class="jbar" style="flex:1"><i style="width:${Math.min(100, Math.round(r[CH.k] / CH.n * 100))}%"></i></div><span class="jmut" style="flex:0 0 52px;text-align:right">${Math.min(r[CH.k], CH.n)}/${CH.n}${r[CH.k] >= CH.n ? ' ✓' : ''}</span></div>`).join('')}
+      <span class="jmut">${chDone === rows.length && rows.length ? 'MasyaAllah, semua sudah mencapainya. Kompak sekali!' : chDone + ' dari ' + rows.length + ' orang sudah mencapainya. Saling menyemangati, ya.'} Tantangan berganti setiap pekan.</span></section>
     <section class="jcard"><h2>Semangat semua</h2>${rows.map(r => `<div class="jrow"><span style="width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;${top && r === top && r.up > 0 ? 'box-shadow:0 0 0 3px #F2B705' : ''}">${avatarFor(r.p)}</span>
       <span style="flex:1"><b>${esc(r.p.name)}</b>${top && r === top && r.up > 0 ? ' <span class="jpill" style="background:#FFF4D6">Paling naik</span>' : ''}<div class="jbar"><i style="width:${r.now / max * 100}%"></i></div><span class="jmut">${r.f} sholat fardhu · ${r.now} XP</span></span>
       ${r.p.id !== CUR ? `<button class="jchip" data-fheart="${esc(r.p.name)}" aria-label="Kirim semangat ke ${esc(r.p.name)}">♥</button>` : ''}</div>`).join('')}

@@ -384,11 +384,15 @@ function jbKamarExtra() {
 }
 function jbSaveJ(fn) { const J = Object.assign({}, jget('jimon', {}) || {}); fn(J); jset('jimon', J); }
 function jbNightFlow(step) {
-  if (step === 1) { jbSheet(`<img class="jbs-pose jbreathe" src="${JBP('piyama_duduk')}" alt="Jimon memakai piyama"><h2>${esc(JBL.v_malam_malam)}</h2><p class="jmut">Jimon sudah memakai piyama bintangnya.</p>${jbtn('Lanjut', 'data-jbn="2"', 'block')}${jbtn('Nanti saja', 'data-jbx', 'ghost block')}`); return jbSay('v_malam_malam'); }
+  if (step === 1) { jbSheet(`<img class="jbs-pose jbreathe" src="${JBP('piyama_duduk')}" alt="Jimon memakai piyama"><h2>${esc(JBL.v_malam_malam)}</h2><p class="jmut">Jimon sudah memakai piyama bintangnya.</p>${jbtn('Lanjut', 'data-jbn="2"', 'block')}${jbtn('Nanti saja', 'data-jbx', 'ghost block')}`, 'jbs-calm'); return jbSay('v_malam_malam'); }
   if (step === 2) { $('#jbSheet .jbs').innerHTML = `<img class="jbs-pose" src="${JBP('piyama_tenang')}" alt="Jimon duduk tenang"><h2>Sebelum tidur, ayo berdoa dulu.</h2>
-      <div class="jbdoa"><b>Doa sebelum tidur</b><p>Bismika Allahumma amutu wa ahya.</p></div><p class="jmut">Baca bersama Ayah atau Ibu, ya. Jimon mendengarkan.</p>${jbtn('Sudah berdoa', 'data-jbn="3"', 'block')}`;
+      <div class="jbdoa"><b>Doa sebelum tidur</b><p>Bismika Allahumma amutu wa ahya.</p></div><p class="jmut">Baca bersama Ayah atau Ibu, ya. Jimon mendengarkan.</p>${jbtn('Sudah berdoa', 'data-jbn="2.5"', 'block')}`;
     return jbSay('v_malam_doa'); }
-  if (step === 3) { jbSaveJ(J => { J.tidur = true; J.piyama = todayK(); });
+  if (step === 2.5) { const rd = jbReduce();
+    $('#jbSheet .jbs').innerHTML = `<span class="jbbreath ${rd ? 'still' : ''}" aria-hidden="true"></span><h2 id="jbBr">Tarik napas pelan…</h2><p class="jmut">Tiga kali napas dalam, ya. Jimon ikut tenang.</p>${jbtn('Sudah tenang', 'data-jbn="3"', 'block')}`;
+    const w = ['Tarik napas pelan…', 'Hembuskan pelan…'], el = $('#jbBr'); let i = 0; const s = $('#jbSheet'); if (s && !rd) s._t = setInterval(() => { i++; const e = $('#jbBr'); if (e) e.textContent = w[i % 2]; if (i >= 6) clearInterval(s._t); }, 4000);
+    return jbSay('v_ajak_napas'); }
+  if (step === 3) { jbSaveJ(J => { J.tidur = true; J.piyama = todayK(); }); { const s = $('#jbSheet'); if (s) clearInterval(s._t); }
     $('#jbSheet .jbs').innerHTML = `<img class="jbs-pose jm-sleep" src="${JBP('piyama_tidur')}" alt="Jimon tidur"><h2>${esc(JBL.v_malam_tidur)}</h2><p class="jmut">${esc(JBL.v_malam_lampu)}</p>${jbtn('Selamat tidur, Jimon', 'data-jbx', 'navy block')}`;
     jvoice('v_malam_tidur', () => jvoice('v_malam_lampu')); jbuzz(20); if (document.body.dataset.view === 'saya') renderKamar(); }
 }

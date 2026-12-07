@@ -248,7 +248,7 @@ function paintKASoal() {
 function kaFinish() {
   const n = KX.n, before = kaRec(n), mum = KX.ok >= 9;
   let gain = 0, cover = false;
-  l2put(kaKey(n), x => { x.best = Math.max(x.best || 0, KX.ok); x.tries = (x.tries || 0) + 1; x.last = todayK();
+  l2put(kaKey(n), x => { x.best = Math.max(x.best || 0, KX.ok); x.tries = (x.tries || 0) + 1; x.last = todayK(); x.ti = KX.K.t; x.cv = typeof n === 'string' ? KX.K.img + '_p1' : 'k' + n + '_1';
     if (!x.done) { x.done = 1; x.d = todayK(); x.xp = (x.xp || 0) + 10; gain += 10; }
     if (mum && !x.mum) { x.mum = 1; x.md = todayK(); x.xp = (x.xp || 0) + 5; gain += 5; cover = true; } });
   const P = kaProg(); delete P[n]; jset('kaprog', P);

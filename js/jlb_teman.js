@@ -258,11 +258,12 @@ const stickerOf = wk => JSTK[Math.floor(kOf(wk).getTime() / 6048e5) % JSTK.lengt
 function suratData() {
   const fri = lastFri(), from = dkey(jAdd(fri, -6)), to = dkey(fri), days = jget('day', {}) || {}, inR = k => k >= from && k <= to;
   let misi = 0, subuh = 0; Object.keys(days).filter(inR).forEach(k => { const d = days[k]; misi += Object.keys(d.m || {}).filter(m => d.m[m]).length; if (d.s && d.s.subuh && d.s.subuh.f) subuh++; });
-  const A = jget('learn2', {}) || {}, kisah = Object.keys(A).filter(k => k.startsWith('ka:') && inR(A[k].last || A[k].d || '')).length;
+  const A = jget('learn2', {}) || {}, kItems = Object.keys(A).filter(k => /^k[arn]:/.test(k) && inR(A[k].last || A[k].d || '')), kisah = kItems.length;
+  const kLast = kItems.map(k => A[k]).filter(r => r.ti && r.cv).sort((a, b) => String(b.last || b.d).localeCompare(String(a.last || a.d)))[0];
   const gerak = (ps.get('log', []) || []).filter(e => e && inR(e.d || '')).length;
   const best = subuh >= 5 ? 'kamu sholat Subuh ' + subuh + ' hari pekan ini!' : misi >= 10 ? 'kamu menyelesaikan ' + misi + ' misi pekan ini!' : kisah ? 'kamu membaca ' + kisah + ' kisah bersamaku!' : gerak ? 'kamu bergerak bersamaku ' + gerak + ' kali!' : subuh ? 'kamu sholat Subuh ' + subuh + ' hari pekan ini!' : 'kamu terus mencoba. Itu sudah hebat!';
   const doneAll = typeof KA !== 'undefined' ? Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length >= KA.length : false;
-  return { fri, stats:[[misi, 'misi selesai', '#0E7C66'], [kisah, 'kisah dibaca', '#2450D6'], [gerak, 'kali Gerak bersamaku', '#A85705'], [subuh, 'Subuh tepat waktu', '#6B3FC4']],
+  return { fri, kis:kLast ? { t:kLast.ti, cv:kLast.cv } : null, stats:[[misi, 'misi selesai', '#0E7C66'], [kisah, 'kisah dibaca', '#2450D6'], [gerak, 'kali Gerak bersamaku', '#A85705'], [subuh, 'Subuh tepat waktu', '#6B3FC4']],
     best, next:doneAll ? 'Pekan depan, yuk kita terus berbuat baik bersama.' : 'Pekan depan, yuk kita baca satu kisah baru bersama.' };
 }
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -278,7 +279,7 @@ function renderSurat() {
       <span class="dt">Jumat, ${D.fri.getDate()} ${BULAN[D.fri.getMonth()]}</span><span class="to">Untuk ${esc(PROF.name)} sahabatku,</span>
       <p>Assalamualaikum! Pekan ini aku senang sekali menemanimu.${D.stats.some(([v]) => v) ? ' Lihat apa saja yang sudah kamu lakukan:' : ''}</p>
       ${D.stats.filter(([v]) => v).map(([v, n, c]) => `<span><b style="color:${c}">★ ${v}</b> ${n}</span>`).join('')}
-      <p>Yang paling membuatku bangga: <u>${esc(D.best)}</u> MasyaAllah.</p><p>${D.next}</p>
+      <p>Yang paling membuatku bangga: <u>${esc(D.best)}</u> MasyaAllah.</p>${D.kis ? `<p>Kisah yang kita baca: <u>${esc(D.kis.t)}</u></p><img class="kcov" src="${jimg('kisah/' + D.kis.cv + '.webp')}" alt="Sampul kisah ${esc(D.kis.t)}" loading="lazy" onerror="this.remove()">` : ''}<p>${D.next}</p>
       <div class="sign"><span>Salam sayang,<br>Jimon</span><img class="paw" src="${JPOSE('cap_kaki')}" alt="Cap kaki Jimon"></div></section>
     <button class="jb block jwa" data-sshare>Bagikan ke WhatsApp</button>
     <section class="jcard jk-fish" style="background:var(--jkidcard)"><img src="${jimg('jimon/stiker/st_' + st + '.webp')}" alt="Stiker ${JSTK_N[st]}" width="64" height="64" class="${got ? '' : 'jbreathe'}"><span><b>Stiker pekan ini: ${JSTK_N[st]}</b><br><span class="jmut">8 stiker berganti setiap pekan</span></span>${jbtn(got ? 'Tersimpan' : 'Ambil stiker', 'data-sstk ' + (got ? 'disabled' : ''), 'green')}</section>
@@ -289,6 +290,7 @@ function renderSurat() {
 async function suratImage() {
   const D = suratData(), W = 1080, c = document.createElement('canvas'), x = c.getContext('2d');
   try { await document.fonts.load('700 60px Caveat'); await document.fonts.load('500 46px Caveat'); } catch (e) {}
+  let cov = null; if (D.kis) { cov = new Image(); cov.src = jimg('kisah/' + D.kis.cv + '.webp'); try { await cov.decode(); } catch (e) { cov = null; } }
   const font = (w, s) => `${w} ${s}px Caveat, Saira, system-ui, sans-serif`;
   const wrap = (t, maxW) => { const out = []; let cur = ''; t.split(' ').forEach(w => { const n = cur ? cur + ' ' + w : w; if (x.measureText(n).width > maxW && cur) { out.push(cur); cur = w; } else cur = n; }); out.push(cur); return out; };
   /* lay out first, then size the picture to fit */
@@ -300,6 +302,8 @@ async function suratImage() {
   D.stats.filter(([v]) => v).forEach(([v, n, col]) => add('★ ' + v + ' ' + n, 50, 700, col));
   add('Yang paling membuatku bangga: ' + D.best + ' MasyaAllah.');
   add(D.next); y += 30;
+  if (D.kis) add('Kisah yang kita baca: ' + D.kis.t, 46, 700, '#6B3FC4');
+  const cvY = y - 30; if (cov) y += 250;
   const sy = y, H = sy + 260; c.width = W; c.height = H;
   x.fillStyle = '#EAF3FF'; x.fillRect(0, 0, W, H);
   x.save(); x.translate(W / 2, H / 2); x.rotate(-0.012); x.translate(-W / 2, -H / 2);
@@ -309,6 +313,7 @@ async function suratImage() {
   const pen = new Image(); pen.src = JPOSE('menulis'); const paw = new Image(); paw.src = JPOSE('cap_kaki');
   await Promise.all([pen, paw].map(im => im.decode ? im.decode().catch(() => {}) : null));
   try { x.drawImage(pen, W - 310, 80, 210, 210 * pen.naturalHeight / pen.naturalWidth); } catch (e) {}
+  if (cov) try { x.drawImage(cov, 150, cvY, 380, 380 * cov.naturalHeight / cov.naturalWidth); } catch (e) {}
   L.forEach(([t, s, w, col, ly]) => { x.font = font(w, s); x.fillStyle = col; x.fillText(t, 150, ly); });
   x.font = font(500, 54); x.fillStyle = '#1E3A8A'; x.textAlign = 'right'; x.fillText('Salam sayang,', W - 300, sy + 40); x.fillText('Jimon', W - 300, sy + 104); x.textAlign = 'left';
   try { x.drawImage(paw, W - 280, sy - 20, 170, 170 * paw.naturalHeight / paw.naturalWidth); } catch (e) {}
