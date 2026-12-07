@@ -87,6 +87,7 @@ function kaOpen(n) {
 }
 function renderKAStory(n) {
   if (!kaOpen(n)) { location.hash = kaBack(n); return; }
+  if (KX.ph === 'gulung') return paintKAGulung();
   if (KX.ph === 'pesan') return paintKAPesan();
   if (KX.ph === 'soal') return paintKASoal();
   if (KX.ph === 'hasil') return paintKAHasil();
@@ -117,6 +118,7 @@ function paintKAPage() {
     <section class="ka-text" aria-label="Teks cerita">${all.map(para).join('')}</section>
     ${kaTTS() ? `<button class="jb gold block" data-karead aria-pressed="${!!KX.reading}">${KX.reading ? 'Berhenti' : 'Bacakan'}</button>` : ''}
     ${choice}${jim}
+    ${i === 7 && solved && K.khutbah ? `<section class="jcard ka-gulbtn"><span class="ka-gi" aria-hidden="true"><i></i></span><span><b>Pesan Terakhir Rasulullah</b><br><span class="jmut">Khutbah Wada di Arafah dan Mina, lengkap.</span></span>${jbtn('Buka gulungan', 'data-kagul', 'green')}</section>` : ''}
     <div class="jrow ka-nav">${jbtn('Sebelumnya', 'data-kaprev ' + (i ? '' : 'disabled'), 'ghost')}${solved ? jbtn(i === 7 ? 'Pesan dari kisah ini' : 'Berikutnya', 'data-kanext') : jbtn('Pilih dulu ya', 'disabled')}</div></div>`;
   if (!C && !KX.heard[i] && !KX.reading) { clearTimeout(KX.tm); const w = (P.a + ' ' + P.b).split(' ').length; KX.tm = setTimeout(() => { if (KX && KX.ph === 'baca' && KX.pg === i && !KX.reading) { KX.heard[i] = true; paintKAPage(); } }, Math.max(7000, w * 260)); }
 }
@@ -126,6 +128,44 @@ function kaRead() {
   KX.reading = true; clearTimeout(KX.tm); paintKAPage();
   kaSpeak(list, i => { KX.cur = i; if (KX.pg === pg && KX.ph === 'baca') paintKAPage(); },
     () => { if (!KX || KX.pg !== pg) return; KX.reading = false; KX.cur = -1; KX.heard[pg] = true; jvoice('meong_1'); paintKAPage(); });
+}
+
+/* ---------------- Gulungan: Pesan Terakhir (bab 23) ---------------- */
+function paintKAGulung() {
+  const H = KX.K.khutbah; if (!H) { KX.ph = 'baca'; return paintKAPage(); }
+  let n = 0;
+  $('#v-belajar').innerHTML = `<div class="jw jkidw">${kaHead('Pesan terakhir')}
+    <section class="jscroll" aria-label="${esc(H.judul)}"><i class="rod" aria-hidden="true"></i><div class="sc-body"><i class="tape" aria-hidden="true"></i>
+      <h2>${esc(H.judul)}</h2><span class="sc-sub">${esc(H.sub)}</span>
+      ${H.g.map(g => `<h3>${esc(g.h)}</h3><ol start="${n + 1}">${g.i.map(t => { n++; return `<li>${esc(t)}</li>`; }).join('')}</ol>`).join('')}
+      <span class="sc-src">${esc(H.sumber)}</span></div><i class="rod" aria-hidden="true"></i></section>
+    <button class="jb block jwa" data-kagulshare>Bagikan ke WhatsApp</button>
+    <div class="jrow ka-nav">${jbtn('Kembali ke cerita', 'data-kagulback', 'ghost')}${jbtn('Pesan dari kisah ini', 'data-kagulnext')}</div></div>`;
+}
+async function kaGulungImage() {
+  const H = KX.K.khutbah, W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'), F = (w, s) => `${w} ${s}px Georgia, 'Times New Roman', serif`;
+  const wrap = (t, maxW, font) => { x.font = font; const out = []; let cur = ''; t.split(' ').forEach(w => { const m = cur ? cur + ' ' + w : w; if (x.measureText(m).width > maxW && cur) { out.push(cur); cur = w; } else cur = m; }); out.push(cur); return out; };
+  const L = []; let y = 250, n = 0; const IW = W - 300;
+  L.push(['t', H.judul, 76, '#5A3A12', y - 100]); L.push(['s', H.sub, 36, '#8A6B3A', y - 48]);
+  H.g.forEach(g => { y += 30; L.push(['h', g.h, 40, '#A85705', y]); y += 58;
+    g.i.forEach(t => { n++; wrap(n + '. ' + t, IW, F(500, 36)).forEach(l => { L.push(['p', l, 36, '#33261A', y]); y += 52; }); y += 18; }); });
+  L.push(['s', H.sumber + ' · JLB · Jadi Lebih Baik', 30, '#8A6B3A', y + 30]);
+  const HT = y + 110; c.width = W; c.height = HT;
+  x.fillStyle = '#EAF3FF'; x.fillRect(0, 0, W, HT);
+  x.fillStyle = '#FBF1D8'; x.shadowColor = 'rgba(60,40,10,.25)'; x.shadowBlur = 30; x.fillRect(90, 60, W - 180, HT - 120); x.shadowBlur = 0;
+  x.fillStyle = '#C79A4B'; x.fillRect(60, 40, W - 120, 36); x.fillRect(60, HT - 76, W - 120, 36);
+  x.fillStyle = '#E8C47A'; x.fillRect(60, 48, W - 120, 8); x.fillRect(60, HT - 68, W - 120, 8);
+  L.forEach(([k, t, s, col, ly]) => { x.font = F(k === 't' || k === 'h' ? 700 : 500, s); x.fillStyle = col; x.textAlign = k === 't' || k === 's' ? 'center' : 'left'; x.fillText(t, k === 't' || k === 's' ? W / 2 : 150, ly); });
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+async function kaGulungShare() {
+  const txt = 'Pesan terakhir Rasulullah (Khutbah Wada) dari JLB · Jadi Lebih Baik.';
+  try {
+    const blob = await kaGulungImage(), file = new File([blob], 'khutbah-wada.png', { type:'image/png' });
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], title:'Khutbah Wada', text:txt }); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    jtoast('Gambar tersimpan. Kirim lewat WhatsApp ya.');
+  } catch (e) { if (e && e.name === 'AbortError') return; location.href = 'https://wa.me/?text=' + encodeURIComponent(txt); }
 }
 
 /* ---------------- Pesan dari kisah ini ---------------- */
@@ -242,11 +282,15 @@ function renderKA(a) {
   const n = Number(a.slice(3)); return renderKAStory(n);
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-kapet],[data-karead],[data-kach],[data-kaprev],[data-kanext],[data-kapread],[data-kaback],[data-kasoal],[data-kaopt],[data-kaur],[data-kasal],[data-kasar],[data-kacheck],[data-kaqn],[data-karen]');
+  const t = e.target.closest('[data-kapet],[data-karead],[data-kach],[data-kaprev],[data-kanext],[data-kapread],[data-kaback],[data-kasoal],[data-kaopt],[data-kaur],[data-kasal],[data-kasar],[data-kacheck],[data-kaqn],[data-karen],[data-kagul],[data-kagulback],[data-kagulnext],[data-kagulshare]');
   if (!t || t.disabled) return;
   const ds = t.dataset;
   if (ds.kapet !== undefined) { KAPET++; jvoice(KAPET % 3 ? 'dengkur' : 'tertawa'); if (typeof jimonMood === 'function') jimonMood('elus'); return renderKARak(); }
   if (!KX) return;
+  if (ds.kagul !== undefined) { kaStop(); KX.ph = 'gulung'; window.scrollTo(0, 0); return paintKAGulung(); }
+  if (ds.kagulback !== undefined) { KX.ph = 'baca'; KX.pg = 7; window.scrollTo(0, 0); return paintKAPage(); }
+  if (ds.kagulnext !== undefined) { KX.ph = 'pesan'; window.scrollTo(0, 0); return paintKAPesan(); }
+  if (ds.kagulshare !== undefined) return kaGulungShare();
   if (ds.karead !== undefined) return kaRead();
   if (ds.kach !== undefined) { const i = KX.pg, C = KX.K.pages[i].ch, j = Number(ds.kach); kaStop();
     if (j === C.best) { KX.picked[i] = j; jvoice('k_hebat'); }
