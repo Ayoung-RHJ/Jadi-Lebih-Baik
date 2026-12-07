@@ -574,3 +574,16 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 
 .jdoor{width:100%;object-fit:cover;border-radius:14px;display:block}
 .jgrid2>.jcard:has(.jdoor){overflow:hidden}
+
+/* Gulungan: Pesan Terakhir (bab 23) */
+.ka-gulbtn{flex-direction:row;align-items:center;gap:12px;background:#FBF1D8;border:2px solid #E8C47A;color:#33261A}.ka-gulbtn .jmut{color:#6B5530}
+.ka-gi{flex:none;width:44px;height:52px;position:relative}.ka-gi i{position:absolute;left:6px;right:6px;top:8px;bottom:8px;background:#FFF8E4;border:2px solid #C79A4B;border-radius:3px}.ka-gi::before,.ka-gi::after{content:"";position:absolute;left:0;right:0;height:9px;background:#C79A4B;border-radius:5px}.ka-gi::before{top:0}.ka-gi::after{bottom:0}
+.jscroll{margin:18px 2px 0;display:flex;flex-direction:column;filter:drop-shadow(0 10px 18px rgba(60,40,10,.18))}
+.jscroll .rod{display:block;height:20px;border-radius:10px;background:linear-gradient(180deg,#E8C47A,#C79A4B 55%,#A9792E);margin:0 -6px;position:relative;z-index:1}
+.jscroll .sc-body{position:relative;background:#FBF1D8;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(199,154,75,.22) 31px 32px);color:#33261A;padding:26px 18px 22px;margin:-2px 8px;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.jscroll .tape{position:absolute;top:-6px;left:50%;width:96px;height:22px;margin-left:-48px;background:rgba(242,183,5,.55);transform:rotate(-2deg)}
+.jscroll h2{margin:6px 0 0;text-align:center;color:#5A3A12;font-size:26px}.jscroll .sc-sub{display:block;text-align:center;color:#8A6B3A;font-size:14px;margin-bottom:6px}
+.jscroll h3{margin:20px 0 4px;color:#A85705;font-size:16px;border-bottom:1px solid rgba(199,154,75,.5);padding-bottom:3px}
+.jscroll ol{margin:0;padding-left:26px}.jscroll li{margin:10px 0;padding-left:2px;font-size:16px}.jscroll li::marker{color:#A85705;font-weight:700}
+.jscroll .sc-src{display:block;margin-top:18px;text-align:center;color:#8A6B3A;font-size:12px}
+:root[data-theme="dark"] .jscroll .sc-body{background-color:#F3E7C8}
