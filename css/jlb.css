@@ -571,3 +571,6 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 /* Navigasi bawah: 5 atau 6 tab muat satu baris (jlb18) */
 .tabs nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .tabs nav:has(a:nth-child(6)) a{font-size:.68rem;padding-left:0;padding-right:0}
+
+.jdoor{width:100%;object-fit:cover;border-radius:14px;display:block}
+.jgrid2>.jcard:has(.jdoor){overflow:hidden}
