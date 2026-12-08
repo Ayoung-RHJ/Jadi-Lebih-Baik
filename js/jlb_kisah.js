@@ -108,7 +108,7 @@ function paintKAPage() {
       : solved ? kaJimon(jimg('jimon/pose/p_lompat.webp'), 'MasyaAllah, pilihan yang baik! Ayo lihat apa yang terjadi!', '', 'ka-hop')
       : kaJimon(jimonFace('peduli'), esc(C.nudge), C.nd ? 'dalil: ' + C.nd : '');
   } else if (KX.heard[i] && P.j) jim = kaJimonR(kaPoseFor(P.j), esc(P.j), P.jd ? 'dalil: ' + P.jd : '', 'ka-rise');
-  else jim = kaJimonR(KA_J0, KX.reading ? 'Aku ikut mendengarkan…' : i === 0 ? 'Tekan Bacakan, aku ikut dengar ceritanya!' : 'Lanjut! Kita baca halaman ini bersama.');
+  else jim = kaJimonR(jimg('jimon/pose/p_duduk_dengar.webp'), KX.reading ? 'Aku ikut mendengarkan…' : i === 0 ? 'Tekan Bacakan, aku ikut dengar ceritanya!' : 'Lanjut! Kita baca halaman ini bersama.');
   const choice = C ? `<span class="ka-tag">Kamu yang memilih!</span><h2>${esc(C.q)}</h2>
     <div class="ka-opts">${KX.order[i].map(j => { const ok = solved && j === C.best, no = tried.includes(j);
       return `<button data-kach="${j}" class="${ok ? 'ok' : no ? 'no' : ''}" ${solved || no ? 'disabled' : ''} aria-pressed="${ok}">${esc(C.o[j])}</button>`; }).join('')}</div>` : '';
@@ -237,7 +237,7 @@ function paintKASoal() {
     : q.ty === 'kb' ? `<b class="ka-qh">${esc(q.q).replace(esc(q.w), '<mark>' + esc(q.w) + '</mark>')}</b>` : `<b class="ka-qh">${esc(q.q)}</b>`;
   const tip = { pg:'Ingat lagi ceritanya. Pelan-pelan saja!', bs:'Benar atau salah, ya?', ur:'Ingat lagi urutan ceritanya.', sb:'Siapa ya yang berkata begitu?', sa:'Apa yang terjadi karena perbuatan itu?', pt:'Coba bayangkan jadi tokohnya saat itu…', kb:'Ingat kalimatnya di cerita.', dl:'Ingat Pesan dari kisah ini.' }[q.ty];
   const hinted = KX.hint != null;
-  const fb = !KX.chk ? kaJimon(KA_J0, hinted ? 'Aku coret satu jawaban yang salah. Sekarang pilih yang paling tepat, ya!' : tip) : ok ? kaJimon(jimonFace('tertawa'), (hinted ? 'Benar! Kamu mau bertanya dan berusaha. Itu hebat.' : jpick(['MasyaAllah, benar!', 'Tepat! Kamu menyimak dengan baik.', 'Hebat, kamu ingat!'])) + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise')
+  const fb = !KX.chk ? kaJimon(jimg('jimon/pose/p_' + (hinted ? 'menunjuk' : 'berpikir') + '.webp'), hinted ? 'Aku coret satu jawaban yang salah. Sekarang pilih yang paling tepat, ya!' : tip) : ok ? kaJimon(hinted ? jimg('jimon/pose/p_kaget_senang.webp') : jimonFace('tertawa'), (hinted ? 'Benar! Kamu mau bertanya dan berusaha. Itu hebat.' : jpick(['MasyaAllah, benar!', 'Tepat! Kamu menyimak dengan baik.', 'Hebat, kamu ingat!'])) + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise')
     : kaJimon(jimonFace('peduli'), 'Hampir! Lihat jawaban yang benar ya. Kita belajar bersama.' + (q.ex ? ' ' + esc(q.ex[0].toUpperCase() + q.ex.slice(1)) + '.' : ''), '', 'ka-rise');
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${kaHead('Soal ' + (KX.qi + 1) + ' / ' + n)}<div class="ka-qbar" aria-hidden="true">${bar}</div>
     <section class="jcard ka-q" style="background:var(--jkidcard)"><span class="ka-tag b">${KA_TY[q.ty]}</span>${qtext}${body}</section>${fb}

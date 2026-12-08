@@ -135,7 +135,7 @@ function jbGreet(view) {
   else id = { malam:now.getHours() >= 4 ? 'v_sapa_pagi' : 'v_sapa_malam', subuh:'v_sapa_pagi', pagi:'v_sapa_pagi', siang:'v_sapa_siang', sore:'v_sapa_sore', maghrib:'v_sapa_maghrib', isya:'v_sapa_malam' }[sl];
   jbPut(x => { x.greet = tk; x.last = tk; });
   if (!then && Object.keys(jget('kaprog', {}) || {}).length) then = () => setTimeout(() => jbSay('', { text:'Ada kisah yang belum selesai kamu baca. Lanjut, yuk? Buka menu Belajar.', hold:4800 }), 400);
-  setTimeout(() => { if (view === 'saya' && typeof renderKamar === 'function' && document.body.dataset.view === 'saya') renderKamar(); jbSay(id, { name:true, then }); }, view === 'taman' || view === 'saya' ? 700 : 1700);
+  setTimeout(() => { if (view === 'saya' && typeof renderKamar === 'function' && document.body.dataset.view === 'saya') renderKamar(); jbSay(id, { name:true, then, pose: id === 'v_malam_pagi' ? '' : 'salam', poseMs:2600 }); }, view === 'taman' || view === 'saya' ? 700 : 1700);
 }
 
 /* ---- events from other screens: 'misi', 'lentera', 'kisah' ---- */
@@ -146,8 +146,8 @@ function jbuddyReact(ev, delay = 0) {
     const tk = todayK(), first = jbS().masya !== tk;
     if ((ev === 'misi' || ev === 'kisah') && first) { jbPut(x => { x.masya = tk; }); return jbSay('v_puji_masya', { name:true, pose:'lompat', poseMs:2600 }); }
     if (ev === 'misi') { const d = dayOf(tk), l = typeof kidMisList === 'function' ? kidMisList() : [], n = l.filter(m => (d.m || {})[m]).length;
-      return jbSay(l.length && n === l.length ? 'v_puji_rekor' : jpick(['v_puji_misi', 'v_puji_misi', 'v_pendek_horee', 'v_puji_bangga']), { pose:'lompat', poseMs:2000, text:l.length && n === l.length ? 'Semua misi hari ini selesai! Wah, ini rekor baru!' : '' }); }
-    if (ev === 'lentera') return jbSay('v_puji_lentera', { pose:'peluk_bintang', poseMs:2200 });
+      return jbSay(l.length && n === l.length ? 'v_puji_rekor' : jpick(['v_puji_misi', 'v_puji_misi', 'v_pendek_horee', 'v_puji_bangga']), { pose: l.length && n === l.length ? 'sorak' : 'lompat', poseMs:2000, text:l.length && n === l.length ? 'Semua misi hari ini selesai! Wah, ini rekor baru!' : '' }); }
+    if (ev === 'lentera') return jbSay('v_puji_lentera', { pose:'bawa_lentera', poseMs:2600 });
     if (ev === 'kisah') return jbSay('v_puji_bangga', { pose:'lompat' });
   }, delay);
 }
@@ -313,8 +313,8 @@ document.addEventListener('click', e => {
 
 /* ---------------- Perasaanku hari ini ---------------- */
 const RASA = {
-  senang:['😊', 'Senang', 'tertawa_guling', 'v_rasa_gembira'], sedih:['😢', 'Sedih', 'peluk_hati', 'v_rasa_sedih'], marah:['😠', 'Marah', 'khawatir', 'v_rasa_marah'],
-  takut:['😨', 'Takut', 'khawatir', 'v_rasa_takut'], capek:['😴', 'Capek', 'menguap', 'v_rasa_capek']
+  senang:['😊', 'Senang', 'tertawa_guling', 'v_rasa_gembira'], sedih:['😢', 'Sedih', 'temani_sedih', 'v_rasa_sedih'], marah:['😠', 'Marah', 'khawatir', 'v_rasa_marah'],
+  takut:['😨', 'Takut', 'temani_sedih', 'v_rasa_takut'], capek:['😴', 'Capek', 'menguap', 'v_rasa_capek']
 };
 function rasaCard() {
   const r = (jget('rasa', {}) || {})[todayK()];
@@ -343,7 +343,7 @@ document.addEventListener('click', e => {
   if (ds.rasa) return rasaOpen(ds.rasa);
   if (ds.rasaedit !== undefined) { JBD.rasaEdit = true; return renderKidHome(); }
   if (ds.rasanapas !== undefined) { t.remove(); return rasaNapas(); }
-  if (ds.rasapeluk !== undefined) { t.remove(); const p = $('#jbSheet .jbs-pose'); if (p) { p.src = JBP('peluk_hati'); p.insertAdjacentHTML('afterend', '<span class="jbs-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>'); } jbuzz([20, 40, 20]); return jvoice('v_rasa_peluk'); }
+  if (ds.rasapeluk !== undefined) { t.remove(); const p = $('#jbSheet .jbs-pose'); if (p) { p.src = JBP('peluk_anak'); p.insertAdjacentHTML('afterend', '<span class="jbs-hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>'); } jbuzz([20, 40, 20]); return jvoice('v_rasa_peluk'); }
   if (ds.rasaok !== undefined) { jbClose(); jvoice('v_rasa_cerita'); }
 });
 
