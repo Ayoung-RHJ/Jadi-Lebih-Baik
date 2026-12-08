@@ -114,7 +114,7 @@ function paintKAPage() {
       return `<button data-kach="${j}" class="${ok ? 'ok' : no ? 'no' : ''}" ${solved || no ? 'disabled' : ''} aria-pressed="${ok}">${esc(C.o[j])}</button>`; }).join('')}</div>` : '';
   $('#v-belajar').innerHTML = `<div class="jw jkidw ka-paper">${kaHead('Hal. ' + (i + 1) + ' / 8')}
     <div class="ka-dots" aria-hidden="true">${dots}</div>
-    <div class="ka-pic"><img src="${kaImg(K.n, i + 1)}" alt="Gambar halaman ${i + 1}" width="1024" height="576" decoding="async"></div>
+    <div class="ka-pic"><img src="${kaImg(K.n, i + 1)}" alt="Gambar halaman ${i + 1}" width="1024" height="576" decoding="async" onload="if(this.naturalHeight>this.naturalWidth)this.parentNode.classList.add('ka-tall')"></div>
     <section class="ka-text" aria-label="Teks cerita">${all.map(para).join('')}</section>
     ${kaTTS() ? `<button class="jb gold block" data-karead aria-pressed="${!!KX.reading}">${KX.reading ? 'Berhenti' : 'Bacakan'}</button>` : ''}
     ${choice}${jim}
