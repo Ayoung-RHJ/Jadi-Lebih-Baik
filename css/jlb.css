@@ -572,7 +572,8 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tabs nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .tabs nav:has(a:nth-child(6)) a{font-size:.68rem;padding-left:0;padding-right:0}
 
-.jdoor{width:100%;object-fit:cover;border-radius:14px;display:block}
+.jdoor{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:14px;display:block}
+.jgrid2>.jcard:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
 .jgrid2>.jcard:has(.jdoor){overflow:hidden}
 
 /* Gulungan: Pesan Terakhir (bab 23) */
