@@ -268,7 +268,20 @@ function suratData() {
 }
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 function caveat() { if (!$('#caveatFont')) { const l = document.createElement('link'); l.id = 'caveatFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap'; document.head.appendChild(l); } }
-let SURAT_V = '';
+let ALB_TAB = 'pekan';
+function albumHTML(album) {
+  const tabs = [['pekan', 'Pekan'], ['kr', 'Rasulullah'], ['kn', 'Para Nabi']];
+  let items, got;
+  if (ALB_TAB === 'pekan') { items = JSTK.map(s => [s, JSTK_N[s], album.includes(s)]); }
+  else { const n = KSTK_N[ALB_TAB].length; items = KSTK_N[ALB_TAB].map((nm, i) => [kstkId(ALB_TAB, i + 1).slice(3), nm, kstkDone(ALB_TAB, i + 1)]);
+    items.push([ALB_TAB === 'kr' ? 'tamat_kr' : 'tamat_kn', 'Tamat', kstkAll(ALB_TAB)]); }
+  got = items.filter(x => x[2]).length;
+  const tot = JSTK.length + KSTK_N.kr.length + KSTK_N.kn.length + 2, all = album.length + ['kr', 'kn'].reduce((a, s) => a + KSTK_N[s].filter((_, i) => kstkDone(s, i + 1)).length + (kstkAll(s) ? 1 : 0), 0);
+  return `<div class="jrow sp"><h2>Album stikerku</h2><span class="jpill">${all} / ${tot}</span></div>
+    <div class="jalb-tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${ALB_TAB === k}" class="${ALB_TAB === k ? 'on' : ''}" data-stab="${k}">${l}</button>`).join('')}</div>
+    <div class="jg-album">${items.map(([s, nm, ok]) => `<img src="${jimg('jimon/stiker/st_' + s + '.webp')}" alt="${ok ? nm : 'Stiker belum didapat'}" loading="lazy" class="${ok ? '' : 'off'}">`).join('')}</div>
+    ${ALB_TAB === 'pekan' ? '' : `<p class="jmut" style="text-align:center;margin:8px 0 0">${got} dari ${items.length}. Selesaikan kisahnya untuk mendapat stiker.</p>`}`;
+}let SURAT_V = '';
 function renderSurat() {
   if (!suratOpen()) { $('#v-surat').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#saya')}<h1>Surat dari Jimon</h1></div><section class="jcard" style="background:var(--jkidcard)"><p>Jimon menulis surat setiap hari <b>Jumat</b>. Tunggu suratnya ya!</p></section></div>`; return; }
   caveat();
@@ -283,8 +296,7 @@ function renderSurat() {
       <div class="sign"><span>Salam sayang,<br>Jimon</span><img class="paw" src="${JPOSE('cap_kaki')}" alt="Cap kaki Jimon"></div></section>
     <button class="jb block jwa" data-sshare>Bagikan ke WhatsApp</button>
     <section class="jcard jk-fish" style="background:var(--jkidcard)"><img src="${jimg('jimon/stiker/st_' + st + '.webp')}" alt="Stiker ${JSTK_N[st]}" width="64" height="64" class="${got ? '' : 'jbreathe'}"><span><b>Stiker pekan ini: ${JSTK_N[st]}</b><br><span class="jmut">8 stiker berganti setiap pekan</span></span>${jbtn(got ? 'Tersimpan' : 'Ambil stiker', 'data-sstk ' + (got ? 'disabled' : ''), 'green')}</section>
-    <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Album stikerku</h2><span class="jpill">${album.length} / ${JSTK.length}</span></div>
-      <div class="jg-album">${JSTK.map(s => `<img src="${jimg('jimon/stiker/st_' + s + '.webp')}" alt="${JSTK_N[s]}" loading="lazy" class="${album.includes(s) ? '' : 'off'}">`).join('')}</div></section></div>`;
+    <section class="jcard" style="background:var(--jkidcard)">${albumHTML(album)}</section></div>`;
 }
 /* the letter as a picture, to share in the family WhatsApp group */
 async function suratImage() {
@@ -333,7 +345,7 @@ async function suratShare() {
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-jglock],[data-jgstart],[data-jgtiru],[data-jgspot],[data-jgnext],[data-jgdengar],[data-jgsuara],[data-jgadab],[data-jgcek],[data-jgulang],[data-sshare],[data-sstk],[data-kfeed]');
+  const t = e.target.closest('[data-jglock],[data-jgstart],[data-jgtiru],[data-jgspot],[data-jgnext],[data-jgdengar],[data-jgsuara],[data-jgadab],[data-jgcek],[data-jgulang],[data-sshare],[data-sstk],[data-kfeed],[data-stab]');
   if (!t || t.disabled) return;
   const ds = t.dataset, g = JG && JGAMES.find(x => x.id === JG.id);
   if (ds.jglock) { e.preventDefault(); jtoast('Yang ini terbuka di Level ' + ds.jglock + '. Ayo kumpulkan XP dari misi!'); jvoice('meong_2'); return; }
@@ -341,6 +353,7 @@ document.addEventListener('click', e => {
     jimonMood('makan'); KEAT = true; KSAY = 'Nyam nyam…'; jvoice('meong_1'); renderKamar();
     setTimeout(() => { KEAT = false; KSAY = jimonState().full >= 90 ? 'Nyam! Perutku kenyang sekali. Terima kasih!' : 'Nyam nyam… enak! Terima kasih!'; jvoice('dengkur');
       if (document.body.dataset.view === 'saya') renderKamar(true); setTimeout(() => { KSAY = ''; }, 4000); }, 1800); return; }
+  if (ds.stab !== undefined) { ALB_TAB = ds.stab; return renderSurat(); }
   if (ds.sshare !== undefined) return suratShare();
   if (ds.sstk !== undefined) { const wk = suratWeek(); jimonSave(J => { J.stk = Object.assign({}, J.stk || {}); J.stk[wk] = stickerOf(wk); }); jvoice('k_hebat'); jtoast('Stiker masuk ke album!'); return renderSurat(); }
   if (!g) return;

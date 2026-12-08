@@ -269,6 +269,7 @@ function paintKAHasil() {
     <div class="jrow" style="justify-content:center"><span class="jpill">${KX.ok} / 10 benar</span>${KX.gain ? `<span class="jpill gold">+${KX.gain} XP</span>` : ''}</div>
     ${KX.cover ? `<div class="jcard ka-cover pop" style="flex-direction:row;align-items:center;background:var(--jkidcard)"><img src="${kaImg(K.n, 0)}" alt="" width="112" height="63" onerror="this.style.visibility='hidden'"><span><b>Sampul baru di Buku Kisahku!</b><br><span class="jmut">${esc(K.t)} · ${mumN} / ${LST.length} sampul</span></span></div>`
       : !mum ? `<p class="jmut" style="text-align:center">Mumtaz mulai 9 benar. Kamu bisa mencoba soalnya lagi kapan saja untuk mendapat sampulnya.</p>` : ''}
+    ${kstkCard(K.n, KX.first)}
     <section class="ka-ren"><span class="ka-tag g">Renungan · tanpa nilai</span><label for="kaRen"><b>${esc(K.ren)}</b></label>
       <textarea id="kaRen" rows="3" maxlength="400" placeholder="Tulis atau ceritakan ke Ayah atau Ibu…">${esc((R && R.t) || '')}</textarea>
       <span class="jmut">Jawabanmu bisa dibaca Ayah dan Ibu di Ruang Orang Tua.</span>${jbtn(R && R.t ? 'Perbarui renungan' : 'Simpan renungan', 'data-karen', 'green block')}</section>

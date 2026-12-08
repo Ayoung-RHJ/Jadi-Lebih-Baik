@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb30';
+const JLB_VER = 'jlb31';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -254,6 +254,23 @@ function back(href, label = 'Kembali') { return `<a class="jback" href="${href}"
 
 /* ---- lazy modules: loaded the first time a screen needs them ---- */
 const JMOD = {};
+
+/* jlb31: stiker kisah. Satu stiker per kisah Rasulullah (kr 1-25) dan Para Nabi (kn 1-24), plus stiker tamat per seri.
+   Tidak ada data baru: stiker "didapat" kalau kisahnya sudah selesai di learn2 ('kr:<n>' / 'kn:<n>'). */
+const KSTK_N = { kr: ['Gajah','Domba','Unta','Peti harta','Batu','Gua','Pintu','Matahari terbit','Tunas','Perahu','Awan','Anggur','Tangga cahaya','Celah gunung','Merpati','Jabat tangan','Gulungan','Sumur','Gunung','Parit','Pohon','Gerbang','Tenda','Mangkuk air','Masjid'],
+  kn: ['Hati','Pena','Bahtera','Bukit pasir','Gunung bercahaya','Bintang','Lampu gantung','Kendi','Tenda kurma','Tongkat','Jubah','Mata air','Timbangan','Laut terbelah','Cincin','Jam pasir','Kecapi','Semut','Hujan','Obor','Paus','Ceruk lampu','Buku','Burung'] };
+const kstkId = (s, i) => 'st_' + s + String(i).padStart(2, '0');
+const kstkDone = (s, i) => !!((jget('learn2', {}) || {})[s + ':' + i] || {}).done;
+const kstkAll = s => KSTK_N[s].every((_, i) => kstkDone(s, i + 1));
+const kstkImg = id => jimg('jimon/stiker/' + id + '.webp');
+function kstkCard(n, first) {
+  if (typeof n !== 'string' || !first) return '';
+  const [s, i] = n.split(':'); if (!KSTK_N[s]) return '';
+  const nm = KSTK_N[s][i - 1]; if (!nm) return '';
+  let h = `<div class="jcard ka-cover pop" style="flex-direction:row;align-items:center;background:var(--jkidcard)"><img class="kstk" src="${kstkImg(kstkId(s, i))}" alt="Stiker ${nm}" width="64" height="64" onerror="this.style.visibility='hidden'"><span><b>Stiker baru: ${nm}!</b><br><span class="jmut">Tersimpan di Album stikerku</span></span></div>`;
+  if (kstkAll(s)) h += `<div class="jcard ka-cover pop" style="flex-direction:row;align-items:center;background:var(--jkidcard)"><img class="kstk" src="${kstkImg(s === 'kr' ? 'st_tamat_kr' : 'st_tamat_kn')}" alt="Stiker tamat" width="64" height="64" onerror="this.style.visibility='hidden'"><span><b>Tamat! Semua kisah ${s === 'kr' ? 'Rasulullah' : 'Para Nabi'} selesai.</b><br><span class="jmut">Stiker tamat masuk ke Album stikerku</span></span></div>`;
+  return h;
+}
 function jmod(name) {
   if (JMOD[name]) return JMOD[name];
   JMOD[name] = new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'js/jlb_' + name + '.js?v=' + JLB_VER; s.onload = ok; s.onerror = () => { delete JMOD[name]; bad(); }; document.head.appendChild(s); });
