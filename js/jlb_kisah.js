@@ -118,7 +118,7 @@ function paintKAPage() {
     <section class="ka-text" aria-label="Teks cerita">${all.map(para).join('')}</section>
     ${kaTTS() ? `<button class="jb gold block" data-karead aria-pressed="${!!KX.reading}">${KX.reading ? 'Berhenti' : 'Bacakan'}</button>` : ''}
     ${choice}${jim}
-    ${i === 7 && solved && K.khutbah ? `<section class="jcard ka-gulbtn"><span class="ka-gi" aria-hidden="true"><i></i></span><span><b>Pesan Terakhir Rasulullah</b><br><span class="jmut">Khutbah Wada di Arafah dan Mina, lengkap.</span></span>${jbtn('Buka gulungan', 'data-kagul', 'green')}</section>` : ''}
+    ${i === 7 && solved && K.khutbah ? `<section class="jcard ka-gulbtn">${isKidP() ? `<img class="jbreathe" src="${jimg('jimon/pose/p_buka_gulungan.webp')}" alt="" width="64" height="80" style="flex:none;width:64px;height:auto">` : '<span class="ka-gi" aria-hidden="true"><i></i></span>'}<span><b>Pesan Terakhir Rasulullah</b><br><span class="jmut">Khutbah Wada di Arafah dan Mina, lengkap.</span></span>${jbtn('Buka gulungan', 'data-kagul', 'green')}</section>` : ''}
     <div class="jrow ka-nav">${jbtn('Sebelumnya', 'data-kaprev ' + (i ? '' : 'disabled'), 'ghost')}${solved ? jbtn(i === 7 ? 'Pesan dari kisah ini' : 'Berikutnya', 'data-kanext') : jbtn('Pilih dulu ya', 'disabled')}</div></div>`;
   if (!C && !KX.heard[i] && !KX.reading) { clearTimeout(KX.tm); const w = (P.a + ' ' + P.b).split(' ').length; KX.tm = setTimeout(() => { if (KX && KX.ph === 'baca' && KX.pg === i && !KX.reading) { KX.heard[i] = true; paintKAPage(); } }, Math.max(7000, w * 260)); }
 }
@@ -135,6 +135,7 @@ function paintKAGulung() {
   const H = KX.K.khutbah; if (!H) { KX.ph = 'baca'; return paintKAPage(); }
   let n = 0;
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${kaHead('Pesan terakhir')}
+    ${isKidP() ? `<img class="jbreathe" src="${jimg('jimon/pose/p_buka_gulungan.webp')}" alt="Jimon membuka gulungan" width="140" height="170" style="display:block;margin:0 auto;width:120px;height:auto">` : ''}
     <section class="jscroll" aria-label="${esc(H.judul)}"><i class="rod" aria-hidden="true"></i><div class="sc-body"><i class="tape" aria-hidden="true"></i>
       <h2>${esc(H.judul)}</h2><span class="sc-sub">${esc(H.sub)}</span>
       ${H.g.map(g => `<h3>${esc(g.h)}</h3><ol start="${n + 1}">${g.i.map(t => { n++; return `<li>${esc(t)}</li>`; }).join('')}</ol>`).join('')}
