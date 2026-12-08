@@ -65,6 +65,15 @@ function badgesGot(id) {
 const JWORD = { 0:'', 1:'Kemarin kita tidak bertemu, aku jadi berdebu.', 2:'Aku kangen kamu… bulu-buluku jadi kusam.' };
 
 /* ---------------- Beranda anak ---------------- */
+/* jlb34: kartu pengingat wudhu dan sholat. Hanya saat waktu sholat berjalan sudah masuk dan lenteranya belum menyala.
+   "Sudah wudhu" hanya mengganti gambar kartu (tidak disimpan). Tidak ada poin dan suara baru. */
+let KWUDHU = '';
+function wudhuCard(P, d) {
+  if (P.cur < 0) return '';
+  const p = PR[P.cur]; if (d.s && d.s[p] && d.s[p].f) return '';
+  const done = KWUDHU === todayK() + p;
+  return `<section class="jcard jk-wudhu" style="background:var(--jkidcard);flex-direction:row;align-items:center"><img class="jbreathe" src="${jimg('jimon/pose/p_' + (done ? 'bawa_sajadah' : 'cuci_tangan') + '.webp')}" alt="${done ? 'Jimon membawa sajadah' : 'Jimon mencuci tangan'}" width="64" height="84"><span style="flex:1"><b>${done ? 'Siap sholat ' + PRN[p] + '?' : PRN[p] + ' sudah masuk!'}</b><br><span class="jmut">${done ? 'Bawa sajadah, lalu sholat ya.' : 'Wudhu dulu, yuk.'}</span><br>${done ? jbtn('Buka lentera sholat', 'data-kwgo', 'block') : jbtn('Sudah wudhu', 'data-kwudhu="' + p + '"', 'green block')}</span></section>`;
+}
 function renderKidHome() {
   if (!jget('jimon', {}).since) jset('jimon', Object.assign({}, jget('jimon', {}), { since:todayK() }));
   const now = new Date(), tk = todayK(), d = dayOf(tk), P = prayerNow(now), J = jget('jimon', {}), dirt = jimonDirt(), pt = petiState();
@@ -82,8 +91,9 @@ function renderKidHome() {
     <a href="#saya" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%)" aria-label="Ke kamar Jimon">${dirt ? `<img src="${jimg('jimon/keadaan/j_debu.webp')}" alt="Jimon berdebu" width="170" height="165">` : jimonHTML({ face, wear:jWear(J.wear), w:160, blink:true, cls:'jbreathe' })}</a>
     ${dirt ? `<span style="position:absolute;left:12px;bottom:120px;max-width:150px;background:#fff;color:#0F1D3D;border-radius:16px;padding:8px 10px;font-size:.85rem">${JWORD[Math.min(2, dirt)]}</span>` : ''}</section>
   ${surat ? `<a class="jcard jk-surat" href="#surat"><img src="${jimg('jimon/pose/p_menulis.webp')}" alt="" width="70" height="83" class="jbreathe"><span><b>${fri ? 'Hari ini Jumat! Ada surat dari Jimon' : 'Surat Jumat dari Jimon'}</b><br><span class="jmut">${suratSticker() ? 'Baca suratnya dan ambil stiker pekan ini' : 'Baca lagi suratnya'}</span></span></a>` : ''}
+  ${wudhuCard(P, d)}
   ${typeof rasaCard === 'function' ? rasaCard() : ''}
-  <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Lentera sholat</h2><span class="jpill">${lit} dari 5</span></div><div class="jlant">${lan}</div>
+  <section class="jcard" id="jlantSec" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Lentera sholat</h2><span class="jpill">${lit} dari 5</span></div><div class="jlant">${lan}</div>
     <span class="jmut">Nyalakan lentera setelah sholat. Setiap lentera +10 XP.</span></section>
   <div class="jgrid2">
     <a class="jcard" href="#amal" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('rapikan')}<b>Misi hari ini</b><span class="jmut">${(() => { const l = kidMisList(); return l.filter(m => (d.m || {})[m]).length + ' dari ' + l.length; })()} selesai</span></a>
@@ -255,9 +265,11 @@ const setOrtu = patch => { const O = Object.assign({}, pget(CUR, 'jlb:ortu', {})
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-klan],[data-kmis],[data-kpet],[data-kbath],[data-kwear],[data-kpop],[data-kpeti],[data-oopen],[data-olock],[data-oreq],[data-ocap],[data-olim],[data-omode],[data-oisl],[data-oajar],[data-oajdel],[data-oownt],[data-oownadd],[data-oowndel]');
+  const t = e.target.closest('[data-kwudhu],[data-kwgo],[data-klan],[data-kmis],[data-kpet],[data-kbath],[data-kwear],[data-kpop],[data-kpeti],[data-oopen],[data-olock],[data-oreq],[data-ocap],[data-olim],[data-omode],[data-oisl],[data-oajar],[data-oajdel],[data-oownt],[data-oownadd],[data-oowndel]');
   if (!t || t.disabled) return;
   const ds = t.dataset, tk = todayK();
+  if (ds.kwudhu) { KWUDHU = tk + ds.kwudhu; return renderKidHome(); }
+  if (ds.kwgo !== undefined) { const el = document.getElementById('jlantSec'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; }
   if (ds.klan) { dayPut(tk, d => { d.s = d.s || {}; const s = Object.assign({}, d.s[ds.klan] || {}); s.f = s.f ? 0 : 1; d.s[ds.klan] = s; });
     if (dayOf(tk).s[ds.klan].f) { jtoast('Lentera ' + PRN[ds.klan] + ' menyala! +10 XP'); checkLevelUp(); if (typeof jbuddyReact === 'function') jbuddyReact('lentera', 150); } return renderKidHome(); }
   if (ds.kgo) { jtoast(ds.kgo === '#home' ? 'Misi ini tercentang sendiri setelah sesi Gerak selesai' : 'Misi ini tercentang sendiri setelah 1 langkah Belajar Seru'); location.hash = ds.kgo; return; }
