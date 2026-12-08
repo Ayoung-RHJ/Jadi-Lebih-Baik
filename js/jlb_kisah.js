@@ -99,7 +99,7 @@ function kaHead(sub) {
 function paintKAPage() {
   const K = KX.K, i = KX.pg, P = K.pages[i], C = P.ch, solved = !C || KX.picked[i] === C.best, tried = KX.tried[i] || [];
   const all = [P.a, P.b]; let si = 0;
-  const para = t => `<p>${kaSents(t).map(s => `<span class="ka-s${KX.cur === si++ ? ' on' : ''}">${esc(s)}</span>`).join(' ')}</p>`;
+  const para = t => !t ? '' : `<p>${kaSents(t).map(s => `<span class="ka-s${KX.cur === si++ ? ' on' : ''}">${esc(s)}</span>`).join(' ')}</p>`;
   const dots = K.pages.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
   let jim = '';
   if (C) {
