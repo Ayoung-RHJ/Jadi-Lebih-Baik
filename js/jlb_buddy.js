@@ -349,9 +349,10 @@ document.addEventListener('click', e => {
 
 /* ---------------- Kamar: malam, hadiah, tata kamar ---------------- */
 const JTOY = [['tikus', 'Tikus mainan', 10], ['tongkat_bulu', 'Tongkat bulu', 25], ['lonceng', 'Lonceng', 45], ['bantal_ikan', 'Bantal ikan', 70]];
-const JFURN = [['karpet', 'Karpet bulat'], ['tanaman', 'Tanaman'], ['lampu_bulan', 'Lampu bulan'], ['rak_buku', 'Rak buku'], ['kasur', 'Kasur kucing'], ['bingkai', 'Bingkai hati']];
+const JFURN = [['karpet', 'Karpet bulat'], ['tanaman', 'Tanaman'], ['lampu_bulan', 'Lampu bulan'], ['rak_buku', 'Rak buku'], ['kasur', 'Kasur kucing'], ['bingkai', 'Bingkai hati'], ['sajadah', 'Sajadah kecil'], ['quran_kecil', 'Buku hias kecil'], ['lentera', 'Lentera']];
 /* default place in the room: centre x, centre y (% of the room) and width (%) */
 const JPOS = { karpet:[50, 88, 46], tanaman:[90, 52, 15], lampu_bulan:[11, 50, 12], rak_buku:[85, 34, 17], kasur:[22, 84, 28], bingkai:[30, 24, 12],
+  sajadah:[72, 95, 20], quran_kecil:[30, 64, 11], lentera:[84, 53, 8],
   tikus:[72, 90, 12], tongkat_bulu:[63, 80, 10], lonceng:[44, 30, 8], bantal_ikan:[30, 92, 18] };
 const JNAME = Object.fromEntries(JTOY.map(x => [x[0], x[1]]).concat(JFURN));
 const misTotal = () => { const D = jget('day', {}) || {}; return Object.values(D).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0); };
@@ -364,7 +365,7 @@ let JEDIT = false;
 function jroomDecor() {
   const R = jRoom(), night = jroomNight();
   return jOwned().filter(k => JPOS[k] && (R[k] || {}).on !== false).map(k => { const p = R[k] || {}, x = p.x ?? JPOS[k][0], y = p.y ?? JPOS[k][1];
-    return `${k === 'lampu_bulan' && night ? `<span class="jdec-glow" style="left:${x}%;top:${y}%"></span>` : ''}<img class="jdec ${k === 'karpet' ? 'floor' : ''}" data-dec="${k}" src="${JBB(k)}" alt="${JEDIT ? esc(JNAME[k]) : ''}" draggable="false" style="left:${x}%;top:${y}%;width:${JPOS[k][2]}%">`; }).join('');
+    return `${k === 'lampu_bulan' && night ? `<span class="jdec-glow" style="left:${x}%;top:${y}%"></span>` : ''}<img class="jdec ${k === 'karpet' || k === 'sajadah' ? 'floor' : ''}" data-dec="${k}" src="${JBB(k)}" alt="${JEDIT ? esc(JNAME[k]) : ''}" draggable="false" style="left:${x}%;top:${y}%;width:${JPOS[k][2]}%">`; }).join('');
 }
 function jroomNight() { return jbNight(); }
 /* cards under the room (called from renderKamar) */
