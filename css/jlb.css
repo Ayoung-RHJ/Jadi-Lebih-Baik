@@ -600,3 +600,6 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jbbreath{display:block;width:120px;height:120px;border-radius:50%;background:#2F80ED;opacity:.8;animation:jbbr 8s ease-in-out infinite}
 .jbbreath.still{animation:none}
 @keyframes jbbr{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}
+
+.jalb-tabs{display:flex;gap:6px;margin:8px 0 10px}.jalb-tabs button{flex:1;min-height:40px;border:2px solid #C9D4EA;background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:13px;color:#1E3A8A}.jalb-tabs button.on{background:#1E3A8A;border-color:#1E3A8A;color:#fff}
+.ka-cover img.kstk{object-fit:contain;background:none;border-radius:0}
