@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 225 1090 1295" width="3270" height="3885" xmlns:c2pa="http://c2pa.org/manifest">
+<style>text{font-family:"Roboto Condensed","Roboto",sans-serif;font-stretch:75%;font-weight:700;text-anchor:middle;dominant-baseline:central}</style>
+<line x1="625" y1="254" x2="1035" y2="254" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="981" y1="280" x2="995" y2="280" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="325" y1="295" x2="627" y2="295" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="138" y1="343" x2="507" y2="343" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="543" y1="378" x2="725" y2="378" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="462" y1="430" x2="689" y2="430" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="560" y1="486" x2="1027" y2="486" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="117" y1="505" x2="421" y2="505" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="810" y1="520" x2="829" y2="520" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="350" y1="547" x2="413" y2="547" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="611" y1="571" x2="828" y2="571" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="359" y1="617" x2="933" y2="617" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="702" x2="361" y2="702" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="634" y1="715" x2="833" y2="715" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="479" y1="755" x2="740" y2="755" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="138" y1="767" x2="153" y2="767" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="347" y1="794" x2="361" y2="794" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="821" x2="153" y2="821" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="264" y1="833" x2="355" y2="833" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="871" x2="153" y2="871" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="920" x2="153" y2="920" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="973" y1="938" x2="1027" y2="938" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="972" x2="153" y2="972" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="311" y1="992" x2="399" y2="992" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="1024" x2="154" y2="1024" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="795" y1="1067" x2="854" y2="1067" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="1075" x2="153" y2="1075" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="1230" x2="153" y2="1230" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="656" y1="1271" x2="681" y2="1271" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="137" y1="1281" x2="153" y2="1281" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="741" y1="1297" x2="797" y2="1297" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="571" y1="1412" x2="682" y2="1412" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="296" x2="96" y2="327" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="719" x2="96" y2="754" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="837" x2="96" y2="858" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="937" x2="96" y2="958" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="1040" x2="96" y2="1061" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="1143" x2="96" y2="1164" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="1246" x2="96" y2="1267" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="117" y1="505" x2="117" y2="535" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="784" x2="189" y2="807" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="888" x2="189" y2="906" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="988" x2="189" y2="1010" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="1091" x2="189" y2="1113" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="1194" x2="189" y2="1215" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="189" y1="1297" x2="189" y2="1319" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="233" y1="1126" x2="233" y2="1334" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="264" y1="833" x2="264" y2="854" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="268" y1="1143" x2="268" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="304" y1="1126" x2="304" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="308" y1="811" x2="308" y2="835" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="310" y1="993" x2="310" y2="1056" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="341" y1="1143" x2="341" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="353" y1="833" x2="353" y2="994" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="359" y1="617" x2="359" y2="704" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="379" y1="1143" x2="379" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="397" y1="993" x2="397" y2="1059" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="411" y1="605" x2="411" y2="619" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="419" y1="1143" x2="419" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="457" y1="1143" x2="457" y2="1378" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="462" y1="473" x2="462" y2="492" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="479" y1="755" x2="479" y2="781" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="495" y1="1143" x2="495" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="536" y1="1126" x2="536" y2="1378" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="560" y1="487" x2="560" y2="506" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="562" y1="755" x2="562" y2="928" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="570" y1="1412" x2="570" y2="1437" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="574" y1="739" x2="574" y2="757" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="576" y1="1143" x2="576" y2="1363" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="594" y1="249" x2="594" y2="265" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="614" y1="1126" x2="614" y2="1379" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="647" y1="618" x2="647" y2="718" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="651" y1="755" x2="651" y2="803" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="656" y1="1143" x2="656" y2="1273" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="679" y1="1271" x2="679" y2="1414" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="687" y1="473" x2="687" y2="488" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="738" y1="755" x2="738" y2="1249" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="795" y1="1067" x2="795" y2="1299" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="831" y1="715" x2="831" y2="880" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="850" y1="1306" x2="850" y2="1323" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="919" y1="520" x2="919" y2="573" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="618" x2="931" y2="638" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="954" x2="931" y2="975" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="954" y1="1295" x2="954" y2="1312" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="980" y1="280" x2="980" y2="297" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1025" y1="487" x2="1025" y2="820" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1025" y1="911" x2="1025" y2="940" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1055" y1="881" x2="1055" y2="897" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="932" y1="670" x2="931" y2="925" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="375" y1="920" x2="453" y2="920" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="453" y1="920" x2="453" y2="950" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="850" y1="1198" x2="954" y2="1198" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="850" y1="1198" x2="850" y2="1220" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="954" y1="1198" x2="954" y2="1255" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="891" y1="1190" x2="891" y2="1198" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/>
+<line x1="565" y1="355" x2="565" y2="378" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="544" y1="378" x2="544" y2="395" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="723" y1="378" x2="723" y2="395" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="544" y1="418" x2="544" y2="430" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="461" y1="430" x2="461" y2="445" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="687" y1="430" x2="687" y2="445" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="461" y1="468" x2="461" y2="494" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="411" y1="547" x2="411" y2="570" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="687" y1="468" x2="687" y2="486" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="560" y1="486" x2="560" y2="508" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1025" y1="486" x2="1025" y2="508" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="897" y1="520" x2="919" y2="520" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="897" y1="573" x2="919" y2="573" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="411" y1="590" x2="411" y2="617" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="360" y1="617" x2="360" y2="638" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="647" y1="617" x2="647" y2="638" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="932" y1="617" x2="932" y2="638" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="360" y1="676" x2="360" y2="703" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="647" y1="676" x2="647" y2="714" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="832" y1="715" x2="832" y2="742" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="575" y1="735" x2="575" y2="755" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="479" y1="755" x2="479" y2="797" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="562" y1="755" x2="562" y2="797" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="651" y1="755" x2="651" y2="821" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="738" y1="755" x2="738" y2="797" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="308" y1="795" x2="480" y2="795" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="308" y1="810" x2="308" y2="833" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="264" y1="833" x2="353" y2="833" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="264" y1="833" x2="264" y2="858" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="353" y1="833" x2="353" y2="858" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="353" y1="890" x2="353" y2="905" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="353" y1="937" x2="353" y2="952" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="891" y1="1090" x2="891" y2="1100" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="891" y1="1140" x2="891" y2="1150" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="850" y1="1250" x2="850" y2="1280" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="850" y1="1305" x2="850" y2="1325" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="850" y1="1350" x2="850" y2="1370" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="954" y1="1290" x2="954" y2="1318" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="931" y1="960" x2="931" y2="978" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1025" y1="850" x2="1025" y2="870" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="891" y1="1067" x2="930" y2="1067" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1035" y1="254" x2="1035" y2="262" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="296" x2="225" y2="296" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="290" y1="296" x2="395" y2="296" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="96" y1="342" x2="530" y2="342" stroke="#4a5d73" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="528.0" y="235.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="564" y="257" font-size="22" fill="#111">ADAM</text>
+<rect x="996.5" y="260.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="1035" y="282" font-size="22" fill="#111">SHETH</text>
+<rect x="408.5" y="275.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="447" y="297" font-size="22" fill="#111">IDRIS</text>
+<rect x="529.0" y="320.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="565" y="342" font-size="22" fill="#111">NUH</text>
+<rect x="631.5" y="277.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="665" y="296" font-size="15.5" fill="#222">YARID</text>
+<rect x="710.6" y="277.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="754" y="296" font-size="13.2" fill="#222">MAHLA’IL</text>
+<rect x="808.5" y="277.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="842" y="296" font-size="15.5" fill="#222">QINAN</text>
+<rect x="896.5" y="277.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="930" y="296" font-size="15.5" fill="#222">ANWAS</text>
+<rect x="223.0" y="278.0" width="90" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="297" font-size="13.2" fill="#222">MATULSALKH</text>
+<rect x="62.5" y="324.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="343" font-size="15.5" fill="#222">LAMIK</text>
+<rect x="513.0" y="386.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="544" y="405" font-size="15.5" fill="#222">SAM</text>
+<rect x="689.5" y="386.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="723" y="405" font-size="15.5" fill="#222">YAFID</text>
+<rect x="416.0" y="438.0" width="90" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="461" y="457" font-size="13.2" fill="#222">ARFAKHSHAD</text>
+<rect x="655.0" y="438.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="686" y="457" font-size="15.5" fill="#222">IRAM</text>
+<rect x="141.0" y="488.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="172" y="507" font-size="15.5" fill="#222">RA’U</text>
+<rect x="232.2" y="488.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="269" y="507" font-size="15.5" fill="#222">FALIKH</text>
+<rect x="333.0" y="488.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="364" y="507" font-size="15.5" fill="#222">ABIR</text>
+<rect x="420.9" y="488.0" width="80.19999999999999" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="461" y="507" font-size="15.5" fill="#222">SHALIKH</text>
+<rect x="531.0" y="502.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="562" y="521" font-size="15.5" fill="#222">‘ARS</text>
+<rect x="638.5" y="502.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="672" y="521" font-size="15.5" fill="#222">SAMUD</text>
+<rect x="730.2" y="502.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="767" y="521" font-size="15.5" fill="#222">HADZIR</text>
+<rect x="833.5" y="502.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="867" y="521" font-size="15.5" fill="#222">UBAYD</text>
+<rect x="995.0" y="502.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="521" font-size="15.5" fill="#222">AUSH</text>
+<rect x="86.5" y="531.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="120" y="550" font-size="15.5" fill="#222">SARU’</text>
+<rect x="187.5" y="531.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="221" y="550" font-size="15.5" fill="#222">NAHUR</text>
+<rect x="287.0" y="531.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="318" y="550" font-size="15.5" fill="#222">AZAR</text>
+<rect x="519.2" y="551.0" width="83.6" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="561" y="573" font-size="22" fill="#111">SHALIH</text>
+<rect x="641.0" y="554.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="672" y="573" font-size="15.5" fill="#222">ABIR</text>
+<rect x="736.0" y="554.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="767" y="573" font-size="15.5" fill="#222">AUF</text>
+<rect x="833.5" y="554.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="867" y="573" font-size="15.5" fill="#222">MASIH</text>
+<rect x="995.0" y="554.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="573" font-size="15.5" fill="#222">AD</text>
+<rect x="366.9" y="560.0" width="90.19999999999999" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="412" y="582" font-size="22" fill="#111">IBRAHIM</text>
+<rect x="989.2" y="607.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="626" font-size="15.5" fill="#222">KHULUD</text>
+<rect x="895.2" y="634.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="932" y="653" font-size="15.5" fill="#222">MADYAN</text>
+<rect x="317.2" y="635.0" width="83.6" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="359" y="657" font-size="22" fill="#111">ISMAIL</text>
+<rect x="609.5" y="634.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="648" y="656" font-size="22" fill="#111">ISHAQ</text>
+<rect x="995.0" y="659.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="678" font-size="15.5" fill="#222">RAYA</text>
+<rect x="65.0" y="685.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="704" font-size="15.5" fill="#222">ARAM</text>
+<rect x="201.2" y="685.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="238" y="704" font-size="15.5" fill="#222">HAIDIR</text>
+<rect x="533.2" y="693.0" width="83.6" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="575" y="715" font-size="22" fill="#111">YA’QUB</text>
+<rect x="982.6" y="712.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="731" font-size="13.2" fill="#222">ABDULIAH</text>
+<rect x="801.0" y="732.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="832" y="751" font-size="15.5" fill="#222">ISH</text>
+<rect x="990.0" y="762.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="1026" y="784" font-size="22" fill="#111">HUD</text>
+<rect x="62.5" y="750.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="769" font-size="15.5" fill="#222">‘ADWA</text>
+<rect x="156.5" y="750.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="769" font-size="15.5" fill="#222">WAZZI</text>
+<rect x="274.5" y="777.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="308" y="796" font-size="15.5" fill="#222">IMRAN</text>
+<rect x="360.2" y="777.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="397" y="796" font-size="15.5" fill="#222">KOHATH</text>
+<rect x="449.0" y="777.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="480" y="796" font-size="15.5" fill="#222">LEVI</text>
+<rect x="518.6" y="777.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="562" y="796" font-size="13.2" fill="#222">BUNYAMIN</text>
+<rect x="697.9" y="777.0" width="80.19999999999999" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="738" y="796" font-size="15.5" fill="#222">YAHUDZA</text>
+<rect x="801.0" y="780.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="832" y="799" font-size="15.5" fill="#222">RUM</text>
+<rect x="62.5" y="803.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="822" font-size="15.5" fill="#222">ZARIH</text>
+<rect x="159.0" y="803.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="822" font-size="15.5" fill="#222">SAMI</text>
+<rect x="613.5" y="800.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="652" y="822" font-size="22" fill="#111">YUSUF</text>
+<rect x="992.5" y="816.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="1026" y="835" font-size="15.5" fill="#222">HARAN</text>
+<rect x="704.5" y="827.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="738" y="846" font-size="15.5" fill="#222">BARES</text>
+<rect x="521.9" y="827.0" width="80.19999999999999" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="562" y="846" font-size="15.5" fill="#222">ABUMATA</text>
+<rect x="795.2" y="828.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="832" y="847" font-size="15.5" fill="#222">TAREKH</text>
+<rect x="59.2" y="854.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="873" font-size="15.5" fill="#222">NAHITH</text>
+<rect x="153.2" y="854.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="873" font-size="15.5" fill="#222">MUKSAR</text>
+<rect x="236.0" y="851.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="272" y="873" font-size="22" fill="#111">MUSA</text>
+<rect x="315.5" y="851.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="354" y="873" font-size="22" fill="#111">HARUN</text>
+<rect x="528.5" y="877.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="562" y="896" font-size="15.5" fill="#222">MATTA</text>
+<rect x="701.2" y="877.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="738" y="896" font-size="15.5" fill="#222">HASRUN</text>
+<rect x="798.5" y="876.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="832" y="895" font-size="15.5" fill="#222">AMOSE</text>
+<rect x="990.0" y="867.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="1026" y="889" font-size="22" fill="#111">LUTH</text>
+<rect x="62.5" y="902.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="921" font-size="15.5" fill="#222">AFNAD</text>
+<rect x="156.5" y="902.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="921" font-size="15.5" fill="#222">AIHAM</text>
+<rect x="322.0" y="902.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="353" y="921" font-size="15.5" fill="#222">IZAR</text>
+<rect x="62.5" y="954.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="973" font-size="15.5" fill="#222">AISAR</text>
+<rect x="153.2" y="954.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="973" font-size="15.5" fill="#222">DESHAN</text>
+<rect x="316.2" y="946.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="353" y="965" font-size="15.5" fill="#222">FAHNAZ</text>
+<rect x="422.0" y="946.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="453" y="965" font-size="15.5" fill="#222">AZIZ</text>
+<rect x="524.5" y="925.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="563" y="947" font-size="22" fill="#111">YUNUS</text>
+<rect x="707.0" y="928.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="738" y="947" font-size="15.5" fill="#222">RAUM</text>
+<rect x="793.5" y="920.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="832" y="942" font-size="22" fill="#111">AYYUB</text>
+<rect x="894.2" y="920.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="931" y="939" font-size="15.5" fill="#222">SAFYUN</text>
+<rect x="59.2" y="1006.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1025" font-size="15.5" fill="#222">AR’AWI</text>
+<rect x="159.0" y="1006.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1025" font-size="15.5" fill="#222">AID</text>
+<rect x="279.5" y="1007.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="313" y="1026" font-size="15.5" fill="#222">YASIN</text>
+<rect x="360.2" y="1007.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="397" y="1026" font-size="15.5" fill="#222">UKHTUB</text>
+<rect x="786.0" y="975.0" width="92" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="832" y="997" font-size="18.04" fill="#111">ZULKIFLI</text>
+<rect x="892.5" y="975.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="931" y="997" font-size="22" fill="#111">SYUIB</text>
+<rect x="695.0" y="996.0" width="90" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1015" font-size="13.2" fill="#222">UMMANIZAB</text>
+<rect x="59.2" y="1057.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1076" font-size="15.5" fill="#222">YALHAN</text>
+<rect x="153.2" y="1057.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1076" font-size="15.5" fill="#222">YAHZIN</text>
+<rect x="270.5" y="1054.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="309" y="1076" font-size="22" fill="#111">ILYAS</text>
+<rect x="356.9" y="1057.0" width="80.19999999999999" height="36" rx="10" fill="#fff" stroke="#f08a24" stroke-width="3"/>
+<text x="397" y="1076" font-size="15.5" fill="#222">ALYASA’</text>
+<rect x="696.6" y="1047.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1066" font-size="13.2" fill="#222">YAUKSAUN</text>
+<rect x="853.2" y="1049.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="890" y="1068" font-size="15.5" fill="#222">‘UWAID</text>
+<rect x="59.2" y="1109.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1128" font-size="15.5" fill="#222">SANBIR</text>
+<rect x="153.0" y="1109.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1128" font-size="13.2" fill="#222">YATHRABI</text>
+<rect x="703.2" y="1100.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1119" font-size="15.5" fill="#222">SALMUN</text>
+<rect x="855.0" y="1093.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="891" y="1115" font-size="22" fill="#111">DAUD</text>
+<rect x="59.2" y="1160.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1179" font-size="15.5" fill="#222">HAMDAN</text>
+<rect x="153.0" y="1160.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1179" font-size="15.5" fill="#222">AD-DA’A</text>
+<rect x="709.0" y="1148.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1167" font-size="15.5" fill="#222">YUAR</text>
+<rect x="845.0" y="1147.0" width="92" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="891" y="1169" font-size="18.04" fill="#111">SULAIMAN</text>
+<rect x="59.2" y="1211.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1230" font-size="15.5" fill="#222">‘ABQAR</text>
+<rect x="153.2" y="1211.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1230" font-size="15.5" fill="#222">‘UBAID</text>
+<rect x="709.0" y="1196.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1215" font-size="15.5" fill="#222">UFIZ</text>
+<rect x="806.6" y="1216.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="850" y="1235" font-size="13.2" fill="#222">HEZEKIAH</text>
+<rect x="65.0" y="1263.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="96" y="1282" font-size="15.5" fill="#222">AID</text>
+<rect x="156.5" y="1263.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1282" font-size="15.5" fill="#222">MAKHI</text>
+<rect x="709.0" y="1245.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="740" y="1264" font-size="15.5" fill="#222">ISYA</text>
+<rect x="908.9" y="1251.0" width="90.19999999999999" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="954" y="1273" font-size="22" fill="#111">ZAKARIA</text>
+<rect x="819.0" y="1272.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="850" y="1291" font-size="15.5" fill="#222">HELI</text>
+<rect x="153.2" y="1315.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="190" y="1334" font-size="15.5" fill="#222">NAHISH</text>
+<rect x="813.2" y="1319.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="850" y="1338" font-size="15.5" fill="#222">MARYAM</text>
+<rect x="915.5" y="1312.0" width="77.0" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="954" y="1334" font-size="22" fill="#111">YAHYA</text>
+<rect x="813.0" y="1364.0" width="72" height="42" rx="10" fill="#fff" stroke="#1fa9e0" stroke-width="3.5"/>
+<text x="849" y="1386" font-size="22" fill="#111">ISA</text>
+<rect x="234.5" y="1109.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1128" font-size="15.5" fill="#222">JAHIM</text>
+<rect x="231.2" y="1159.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1178" font-size="15.5" fill="#222">TABIKH</text>
+<rect x="231.2" y="1209.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1228" font-size="15.5" fill="#222">YADIAF</text>
+<rect x="231.2" y="1259.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1278" font-size="15.5" fill="#222">BILDAS</text>
+<rect x="237.0" y="1309.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1328" font-size="15.5" fill="#222">HAZA</text>
+<rect x="231.2" y="1359.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="268" y="1378" font-size="15.5" fill="#222">NASHID</text>
+<rect x="305.2" y="1109.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1128" font-size="15.5" fill="#222">‘AWWAM</text>
+<rect x="311.0" y="1159.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1178" font-size="15.5" fill="#222">OBAI</text>
+<rect x="305.2" y="1209.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1228" font-size="15.5" fill="#222">QAMWAL</text>
+<rect x="311.0" y="1259.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1278" font-size="15.5" fill="#222">BUZ</text>
+<rect x="311.0" y="1309.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1328" font-size="15.5" fill="#222">AWS</text>
+<rect x="305.0" y="1359.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="342" y="1378" font-size="15.5" fill="#222">SALAMAN</text>
+<rect x="382.0" y="1109.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="419" y="1128" font-size="15.5" fill="#222">HUMAISI</text>
+<rect x="388.0" y="1159.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="419" y="1178" font-size="15.5" fill="#222">ADD</text>
+<rect x="385.5" y="1209.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#f08a24" stroke-width="3"/>
+<text x="419" y="1228" font-size="15.5" fill="#222">ADNAN</text>
+<rect x="385.5" y="1259.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="419" y="1278" font-size="15.5" fill="#222">MA’AD</text>
+<rect x="385.5" y="1309.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="419" y="1328" font-size="15.5" fill="#222">NIZAR</text>
+<rect x="385.5" y="1359.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="419" y="1378" font-size="15.5" fill="#222">MUDAR</text>
+<rect x="461.5" y="1109.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1128" font-size="15.5" fill="#222">ELIAS</text>
+<rect x="458.0" y="1159.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1178" font-size="13.2" fill="#222">MUDRIKAH</text>
+<rect x="458.0" y="1209.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1228" font-size="13.2" fill="#222">KHUZAIMAN</text>
+<rect x="458.2" y="1259.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1278" font-size="15.5" fill="#222">KINANA</text>
+<rect x="458.0" y="1309.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1328" font-size="15.5" fill="#222">AN-NADR</text>
+<rect x="461.5" y="1359.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="495" y="1378" font-size="15.5" fill="#222">MALIK</text>
+<rect x="546.0" y="1109.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1128" font-size="15.5" fill="#222">FAHR</text>
+<rect x="540.2" y="1159.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1178" font-size="15.5" fill="#222">GHALIB</text>
+<rect x="546.0" y="1209.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1228" font-size="15.5" fill="#222">LO’I</text>
+<rect x="546.0" y="1259.0" width="62" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1278" font-size="15.5" fill="#222">KA’B</text>
+<rect x="543.5" y="1309.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1328" font-size="15.5" fill="#222">MURRA</text>
+<rect x="543.5" y="1359.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="577" y="1378" font-size="15.5" fill="#222">KILAB</text>
+<rect x="622.5" y="1109.0" width="67.0" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="656" y="1128" font-size="15.5" fill="#222">QUSAI</text>
+<rect x="619.0" y="1159.0" width="74" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="656" y="1178" font-size="13.2" fill="#222">ABD MUNAF</text>
+<rect x="619.2" y="1209.0" width="73.6" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="656" y="1228" font-size="15.5" fill="#222">HASHIM</text>
+<rect x="634.0" y="1287.0" width="90" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="679" y="1306" font-size="13.2" fill="#222">ABDUL MUTALIB</text>
+<rect x="635.6" y="1359.0" width="86.8" height="36" rx="10" fill="#fff" stroke="#e0509c" stroke-width="2"/>
+<text x="679" y="1378" font-size="13.2" fill="#222">ABDULLAH</text>
+<rect x="394.0" y="1440.0" width="340" height="56" rx="14" fill="#fff" stroke="#1a7f3c" stroke-width="4"/>
+<text x="564" y="1469" font-size="34" fill="#111">NABI MUHAMMAD SAW.</text>
+<text x="577" y="1088" font-size="19" fill="#2f6fe0" style="font-weight:800">QURAISH</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZDBmMWVhMC1iN2Y3LTQxZjYtOWIwNi1jNjhlZTYzZTU0YTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDiveW3NV9ccwqOiPBUCQaoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMWE5Y2JmZi1kYzRhLTQ2YTgtYjBhYS0wZDY0OWU2N2RkMDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxO2JzbPv0ryXueuw5DnfFgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg6PpoYsmi9Ijl7GW9pvvgSZM/Axnfo5eZYpU/8kznljGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAQpC9jVUiQ8L9qeA6V+LJQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDuKgyI5phoRE6/YjLQJcwuLRfzGuGgBEIv5qUU96TlaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZ3TZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFkMGYxZWEwLWI3ZjctNDFmNi05YjA2LWM2OGVlNjNlNTRhNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZiMTMwNDVhLWU5MmQtNDEzOS1iYWVkLWJkZjg2ZjI1NDAwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDo+mhiyaL0iOXsZb2m++BJkz8DGd+jl5lilT/yTOeWMaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggNnKLtBmtZ4FaK0Kr5zkquBXXOt36OruNH5mdhnKDdeiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglrpRUeVqWFMBX7F9y10I3IdtPzCtFFH/TdS0OwqFaZF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC0E0+uoUYxteCyjnJGpqJrN1FQUREonCQs4d+GGQDaiNDo/0Fk64k//4NIcipOPnNO8wpioOI6m9EwjyslaSDM=</c2pa:manifest></metadata></svg>
