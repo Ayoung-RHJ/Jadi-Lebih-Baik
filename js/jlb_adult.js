@@ -133,10 +133,20 @@ function renderTaman() {
 
 /* ---------------- jlb38: Beranda dewasa · Bekal, pintasan, Catatan cepat, jalan pintas belajar ---------------- */
 const CAT = () => jget('cat', []);
+const BK_IDS = ['d19','d20','d21','d27','d28','d29','d31','d32','d33','d34','d35','d36','d37'];
+let BK = { day: '', n: 0 };
+function bekalHadith(now) {
+  const pool = BK_IDS.map(i => DALIL.find(x => x.id === i)).filter(Boolean), k = dkey(now);
+  if (BK.day !== k) BK = { day: k, n: 0 };
+  let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return pool[(h + BK.n) % pool.length];
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-bkmore]')) { BK.n++; renderTaman(); } });
 function berandaTop(d, now, hb) {
   const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
-  const bekal = H ? `<a class="jcard bk" href="#amal" style="text-decoration:none;color:inherit"><span class="jmut">Bekal hari ini</span><b style="font-size:1.1rem">${esc(H.n)}</b><span class="jmut">${SLOTS[SLOT_I[H.t]][1]} · ${PILLAR[H.p].n}. Ketuk untuk mencatatnya.</span></a>`
-    : `<section class="jcard bk"><span class="jmut">Bekal hari ini</span><b style="font-size:1.1rem">Semua amal hari ini sudah tercatat</b><span class="jmut">Alhamdulillah. Istirahat yang cukup ya.</span></section>`;
+  const hd = bekalHadith(now), amal = H ? `<a class="bk-a" href="#amal">Catat amal: ${esc(H.n)} ›</a>` : `<span class="jmut">Semua amal hari ini sudah tercatat. Alhamdulillah.</span>`;
+  const arab = `<p class="bk-ar" lang="ar" dir="rtl">${hd.ar}</p>`;
+  const bekal = `<section class="jcard bk" aria-label="Bekal hari ini"><span class="jmut">Bekal hari ini</span>${hd.ar.length > 110 ? `<details><summary class="jmut">Lihat teks Arab</summary>${arab}</details>` : arab}<p class="bk-id">${esc(hd.idn)}</p><span class="jmut">${esc(hd.src.replace(/ \(sebagian\)/, '').replace(/, shahih/, ''))} · Sahih</span><div class="jrow" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="jb ghost" data-bkmore style="min-height:44px">Hadith lain ↻</button>${amal}</div></section>`;
   const pin = (ic, t, h, sub) => `<a class="pn" href="${h}"><img class="jic" src="${jimg('ikon/' + ic + '.webp')}" alt="" width="44" height="44" loading="lazy" decoding="async"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</a>`;
   const last = CAT().slice(-1)[0];
   return bekal + `<nav class="pnrow" aria-label="Pintasan">${pin('muhasabah', 'Catatan', '#catatan')}${pin('ilmu', 'Kotak Ilmu', '#kotak', '')}${pin('sedekah', 'Amal', '#amal')}${pin('berbuat_baik', 'Peti', '#peti')}</nav>
