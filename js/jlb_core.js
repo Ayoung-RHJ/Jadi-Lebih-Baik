@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb53';
+const JLB_VER = 'jlb54';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -382,7 +382,7 @@ Object.keys(RENDER).forEach(k => {
 });
 
 
-/* ---- jlb53: perayaan pencapaian + kunci doa Kotak Ilmu ----
+/* ---- jlb54: perayaan pencapaian + kunci doa Kotak Ilmu ----
    Doa terbuka karena aktivitas: d.src (kisah 'kn:6'/'kr:12'), d.u: 'ls:u2-4' pelajaran, 'un:3' unit (5 langkah), 'tt:5' Titik ke-5 selesai.
    Pencapaian dibandingkan dengan daftar yang sudah dirayakan (jlb:cel). Pertama kali: daftar diisi diam-diam, tanpa pop-up. */
 let CELD = null, CELQ = [], CELON = false, CELBUSY = false;
@@ -448,6 +448,7 @@ function celShow() {
 }
 function celClose() { const el = document.getElementById('jCel'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } CELON = false; setTimeout(celShow, 250); }
 document.addEventListener('click', e => { if (e.target.closest('[data-celx]')) { const a = e.target.closest('a'); if (!a) e.preventDefault(); celClose(); } }, true);
+function celQuiet() { try { const cur = celNow(), st = jget('cel', null); if (!st) return; jset('cel', { seen: Array.from(new Set([...(st.seen || []), ...Object.keys(cur)])) }); } catch (e) {} }
 function celSweep() {
   if (CELBUSY) return; CELBUSY = true;
   const run = () => { try {

@@ -177,10 +177,40 @@ function habBtn(h, d, now) {
 
 /* ---------------- Amal ---------------- */
 let SARAN = false;
+/* ---- jlb54: koreksi 7 hari (shalat, amal, hening Titik 1). Isian susulan ditandai d.sl['f:subuh'|'a:<habit>'|'jp'], tanpa pop-up selamat. ---- */
+let AMD = 0;
+const AM_BACK = 7;
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#amal')) AMD = 0; });
+const amDate = off => jAdd(new Date(), -off);
+function amSusulan(off, key, fn) {
+  if (off < 1 || off > AM_BACK) return;
+  const k = dkey(amDate(off));
+  dayPut(k, fn);
+  dayPut(k, d => { d.sl = Object.assign({}, d.sl || {}); const on = key === 'jp' ? !!d.jp : key.startsWith('f:') ? !!((d.s || {})[key.slice(2)] || {}).f : !!(d.a || {})[key.slice(2)]; if (on) d.sl[key] = 1; else delete d.sl[key]; });
+  if (typeof celQuiet === 'function') celQuiet();
+}
+function amDayDone(k) { const d = dayOf(k), f = PR.filter(p => ((d.s || {})[p] || {}).f).length; return d.h ? 5 : f; }
+function amStrip() {
+  const chips = [0, 1, 2, 3, 4, 5, 6, 7].map(off => { const dd = amDate(off), k = dkey(dd), f = amDayDone(k);
+    const mark = off === 0 ? '' : f >= 5 ? '✓' : '◐', cls = off === 0 ? '' : f >= 5 ? ' ok' : ' part';
+    return `<button class="jdy${cls}" data-jbd="${off}" aria-pressed="${AMD === off}" aria-label="${off === 0 ? 'Hari ini' : niceDate(dd) + ', ' + f + ' dari 5 shalat tercatat'}"><small>${off === 0 ? 'Hari ini' : dayShort(dd.getDay())}</small><b>${dd.getDate()}</b><span>${mark}</span></button>`; }).join('');
+  return `<div class="jdays" role="group" aria-label="Pilih hari. Hari lampau bisa diperbaiki sampai 7 hari ke belakang">${chips}</div>`;
+}
+function amPast() {
+  const off = AMD, dd = amDate(off), k = dkey(dd), d = dayOf(k), sl = d.sl || {}, tag = key => sl[key] ? '<small class="jtag">susulan</small>' : '';
+  const pr = PR.map(p => { const on = !!((d.s || {})[p] || {}).f; return `<button class="jhab" data-jbs="${off}:${p}" aria-pressed="${on}"><span><b>${PRN[p]}</b>${tag('f:' + p)}</span><span class="ck">${on ? '✓' : ''}</span></button>`; }).join('');
+  const hb = myHabits(), hh = hb.map(h => { const on = !!(d.a || {})[h]; return `<button class="jhab" data-jbh="${off}:${h}" aria-pressed="${on}">${jicon(HABITS[h].ic, '', HABITS[h].fb)}<span><b>${esc(HABITS[h].n)}</b>${tag('a:' + h)}</span><span class="ck">${on ? '✓' : ''}</span></button>`; }).join('');
+  const J = jalanState(), tt = !isKidP() && J.stop === 0 && jBegun() ? `<button class="jhab" data-jbp="${off}" aria-pressed="${!!d.jp}"><span><b>Hening 10 menit (Titik 1)</b><small>Catat langsung bila sudah dilakukan</small>${tag('jp')}</span><span class="ck">${d.jp ? '✓' : ''}</span></button>` : '';
+  return `<section class="jcard"><div class="jrow sp"><h2>${dayName(dd.getDay())}, ${niceDate(dd)}</h2><span class="jtag" style="font-size:.78rem">Isi susulan</span></div>
+    <p class="jmut" style="margin:0">Ada yang terlewat? Catat sekarang. Tidak ada hukuman, ini untuk kejujuran pada diri sendiri. Bisa diperbaiki sampai ${AM_BACK} hari ke belakang.</p>${pr}${tt}</section>
+  <section class="jcard"><h2>Amal harian</h2>${hh}</section>
+  <button class="jb ghost block" data-jbd="0">Kembali ke hari ini</button>`;
+}
 function renderAmal() {
   const tk = todayK(), d = dayOf(tk), hb = myHabits();
+  if (AMD > 0) { $('#v-amal').innerHTML = `<div class="jw"><div class="jrow sp" style="padding-top:8px"><h1>Amal</h1></div>${amStrip()}${amPast()}</div>`; return; }
   const groups = Object.keys(PILLAR).map(k => [k, hb.filter(h => HABITS[h].p === k)]).filter(g => g[1].length);
-  $('#v-amal').innerHTML = `<div class="jw"><div class="jrow sp" style="padding-top:8px"><h1>Amal</h1><span class="jpill">${Object.keys(d.a || {}).length} dari ${hb.length} hari ini</span></div>
+  $('#v-amal').innerHTML = `<div class="jw"><div class="jrow sp" style="padding-top:8px"><h1>Amal</h1><span class="jpill">${Object.keys(d.a || {}).length} dari ${hb.length} hari ini</span></div>${amStrip()}
   ${groups.map(([k, l]) => `<section class="jcard"><div class="jrow"><span style="width:12px;height:12px;border-radius:50%;background:${PILLAR[k].c}"></span><h2>${PILLAR[k].n}</h2></div>${l.map(h => `<div class="jrow">${habBtn(h, d)}<a href="#detail/${h}" class="jback" style="background:var(--jsoft)" aria-label="Detail ${esc(HABITS[h].n)}">${I('chev')}</a></div>`).join('')}</section>`).join('')}
   <section class="jcard"><div class="jrow"><span style="font-size:1.4rem">🌱</span><h2>Saran Amal</h2></div><p class="jmut">Pilih kebiasaan baru sesuai kemampuanmu. Setiap amal punya manfaatnya.</p>${jbtn(SARAN ? 'Tutup daftar' : 'Lihat saran amal', 'data-saran', 'ghost block')}
   ${SARAN ? bySlot(Object.keys(HABITS).filter(h => !HABITS[h].cal)).map(h => { const on = hb.includes(h); return `<div class="jhab" style="cursor:default">${jicon(HABITS[h].ic, '', HABITS[h].fb)}<span><b>${esc(HABITS[h].n)}</b><small>${esc(HABITS[h].m)}</small></span>${jbtn(on ? 'Hapus' : 'Tambah', `data-hadd="${h}"`, on ? 'ghost' : 'green')}</div>`; }).join('') : ''}</section>
@@ -505,9 +535,13 @@ addEventListener('hashchange', () => { if (!location.hash.startsWith('#mujahadah
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jptab],[data-jgate],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
+  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jptab],[data-jbd],[data-jbs],[data-jbh],[data-jbp],[data-jgate],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
   if (!t) return;
   const ds = t.dataset, tk = todayK(), view = document.body.dataset.view;
+  if (ds.jbd !== undefined) { AMD = Number(ds.jbd); return renderAmal(); }
+  if (ds.jbs) { const [o, p] = ds.jbs.split(':'); amSusulan(Number(o), 'f:' + p, d => { d.s = Object.assign({}, d.s || {}); const s = Object.assign({}, d.s[p] || {}); s.f = s.f ? 0 : 1; if (!s.f) s.j = 0; d.s[p] = s; }); return renderAmal(); }
+  if (ds.jbh) { const [o, h] = ds.jbh.split(':'); amSusulan(Number(o), 'a:' + h, d => { d.a = Object.assign({}, d.a || {}); if (d.a[h]) delete d.a[h]; else d.a[h] = 1; }); return renderAmal(); }
+  if (ds.jbp !== undefined) { amSusulan(Number(ds.jbp), 'jp', d => { d.jp = d.jp ? 0 : 1; }); return renderAmal(); }
   if (ds.jam !== undefined) { AMOPEN = Number(ds.jam); return renderTaman(); }
   if (ds.amk) { const [p, k] = ds.amk.split(':'); dayPut(tk, d => { d.s = d.s || {}; const s = Object.assign({}, d.s[p] || {}); s[k] = s[k] ? 0 : 1; if (k === 'j' && s.j) s.f = 1; if (k === 'f' && !s.f) s.j = 0; d.s[p] = s; });
     if (k === 'f' && dayOf(tk).s[p].f) jtoast('MasyaAllah! ' + PRN[p] + ' tercatat'); return renderTaman(); }
