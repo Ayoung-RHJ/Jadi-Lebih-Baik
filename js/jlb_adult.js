@@ -281,11 +281,11 @@ function titikCard(d) {
     <h2>${st[1]}</h2><span class="jmut">Hari ${Math.max(1, Math.min(n + (done ? 0 : 1), STOP_DAYS))} dari ${STOP_DAYS} · penanda di hari 10, 20, 30</span>
     <div class="jbar"><i style="width:${Math.min(100, n / STOP_DAYS * 100)}%"></i></div>
     <div class="jcard" style="background:var(--jsoft)"><b>Amalan hari ini</b><p style="margin:0">${esc(kid ? st[7] : st[3])}.</p></div>
-    ${J.stop === 0 && !kid && !done ? `<a class="jb navy block" href="#titik">Mulai hening 10 menit</a>` : ''}
+    ${J.stop === 0 && !kid && !done ? `<a class="jb navy block" href="#titik" data-jagain>Mulai hening 10 menit</a>` : ''}
     <details class="tt-ay"><summary class="jmut" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Ayat titik ini · ${esc(st[4])} ▾</summary>${AYAT ? ayatHTML(st[5]) : ''}</details>
     <div><b>Renungan satu pertanyaan</b><p style="margin:4px 0 0">${esc(ren)}</p></div>
     ${J.stop === 0 && !kid ? '' : `<button class="jhab" data-jp aria-pressed="${done}" style="min-height:52px"><span><b>Sudah kulakukan</b></span><span class="ck">${done ? '✓' : ''}</span></button>`}
-    ${done ? `<div><p style="margin:0">Tercatat. Alhamdulillah. Bagaimana rasanya hari ini?</p><div class="jtick" style="margin-top:6px">${F.map((f, i) => `<button class="jchip" data-jf="${i}" aria-pressed="${d.jf === i}" style="min-height:48px">${f}</button>`).join('')}</div>
+    ${done && J.stop === 0 && !kid ? `<div style="background:#E3F6EF;border-radius:16px;padding:12px"><b style="color:#0B6B57">Hari ini tercatat ✓. Alhamdulillah.</b></div><a class="jb gold block" href="#titik" data-jagain>Hening lagi</a>` : done ? `<div><p style="margin:0">Tercatat. Alhamdulillah. Bagaimana rasanya hari ini?</p><div class="jtick" style="margin-top:6px">${F.map((f, i) => `<button class="jchip" data-jf="${i}" aria-pressed="${d.jf === i}" style="min-height:48px">${f}</button>`).join('')}</div>
       <a class="jmut" href="#catatan" style="display:inline-block;margin-top:8px">Tulis satu kalimat di Catatan ›</a><span class="jmut" style="display:block">Pilihan rasa tersimpan di perangkat dan dipakai untuk rekap, bukan untuk dinilai.</span></div>` : ''}</section>`;
 }
 
@@ -336,7 +336,7 @@ function renderTitik() {
       <section class="jcard"><span class="jmut" style="color:#8A5D00;font-weight:800">Yang kamu lakukan, setiap hari</span>
         <h2 style="font-size:1.15rem;line-height:1.3">${kid ? esc(STOPS[0][7]) + '.' : 'Duduk hening 10 menit, mengingat kembalinya kita kepada Allah.'}</h2>
         ${kid ? '' : '<p class="jmut" style="margin:0">Tanpa HP, tanpa membaca. Cukup duduk, bernapas pelan, dan bertanya: dari mana aku datang, ke mana aku kembali.</p>'}
-        ${!kid && jBegun() ? '<button class="jb gold block" data-jbegin style="min-height:56px">Mulai hening 10 menit</button>' : ''}</section>
+        ${!kid && jBegun() ? `<button class="jb gold block" data-jbegin style="min-height:56px">${d.jp ? 'Hening lagi' : 'Mulai hening 10 menit'}</button>` : ''}</section>
       <section aria-label="Dalil"><span class="jmut" style="font-weight:800">Dalil · QS Saba’ 34:46</span>${AYAT ? ayatHTML('p_yaqazah') : '<div class="jload" aria-busy="true"><span></span></div>'}</section>
       ${kid ? '' : `<section class="jcard"><h2>Kapan waktu heningmu?</h2><div class="jtick">${TT_WHEN.map(w => `<button class="jchip" data-jwhen="${w[0]}" aria-pressed="${when === w[0]}" style="min-height:44px">${w[1]}</button>`).join('')}</div>
         <span class="jmut">Boleh diganti kapan saja.</span>
@@ -368,13 +368,13 @@ function renderTitik() {
     <section class="tt-win"><img class="lamp" src="${jimg('titik/' + (n === 1 ? 'batu_nyala' : 'batu_tanda') + '.webp')}" alt="" width="120" height="91"><h1 style="margin:0">${n === 1 ? 'Batu pertama menyala' : 'Hari ' + n + ' tercatat'}</h1>
       <span>Hari ${n} dari 40 tercatat. Alhamdulillah${n === 1 ? ', kamu sudah mulai bangun' : ''}.</span><div class="tt-row">${stonesHTML(n, 10)}</div><span style="font-size:.8rem">${nm ? 'Penanda berikutnya di hari ke-' + nm + ', ' + (nm - n) + ' hari lagi.' : 'Semua penanda sudah terbuka.'}</span></section>
     <section class="jcard" style="background:#E3F6EF"><span class="jmut" style="color:#0B6B57;font-weight:800">Allah Maha Penyayang dan Maha Pengampun</span>${AYAT ? ayatHTML(ry) : ''}<span class="jmut">Hari ke-${n} memakai ayat ini. Hari berikutnya berganti ayat lain bertema rahmat dan ampunan Allah.</span></section>
-    <section class="jcard"><h2>Bagaimana rasanya tadi?</h2><div class="jtick">${F.map((f, i) => `<button class="jchip" data-jf="${i}" aria-pressed="${d.jf === i}" style="min-height:52px">${f}</button>`).join('')}</div>
+    <section class="jcard"><h2>Bagaimana rasanya tadi?</h2>${d.jf !== undefined && d.jf !== null ? `<div class="jtick"><span class="jchip" aria-pressed="true" style="min-height:52px;display:inline-flex;align-items:center">${F[d.jf]}</span></div><span class="jmut">Jawaban hari ini sudah terkunci.</span>` : `<div class="jtick">${F.map((f, i) => `<button class="jchip" data-jf="${i}" aria-pressed="false" style="min-height:52px">${f}</button>`).join('')}</div>`}
       <span class="jmut">${n === 1 ? 'Hari pertama sering terasa canggung. Itu wajar, dan tidak dinilai.' : 'Pilihan rasa dipakai untuk rekap, bukan untuk dinilai.'}</span></section>
-    <section class="jcard"><h2>Pesan untuk dirimu</h2><span class="jmut">Apa yang membuatmu ingin menjadi lebih baik? Tulis agar kamu ingat di hari yang berat.</span>
-      <textarea id="ttNiat" class="inp" rows="3" maxlength="400" placeholder="Aku ingin menjadi lebih baik karena…">${esc(jget('jalan', {}).niat || '')}</textarea>
-      <button class="jb ghost" data-jniat style="min-height:48px">Simpan pesan</button><span class="jmut">Boleh dilewati. Pesan tersimpan di Catatan dan dibacakan lagi di hari yang sulit, juga di hari ke-10, 20, 30, dan 40.</span></section>
+    <section class="jcard"><h2>Pesan untuk dirimu</h2>${jget('jalan', {}).niat ? `<p style="margin:0">“${esc(jget('jalan', {}).niat)}”</p><span class="jmut">Pesan sudah tersimpan dan terkunci.</span>` : `<span class="jmut">Apa yang membuatmu ingin menjadi lebih baik? Tulis agar kamu ingat di hari yang berat.</span>
+      <textarea id="ttNiat" class="inp" rows="3" maxlength="400" placeholder="Aku ingin menjadi lebih baik karena…"></textarea>
+      <button class="jb ghost" data-jniat style="min-height:48px">Simpan pesan</button>`}<span class="jmut">Boleh dilewati. Pesan tersimpan di Catatan dan dibacakan lagi di hari yang sulit, juga di hari ke-10, 20, 30, dan 40.</span></section>
     <section class="jcard" style="background:#FFF1D2"><b>Besok</b><span>Kartu "Titik hari ini" di Beranda mengingatkanmu pada waktu heningmu, ${esc(jWhenName().toLowerCase())}.</span></section>
-    <a class="jb gold block" href="#taman" style="min-height:56px">Kembali ke Beranda</a></div>`;
+    ${kid ? '' : '<button class="jb navy block" data-jbegin style="min-height:52px">Hening lagi</button><a class="jb ghost block" href="#titik" data-jgate>Lihat gerbang Titik 1</a>'}<a class="jb gold block" href="#taman" style="min-height:56px">Kembali ke Beranda</a></div>`;
 }
 function ttTick() {
   const t = $('#ttTime'); if (!t) { clearInterval(JT.tm); JT.run = false; hsStop(0.5); return; }
@@ -505,7 +505,7 @@ addEventListener('hashchange', () => { if (!location.hash.startsWith('#mujahadah
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jptab],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
+  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jptab],[data-jgate],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
   if (!t) return;
   const ds = t.dataset, tk = todayK(), view = document.body.dataset.view;
   if (ds.jam !== undefined) { AMOPEN = Number(ds.jam); return renderTaman(); }
@@ -529,6 +529,7 @@ document.addEventListener('click', async e => {
   if (ds.jren !== undefined) { const J = jalanState(), st = STOPS[J.stop], q = ttQs(st, isKidP()), l = CAT(); let c = 0;
     q.forEach((x, i) => { const v = ($('#jr' + i).value || '').trim(); if (v) { l.push({ d:tk, t:st[1] + ', hari ke-40. ' + x + ' ' + v }); c++; } });
     if (!c) return jtoast('Tulis minimal satu jawaban'); jset('cat', l); jJ({ ren:(jget('jalan', {}).ren || []).concat(J.stop) }); jtoast('Jawaban tersimpan di Catatan'); return renderPerjalanan(); }
+  if (ds.jgate !== undefined) { e.preventDefault(); JT.step = 'gate'; return renderTitik(); }
   if (ds.jptab !== undefined) { JPT = ds.jptab; return renderPerjalanan(); }
   if (ds.jstop !== undefined) { JOPEN = Number(ds.jstop); return renderPerjalanan(); }
   if (ds.jclose !== undefined && (e.target === t || t.tagName === 'BUTTON')) { JOPEN = null; return renderPerjalanan(); }
