@@ -640,7 +640,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .bk-ar{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;margin:0;text-align:right}
 .bk-id{margin:0;font-weight:600}
 .bk-a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--jgreen,#1f8f63);text-decoration:none}
-.pnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pnrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.pnrow .pn{flex:none;width:96px;scroll-snap-align:start}
 .pn{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;background-color:#1B2A4A;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .pn b{font:800 .8rem/1.1 var(--jfont);text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .pn:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -688,3 +688,33 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .kh-b{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .kh-b.lt{background:#E3EAFB;color:#16337F;border:0}
 .jsub[aria-label="Pintu Belajar"]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jsub[aria-label="Pintu Belajar"] a{flex:none;white-space:nowrap}
+
+/* jlb45: Titik hari ini, Titik 1, 40 batu, sholat bergambar, pintasan Perjalanan */
+.pn{background-size:cover;background-position:center}
+.pn small{font:700 .62rem/1.15 var(--jfont);color:#FFE9A8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pn.dot::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 3px rgba(242,183,5,.4)}
+.jam button.sk{background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);min-height:92px;justify-content:flex-end;padding-bottom:6px;position:relative;overflow:hidden}
+.jam button.sk small{color:#EAF0FF;font-weight:700}
+.jam button.sk.done{border-color:var(--jg)}
+.jam button.sk.done::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--jg);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;text-shadow:none}
+.jtick button{display:flex;align-items:center;justify-content:center;gap:8px}
+.jtick button img{border-radius:8px;object-fit:cover;flex:none}
+.tt-c{gap:8px}
+.tt-hero{min-height:470px;background-size:cover;background-position:center 100%;border-radius:0 0 28px 28px;padding:10px 16px 20px;display:flex;flex-direction:column;color:#fff;margin:0 -0px}
+.tt-hero h1{font-size:2.2rem;line-height:1;margin:0}
+.tt-k{font:800 .75rem var(--jfont);letter-spacing:.06em;text-transform:uppercase;color:#FFE9A8}
+.tt-n{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tt-dark{min-height:100vh;box-sizing:border-box;background-size:cover;background-position:center;color:#fff;font-family:var(--jfont);display:flex;flex-direction:column;gap:14px;padding:10px 16px 28px}
+.tt-ring{align-self:center;width:240px;height:240px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.tt-in{width:212px;height:212px;border-radius:50%;background:#0F1D3D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tt-in b{font-size:3.2rem;letter-spacing:1px;line-height:1}.tt-in span{font-size:.8rem;color:#C9D3EA}
+.tt-q{font-size:1.1rem;line-height:1.45;text-align:center;padding:0 10px;min-height:72px;margin:0}
+.tt-hint{background:rgba(255,255,255,.1);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:#DDE6FF}
+.tt-skip{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#C9D3EA;text-decoration:none}
+.tt-win{background:linear-gradient(180deg,#1A2B55,#2B3F7A);color:#fff;border-radius:26px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.tt-win img{border-radius:14px;object-fit:contain}
+.tt-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:100%}
+.tt-st{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.tt-s{aspect-ratio:1/1;background-size:cover;background-position:center;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 .62rem var(--jfont);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+@media (prefers-reduced-motion:reduce){.lamp{animation:none}}
+@keyframes lamp{0%,100%{box-shadow:0 0 0 0 rgba(255,233,168,0)}50%{box-shadow:0 0 0 14px rgba(255,233,168,.45)}}.lamp{animation:lamp 2.4s ease-in-out infinite}
