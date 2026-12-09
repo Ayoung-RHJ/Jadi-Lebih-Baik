@@ -346,6 +346,48 @@ function renderSeriPilih() {
     <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.filter(x => isKidP() || x[0] !== 'ka').map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy" onerror="this.style.visibility='hidden'">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
     <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
 }
+
+/* ---------------- jlb42: Kisah Rasulullah · silsilah, jenjang usia, garis hidup (sesuai wireframe R15_SeriRasul) ---------------- */
+const KR_ERA = [
+  ['Sebelum diutus', 'Kira-kira 570–610 M', 'linear-gradient(135deg,#F2B705,#6B3F00)', '#F2B705', [1, 5]],
+  ['Di Mekah', 'Kira-kira 610–622 M', 'linear-gradient(135deg,#5B7CF5,#0F1D3D)', '#5B7CF5', [6, 14]],
+  ['Hijrah dan Madinah', 'Kira-kira 622–630 M', 'linear-gradient(135deg,#2DB37E,#0B3B33)', '#2DB37E', [15, 22]],
+  ['Akhir hayat', 'Kira-kira 630–632 M', 'linear-gradient(135deg,#9B6BE8,#2B1450)', '#9B6BE8', [23, 25]]
+];
+const KR_LAM = ['tahun Gajah', 'dusun di padang pasir', 'rumah kakek dan paman', 'barang titipan yang terjaga', 'batu dan sehelai kain', 'gua dan cahaya', 'rumah Al-Arqam', 'bukit Shafa', 'sabar', 'perjalanan mencari aman', 'hujan dan pelukan', 'kebun dan doa', 'perjalanan di malam hari', 'janji setia', 'unta dan gua Tsur', 'masjid dan persaudaraan', 'gulungan piagam', 'lembah Badar', 'bukit Uhud', 'parit', 'perjanjian di bawah pohon', 'Ka’bah dan pemaafan', 'Arafah', 'pesan terakhir', 'cahaya yang dikenang'];
+const KR_HINT = ['Seluruh perjalanan hidup Rasulullah saw. dari lahir sampai wafat, dalam bab yang singkat dan lembut. Tanpa kisah peperangan.', 'Perjalanan yang sama sampai wafat, lebih rinci: awal wahyu, dakwah, hijrah, dan teladan sabar serta tolong-menolong.', 'Sirah lebih utuh sampai wafat, termasuk perjuangan di Madinah, dibahas lewat akhlak: sabar, jujur, dan memaafkan.', 'Sirah lengkap berurutan sampai wafat, dengan latar peristiwa dan hikmahnya, siap dibahas bersama keluarga.'];
+// nama, keterangan, nomor kisah di seri Para Nabi (0 = tidak ada), tampil ringkas (true = nama besar)
+const KR_CH = [['Ibrahim a.s.', 'Nabi', 6, 1], ['Ismail a.s.', 'Nabi', 8, 1], ['GAP'], ['Adnan', '', 0, 1], ['Ma’ad'], ['Nizar'], ['Mudhar'], ['Ilyas'], ['Mudrikah'], ['Khuzaimah'], ['Kinanah'], ['An-Nadhr'], ['Malik'], ['Fihr', 'Quraisy', 0, 1], ['Ghalib'], ['Lu’ay'], ['Ka’ab'], ['Murrah'], ['Kilab'], ['Qushay', '', 0, 1], ['Abdu Manaf'], ['Hasyim', 'Bani Hasyim', 0, 1], ['Abdul Muthalib', 'kakek Nabi', 0, 1], ['Abdullah', 'ayah Nabi', 0, 1], ['Muhammad saw.', 'Rasulullah', 0, 1]];
+const KRS = { all: false, v: false, vz: 0 };
+function krChainHtml() {
+  const hidden = KR_CH.filter(c => c[0] !== 'GAP' && !c[3]).length;
+  const list = KR_CH.filter(c => c[0] === 'GAP' || c[3] || KRS.all).map(c => {
+    if (c[0] === 'GAP') return `<div class="kr-n"><span class="kr-d" style="background:#C9A24A;left:4px;top:14px;width:10px;height:10px"></span><div class="kr-gap">Beberapa generasi di sini, namanya diperselisihkan ahli nasab</div></div>`;
+    const big = !!c[3], gold = c[0] === 'Muhammad saw.', href = c[2] ? kaRoute('kn:' + c[2]) : '';
+    const inner = `<span style="flex:1">${esc(c[0])}</span><small>${esc(c[1] || '')}</small>`, cls = 'kr-nd' + (big ? ' big' : '') + (gold ? ' gold' : '');
+    return `<div class="kr-n"><span class="kr-d" style="background:${gold ? '#F2B705' : big ? '#2450D6' : '#9AB0E0'};${big ? 'left:4px;top:16px;width:10px;height:10px' : 'left:5px;top:12px;width:8px;height:8px'}"></span>${href ? `<a class="${cls}" href="${href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`}</div>`;
+  }).join('');
+  return `<section class="jcard kr-sil" aria-label="Silsilah Rasulullah"><b style="font-size:1.05rem">Silsilah Rasulullah saw.</b>
+    <span class="jmut" style="font-size:.8rem">Dari Nabi Ibrahim a.s. sampai Nabi Muhammad saw. Ketuk nama Nabi Ibrahim atau Nabi Ismail untuk membuka kisahnya di seri Para Nabi.</span>
+    <div class="kr-ch">${list}</div>
+    <button class="jb ghost" data-krall aria-pressed="${KRS.all}">${KRS.all ? 'Ringkas silsilah' : 'Tampilkan semua leluhur (' + hidden + ' lagi)'}</button>
+    <button class="jb ghost" data-nzv="openr">Lihat gambar lengkap</button>
+    <span class="jmut" style="font-size:.74rem">Garis dari Adnan sampai Nabi Muhammad saw. disebutkan dalam riwayat sirah. Antara Nabi Ismail dan Adnan ada banyak generasi yang namanya diperselisihkan, jadi tidak ditulis. Nama Ilyas dalam silsilah ini leluhur Nabi, bukan Nabi Ilyas a.s. Diperiksa ustadz sebelum rilis.</span></section>`;
+}
+function krPageHtml(L) {
+  const kid = isKidP(), T = KTI, cnt = t => L.filter(k => !k.ages || k.ages.includes(t)).length;
+  const rows = L.filter(k => !k.ages || k.ages.includes(T));
+  const tier = kid ? `<section class="jcard kr-tier" aria-label="Pilih jenjang usia"><div class="kr-glow" aria-hidden="true"><i></i><i></i><span>Ilustrasi siluet cahaya, tanpa wajah. Satu gambar untuk semua jenjang.</span></div>
+    <b style="font-size:1rem">Pilih jenjang usia</b><div class="jtick" role="group" aria-label="Jenjang usia" style="flex-wrap:nowrap;gap:6px">${KTIER.map((t, i) => `<button class="kr-tb" data-ktier="${i}" aria-pressed="${T === i}"><span>${t[0].replace(' tahun ke atas', '+').replace(' tahun', '')}</span><small>${cnt(i)} bab</small></button>`).join('')}</div>
+    <div class="kr-hint">${KR_HINT[T]}</div><span class="jmut" style="font-size:.8rem">Jenjang ikut umur di profil, dan boleh diganti kapan saja.</span></section>` : '';
+  const card = k => { const no = Number(k.n.split(':')[1]), r = kaRec(k.n), pg = kaProg()[k.n], st = r.mum ? ['Mumtaz ★', 'mum'] : r.done ? ['Selesai', 'done'] : pg ? ['Lanjut', 'now'] : ['Baru', 'new'];
+    return `<a class="nz-cd kr-cd${st[1] === 'now' ? ' now' : ''}" href="${kaRoute(k.n)}" aria-label="Bab ${no}: ${esc(k.t)}"><span class="nz-cv"><img src="${kaImg(k.n, 1)}" alt="" loading="lazy" onerror="this.remove()"><span class="nz-no">${no}</span><span class="ka-st ${st[1]} nz-st">${st[0]}</span></span><span class="nz-ct"><b>${esc(k.t)}</b><span class="jmut">Bab ${no} · lambang: ${esc(KR_LAM[no - 1] || '')}</span></span></a>`; };
+  const era = KR_ERA.map(([title, time, grad, col, rg]) => { const ch = rows.filter(k => { const no = Number(k.n.split(':')[1]); return no >= rg[0] && no <= rg[1]; }); if (!ch.length) return '';
+    return `<div class="nz-er kr-er"><div class="nz-eh" style="background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 65%),${grad}"><b>${esc(title)}</b><span>${esc(time)}</span></div>${ch.map(card).join('')}</div>`; }).join('');
+  return `${krChainHtml()}${tier}
+    <section aria-label="Garis kehidupan Rasulullah"><h2 style="margin:14px 0 2px">Perjalanan hidup Rasulullah saw.</h2><p class="jmut" style="margin:0 0 8px">Gulir dari lahir sampai wafat. Waktu hanya perkiraan.</p>${era || '<p class="note">Bab untuk jenjang ini segera hadir.</p>'}</section>
+    <p class="jmut" style="font-size:.78rem">Judul dan pembagian jenjang disusun bersama ustadz berdasarkan sirah yang sahih. Semua jenjang menceritakan perjalanan hidup sampai wafat; yang bertambah adalah kedalamannya. Bab tentang peperangan baru muncul mulai 10–12 tahun, dengan fokus pada akhlak.</p>`;
+}
 function renderKSeri(ser) {
   KX = null;
   const rasul = ser === 'kr', L = rasul ? (typeof KR !== 'undefined' ? KR : []) : (typeof KN !== 'undefined' ? KN : []), age = Number(PROF && PROF.age) || 9;
@@ -358,16 +400,14 @@ function renderKSeri(ser) {
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
     <div class="jrow ka-top">${back('#belajar/kisah')}<b>${rasul ? 'Kisah Rasulullah' : 'Kisah Para Nabi'}</b>${jsoundBtn()}</div>
     <p class="jmut">Nabi dan Rasul tidak digambar. Gambarnya hanya siluet cahaya. Isi diperiksa ustadz.</p>
-    ${rasul && isKidP() ? `<div class="jtick" role="group" aria-label="Jenjang usia">${KTIER.map((t, i) => `<button class="jchip" data-ktier="${i}" aria-pressed="${KTI === i}">${t[0]}</button>`).join('')}</div>` : ''}
-    <div class="ka-list">${rasul ? (rows.length ? rows.map(row).join('') : '<p class="note">Bab untuk jenjang ini segera hadir.</p>') : ''}</div>${rasul ? '' : nabiZaman(L)}
-    ${rasul && L.length ? `<p class="jmut">Bab peperangan baru muncul mulai 10–12 tahun, difokuskan pada akhlak. Bab lain menyusul.</p>` : ''}</div>`;
+    ${rasul ? krPageHtml(L) + '<div id="nzV" hidden></div>' : '<div class="ka-list"></div>' + nabiZaman(L)}</div>`;
   if (!rasul) setTimeout(nzCenter, 0);
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-ktier]'); if (!b) return; KTI = Number(b.dataset.ktier); renderKSeri('kr'); });
+document.addEventListener('click', e => { if (e.target.closest('[data-krall]')) { KRS.all = !KRS.all; return renderKSeri('kr'); } const b = e.target.closest('[data-ktier]'); if (!b) return; KTI = Number(b.dataset.ktier); renderKSeri('kr'); });
 
 
 /* ---------------- jlb38: Kisah Para Nabi · silsilah dan garis zaman ---------------- */
-const NZ = { z: 2, sel: 'ibrahim', v: false, vz: 0 };
+const NZ = { z: 2, sel: 'ibrahim', v: false, vz: 0, k: 'n' };
 const NZ_ZS = [0.5, 0.75, 1, 1.3], NZ_VS = [1, 1.5, 2.2];
 const NZ_W = 88, NZ_H = 36;
 // nama, x, y, lebar (opsional), nomor kisah (urutan KNABI)
@@ -416,11 +456,11 @@ function nzPaint(center) {
   if (s) s.innerHTML = nzSelHtml(); if (zt) zt.textContent = Math.round(NZ_ZS[NZ.z] * 100) + '%';
 }
 function nzViewerHtml() {
-  const f = NZ_VS[NZ.vz], src = jimg('silsilah_jlb.svg');
-  return `<div class="nz-vw" role="dialog" aria-modal="true" aria-label="Gambar silsilah para nabi lengkap"><div class="nz-vh"><b>Silsilah para nabi, lengkap</b><button class="nz-b" data-nzv="close" aria-label="Tutup gambar">×</button></div>
-    <div class="nz-vb" role="group" aria-label="Gambar, bisa digeser dan diperbesar"><img src="${src}" alt="Silsilah para nabi lengkap" style="width:${Math.round(100 * f)}%;max-width:none;height:auto;display:block"></div>
+  const R = NZ.k === 'r', f = NZ_VS[NZ.vz], src = jimg(R ? 'silsilah_rasul.svg' : 'silsilah_jlb.svg'), nmN = R ? 'Rasulullah saw.' : 'para nabi';
+  return `<div class="nz-vw" role="dialog" aria-modal="true" aria-label="Gambar silsilah ${nmN} lengkap"><div class="nz-vh"><b>Silsilah ${nmN}, lengkap</b><button class="nz-b" data-nzv="close" aria-label="Tutup gambar">×</button></div>
+    <div class="nz-vb" role="group" aria-label="Gambar, bisa digeser dan diperbesar"><img src="${src}" alt="Silsilah ${nmN} lengkap" style="width:${Math.round(100 * f)}%;max-width:none;height:auto;display:block"></div>
     <div class="nz-vf"><button class="nz-b" data-nzv="out" aria-label="Perkecil gambar">−</button><span class="nz-zt">${Math.round(f * 100)}%</span><button class="nz-b on" data-nzv="in" aria-label="Perbesar gambar">+</button>
-      <a class="jb ghost" href="${src}" download="silsilah-para-nabi-jlb.svg">Simpan gambar</a><button class="jb" data-nzv="share">Bagikan</button></div>
+      <a class="jb ghost" href="${src}" download="silsilah-${R ? 'rasulullah' : 'para-nabi'}-jlb.svg">Simpan gambar</a><button class="jb" data-nzv="share">Bagikan</button></div>
     <p class="jmut" style="margin:6px 14px 12px;font-size:.78rem">Geser untuk melihat bagian lain. Gambar dibuat dari data silsilah dan diperiksa ustadz.</p></div>`;
 }
 function nabiZaman(L) {
@@ -444,8 +484,8 @@ document.addEventListener('click', e => {
   const n = e.target.closest('[data-nznode]'); if (n) { NZ.sel = n.dataset.nznode; return nzPaint(); }
   const z = e.target.closest('[data-nzz]'); if (z) { NZ.z = Math.max(0, Math.min(3, NZ.z + Number(z.dataset.nzz))); return nzPaint(true); }
   const v = e.target.closest('[data-nzv]'); if (!v) return; const a = v.dataset.nzv, box = $('#nzV'); if (!box) return;
-  if (a === 'open') { NZ.vz = 0; box.hidden = false; box.innerHTML = nzViewerHtml(); return; }
+  if (a === 'open' || a === 'openr') { NZ.k = a === 'openr' ? 'r' : 'n'; NZ.vz = 0; box.hidden = false; box.innerHTML = nzViewerHtml(); return; }
   if (a === 'close') { box.hidden = true; box.innerHTML = ''; return; }
   if (a === 'in' || a === 'out') { NZ.vz = Math.max(0, Math.min(2, NZ.vz + (a === 'in' ? 1 : -1))); const b = box.querySelector('.nz-vb img'), t = box.querySelector('.nz-zt'); if (b) b.style.width = Math.round(100 * NZ_VS[NZ.vz]) + '%'; if (t) t.textContent = Math.round(NZ_VS[NZ.vz] * 100) + '%'; return; }
-  if (a === 'share') { const u = location.origin + '/' + jimg('silsilah_jlb.svg'); if (navigator.share) navigator.share({ title: 'Silsilah para nabi · Jadi Lebih Baik', url: u }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => jtoast('Tautan gambar disalin.')); }
+  if (a === 'share') { const u = location.origin + '/' + jimg(NZ.k === 'r' ? 'silsilah_rasul.svg' : 'silsilah_jlb.svg'); if (navigator.share) navigator.share({ title: (NZ.k === 'r' ? 'Silsilah Rasulullah' : 'Silsilah para nabi') + ' · Jadi Lebih Baik', url: u }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => jtoast('Tautan gambar disalin.')); }
 });
