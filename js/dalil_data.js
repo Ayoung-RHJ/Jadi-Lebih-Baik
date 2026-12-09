@@ -437,5 +437,89 @@ const DALIL = [
   "src": "HR. Muslim no. 223 (sebagian)",
   "who": "n",
   "id": "d37"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+  "idn": "Seorang muslim adalah orang yang kaum muslimin selamat dari lisan dan tangannya.",
+  "en": "A Muslim is the one from whose tongue and hand the Muslims are safe.",
+  "src": "HR. Bukhari no. 10 (sebagian)",
+  "who": "n",
+  "id": "d38"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+  "idn": "Tidaklah beriman seseorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.",
+  "en": "None of you truly believes until he loves for his brother what he loves for himself.",
+  "src": "HR. Bukhari no. 13",
+  "who": "n",
+  "id": "d39"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "الْبِرُّ حُسْنُ الْخُلُقِ",
+  "idn": "Kebajikan itu ialah budi pekerti yang baik.",
+  "en": "Righteousness is good character.",
+  "src": "HR. Muslim (sebagian)",
+  "who": "n",
+  "id": "d40"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
+  "idn": "Sesungguhnya Allah tidak melihat rupa dan harta kalian, tetapi Allah melihat hati dan amal kalian.",
+  "en": "Indeed Allah does not look at your appearance and wealth, but He looks at your hearts and deeds.",
+  "src": "HR. Muslim",
+  "who": "n",
+  "id": "d41"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا",
+  "idn": "Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari.",
+  "en": "Make things easy and do not make them hard; give glad tidings and do not drive people away.",
+  "src": "HR. Bukhari no. 69",
+  "who": "n",
+  "id": "d42"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "أَوْصِنِي. قَالَ: لاَ تَغْضَبْ",
+  "idn": "Seorang laki-laki berkata kepada Nabi, “Berilah aku wasiat.” Beliau bersabda, “Janganlah kamu marah.”",
+  "en": "A man said to the Prophet, “Advise me.” He said, “Do not become angry.”",
+  "src": "HR. Bukhari no. 6116",
+  "who": "n",
+  "id": "d43"
+ },
+ {
+  "k": "h",
+  "tags": [
+   "akhlak"
+  ],
+  "ar": "إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلاَقًا",
+  "idn": "Sesungguhnya di antara orang terbaik kalian adalah yang paling baik akhlaknya.",
+  "en": "Among the best of you are those with the best character.",
+  "src": "HR. Bukhari no. 3559 (sebagian)",
+  "who": "n",
+  "id": "d44"
  }
 ];

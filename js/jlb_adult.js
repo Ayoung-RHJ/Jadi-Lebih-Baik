@@ -131,7 +131,7 @@ function renderTaman() {
 
 /* ---------------- jlb38: Beranda dewasa · Bekal, pintasan, Catatan cepat, jalan pintas belajar ---------------- */
 const CAT = () => jget('cat', []);
-const BK_IDS = ['d19','d20','d21','d27','d28','d29','d31','d32','d34','d35','d36','d37'];
+const BK_IDS = ['d19','d20','d21','d27','d28','d29','d31','d32','d34','d35','d36','d37','d38','d39','d40','d41','d42','d43','d44'];
 let BK = { day: '', n: 0 };
 function bekalHadith(now) {
   const pool = BK_IDS.map(i => DALIL.find(x => x.id === i)).filter(Boolean), k = dkey(now);
@@ -255,7 +255,7 @@ const STOP_DOA = [['hbu6312', 'Doa sebelum tidur dan sesudah bangun'], ['q7_23_2
   ['q2_127_128', 'Doa Nabi Ibrahim: terimalah amal kami'], ['q21_83_83', 'Doa Nabi Ayyub'], ['q46_15_15', 'Doa bersyukur'], ['q3_173_173', 'Cukuplah Allah sebagai penolong'],
   ['q2_285_285', 'Kami dengar dan kami taat'], ['q3_53_53', 'Doa bersama orang yang bersaksi'], ['q2_286_286', 'Doa tidak dibebani di luar kemampuan']];
 /* ayat rahmat dan ampunan untuk layar "hari tercatat" (daftar 40 ayat menyusul, diperiksa ustadz) */
-const RAHMAT = ['p_zumar', 'p_taubah', 'kr_11_41_41', 'kr_12_92_92', 'kr_21_83_83', 'fatihah', 'kr_9_128_128', 'kr_3_159_159', 'kr_7_23_23', 'atina'];
+const RAHMAT = ['p_zumar',  'rh_7_156',  'fatihah',  'rh_6_54',  'rh_15_49',  'rh_15_56',  'rh_12_87',  'rh_21_107',  'kr_9_128_128',  'rh_33_43',  'p_taubah',  'rh_9_104',  'rh_4_110',  'rh_3_135',  'rh_5_39',  'rh_16_119',  'rh_11_90',  'rh_20_82',  'rh_40_3',  'rh_42_25',  'rh_2_186',  'rh_40_60',  'rh_2_152',  'rh_13_28',  'kr_7_23_23',  'kr_21_87_87',  'rh_28_16',  'rh_23_118',  'kr_12_92_92',  'rh_24_22',  'kr_94_5_6',  'rh_2_286',  'rh_4_28',  'rh_93_3',  'rh_41_30',  'rh_29_69',  'rh_3_133',  'rh_57_21',  'rh_71_10',  'rh_3_31'];
 const TT_ASK = ['Dari mana aku datang, dan ke mana aku kembali?', 'Apa yang paling sering membuat hatiku lalai?', 'Apa yang ingin Allah lihat dariku hari ini?', 'Nikmat apa yang belum sempat kusyukuri?', 'Satu hal apa yang ingin kuubah mulai hari ini?'];
 const TT_WHEN = [['subuh', 'Sebelum Subuh'], ['ba', 'Setelah Subuh'], ['tidur', 'Sebelum tidur']];
 const TT_MS = [10, 20, 30, 40];
