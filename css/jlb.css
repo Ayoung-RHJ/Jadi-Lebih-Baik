@@ -680,3 +680,10 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .kr-tb[aria-pressed="true"]{background:#2450D6;border-color:#2450D6;color:#fff}
 .kr-hint{background:var(--jsoft);border-radius:16px;padding:10px 12px;font-size:.85rem;line-height:1.4}
 .kr-er{position:relative}.kr-er .nz-cd{margin-left:0}
+.kh-list{display:flex;flex-direction:column;gap:10px}
+.kh-c{display:flex;flex-direction:column;border-radius:22px;background:var(--jkidcard);border:2px solid #DCE6F5;color:inherit;text-decoration:none;overflow:hidden}
+.kh-cv{display:block;height:130px;background:linear-gradient(135deg,#0F1D3D,#2450D6)}.kh-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.kh-ct{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}.kh-ct b{font-size:1.1rem}.kh-ct .nz-bar{margin-top:4px}
+.kh-b{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.kh-b.lt{background:#E3EAFB;color:#16337F;border:0}
+.jsub[aria-label="Pintu Belajar"]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jsub[aria-label="Pintu Belajar"] a{flex:none;white-space:nowrap}
