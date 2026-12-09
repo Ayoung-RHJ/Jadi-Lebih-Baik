@@ -644,7 +644,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .pn{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;background-color:#1B2A4A;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .pn b{font:800 .8rem/1.1 var(--jfont);text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .pn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}.hs .hsc{flex:0 0 132px;scroll-snap-align:start}
 .hsc{position:relative;aspect-ratio:1/1;border-radius:18px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px;text-decoration:none;color:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hsc b{font:800 .95rem/1.15 var(--jfont);text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .hsc small{font-size:.72rem;line-height:1.2;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -692,8 +692,8 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 /* jlb45: Titik hari ini, Titik 1, 40 batu, sholat bergambar, pintasan Perjalanan */
 .pn{background-size:cover;background-position:center}
 .pn small{font:700 .62rem/1.15 var(--jfont);color:#FFE9A8;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.pn.dot::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 3px rgba(242,183,5,.4)}
-.jam button.sk{background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);min-height:92px;justify-content:flex-end;padding-bottom:6px;position:relative;overflow:hidden}
+.pn.dot::after,.hsc.dot::after{content:"";position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 3px rgba(242,183,5,.4)}
+.jam button.sk{background-size:cover;background-position:center bottom;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);min-height:92px;justify-content:flex-end;padding-bottom:6px;position:relative;overflow:hidden}
 .jam button.sk small{color:#EAF0FF;font-weight:700}
 .jam button.sk.done{border-color:var(--jg)}
 .jam button.sk.done::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--jg);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;text-shadow:none}
