@@ -145,8 +145,8 @@ function berandaTop(d, now, hb) {
     <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>`;
 }
 function berandaSlider() {
-  const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Selangkah demi selangkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
-  return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h]) => `<a class="jcard hsc" href="${h}"><img class="jic" src="${jimg('ikon/' + ic + '.webp')}" alt="" width="56" height="56" loading="lazy" decoding="async"><b>${t}</b><span class="jmut">${sb}</span></a>`).join('')}</div></section>`;
+  const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Langkah demi langkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
+  return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h]) => `<a class="hsc" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 62%),url(${jimg('ikon/' + ic + '.webp')})"><b>${esc(t)}</b><small>${esc(sb)}</small></a>`).join('')}</div></section>`;
 }
 function renderCatatan() {
   const L = CAT().slice().reverse();
