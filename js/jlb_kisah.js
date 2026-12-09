@@ -340,15 +340,16 @@ function renderSeriPilih() {
   KX = null;
   const A = L2(), cnt = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
   const nR = typeof KR !== 'undefined' ? KR.length : 0, nN = typeof KN !== 'undefined' ? KN.length : 0;
-  const info = { ka: cnt('ka:') + ' dari 10 selesai', kr: nR ? cnt('kr:') + ' dari ' + nR + ' bab selesai' + (isKidP() ? ' · 4 jenjang usia' : '') : '4 jenjang usia · segera hadir', kn: nN ? cnt('kn:') + ' dari 24 kisah selesai' : '24 kisah · segera hadir' };
+  const prog = { ka: Math.round(100 * cnt('ka:') / 10), kr: nR ? Math.round(100 * cnt('kr:') / nR) : 0, kn: nN ? Math.round(100 * cnt('kn:') / 24) : 0 };
+  const info = { ka: '10 kisah · ' + cnt('ka:') + ' selesai', kr: nR ? nR + ' bab' + (isKidP() ? ' · 4 jenjang usia' : '') + ' · ' + cnt('kr:') + ' selesai' : '4 jenjang usia · segera hadir', kn: nN ? '24 kisah · ' + cnt('kn:') + ' selesai' : '24 kisah · segera hadir' };
   $('#v-belajar').innerHTML = `<div class="jw jkidw">${pintuNav('kisah')}
     ${isKidP() ? `<div class="jrow"><img src="${KA_J0}" alt="Jimon membaca" width="84" height="94" class="jbreathe"><span class="jmsg">Mau dengar kisah apa hari ini? Aku temani!</span></div>` : ''}
-    <h2>Pilih seri kisah</h2><div class="ka-list">${KSERI.filter(x => isKidP() || x[0] !== 'ka').map(([k, t, d, im]) => `<a class="ka-row" href="#belajar/${k}">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" width="96" height="54" loading="lazy" onerror="this.style.visibility='hidden'">` : `<i style="width:96px;height:54px;border-radius:10px;background:linear-gradient(135deg,#0F1D3D,#2450D6);display:block"></i>`}<span class="ka-rt"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span></span></a>`).join('')}</div>
-    <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke</b><div class="jrow" style="gap:8px;flex-wrap:wrap"><a class="jb ghost" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb ghost" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
+    <h2>Pilih seri kisah</h2><div class="kh-list">${KSERI.filter(x => isKidP() || x[0] !== 'ka').map(([k, t, d, im]) => `<a class="kh-c" href="#belajar/${k}"><span class="kh-cv">${im ? `<img src="${jimg('kisah/' + im + '.webp')}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="kh-ct"><b>${t}</b><span class="jmut">${d}</span><span class="jmut">${info[k]}</span><span class="nz-bar"><span style="width:${prog[k]}%"></span></span></span></a>`).join('')}</div>
+    <section class="jcard" style="background:var(--jkidcard)"><b>Habis baca kisah, lanjut ke:</b><div class="jrow" style="gap:8px;flex-wrap:nowrap"><a class="jb kh-b" href="#belajar/jalur">Pelajaran di Jalur</a><a class="jb kh-b lt" href="#belajar/roda">Putar Roda Ilmu</a></div></section></div>`;
 }
 
 /* ---------------- jlb42: Kisah Rasulullah · silsilah, jenjang usia, garis hidup (sesuai wireframe R15_SeriRasul) ---------------- */
-const KR_ERA = [
+const KR_ERA = [  // gambar banner: img/jlb/era/rasul_era_1..4.webp (belum ada = pakai warna)
   ['Sebelum diutus', 'Kira-kira 570–610 M', 'linear-gradient(135deg,#F2B705,#6B3F00)', '#F2B705', [1, 5]],
   ['Di Mekah', 'Kira-kira 610–622 M', 'linear-gradient(135deg,#5B7CF5,#0F1D3D)', '#5B7CF5', [6, 14]],
   ['Hijrah dan Madinah', 'Kira-kira 622–630 M', 'linear-gradient(135deg,#2DB37E,#0B3B33)', '#2DB37E', [15, 22]],
@@ -383,7 +384,7 @@ function krPageHtml(L) {
   const card = k => { const no = Number(k.n.split(':')[1]), r = kaRec(k.n), pg = kaProg()[k.n], st = r.mum ? ['Mumtaz ★', 'mum'] : r.done ? ['Selesai', 'done'] : pg ? ['Lanjut', 'now'] : ['Baru', 'new'];
     return `<a class="nz-cd kr-cd${st[1] === 'now' ? ' now' : ''}" href="${kaRoute(k.n)}" aria-label="Bab ${no}: ${esc(k.t)}"><span class="nz-cv"><img src="${kaImg(k.n, 1)}" alt="" loading="lazy" onerror="this.remove()"><span class="nz-no">${no}</span><span class="ka-st ${st[1]} nz-st">${st[0]}</span></span><span class="nz-ct"><b>${esc(k.t)}</b><span class="jmut">Bab ${no} · lambang: ${esc(KR_LAM[no - 1] || '')}</span></span></a>`; };
   const era = KR_ERA.map(([title, time, grad, col, rg]) => { const ch = rows.filter(k => { const no = Number(k.n.split(':')[1]); return no >= rg[0] && no <= rg[1]; }); if (!ch.length) return '';
-    return `<div class="nz-er kr-er"><div class="nz-eh" style="background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 65%),${grad}"><b>${esc(title)}</b><span>${esc(time)}</span></div>${ch.map(card).join('')}</div>`; }).join('');
+    return `<div class="nz-er kr-er"><div class="nz-eh" style="background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 65%),url(${jimg('era/rasul_era_' + (KR_ERA.findIndex(e => e[0] === title) + 1) + '.webp')}) center/cover,${grad}"><b>${esc(title)}</b><span>${esc(time)}</span></div>${ch.map(card).join('')}</div>`; }).join('');
   return `${krChainHtml()}${tier}
     <section aria-label="Garis kehidupan Rasulullah"><h2 style="margin:14px 0 2px">Perjalanan hidup Rasulullah saw.</h2><p class="jmut" style="margin:0 0 8px">Gulir dari lahir sampai wafat. Waktu hanya perkiraan.</p>${era || '<p class="note">Bab untuk jenjang ini segera hadir.</p>'}</section>
     <p class="jmut" style="font-size:.78rem">Judul dan pembagian jenjang disusun bersama ustadz berdasarkan sirah yang sahih. Semua jenjang menceritakan perjalanan hidup sampai wafat; yang bertambah adalah kedalamannya. Bab tentang peperangan baru muncul mulai 10–12 tahun, dengan fokus pada akhlak.</p>`;

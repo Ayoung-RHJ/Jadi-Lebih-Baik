@@ -188,7 +188,7 @@ function renderBelajar() {
 }
 /* ---------------- Pintu Belajar (jlb15): four doors + today's suggested order ---------------- */
 function pintuNav(cur) {
-  const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur', '#belajar/jalur'], ['roda', 'Putaran', '#belajar/roda']].filter(x => x[0] !== 'roda' || isKidP());
+  const it = [['kisah', 'Kisah', '#belajar/kisah'], ['jalur', 'Jalur Belajar', '#belajar/jalur'], ['roda', 'Putaran Ilmu', '#belajar/roda']].filter(x => x[0] !== 'roda' || isKidP());
   return `<nav class="jsub" aria-label="Pintu Belajar"><a href="#belajar" aria-label="Semua pintu">‹</a>${it.map(([k, t, h]) => `<a href="${h}" ${k === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('')}<a href="#belajar/hafalan" ${cur === 'hafalan' ? 'aria-current="page"' : ''}>Hafalan</a></nav>`;
 }
 const hafDone = () => Object.keys(L2()).filter(k => /^h:\d+$/.test(k) && L2()[k].ok).length;
