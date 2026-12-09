@@ -640,7 +640,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .bk-ar{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;margin:0;text-align:right}
 .bk-id{margin:0;font-weight:600}
 .bk-a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--jgreen,#1f8f63);text-decoration:none}
-.pnrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.pnrow .pn{flex:none;width:96px;scroll-snap-align:start}
+.pnrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}.pbd{position:absolute;top:6px;right:6px;background:#0F1D3D;color:#E9C77B;font:800 .62rem/1.2 var(--jfont);border-radius:8px;padding:1px 6px;text-shadow:none}
 .pn{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;background-color:#1B2A4A;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .pn b{font:800 .8rem/1.1 var(--jfont);text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .pn:focus-visible{outline:3px solid #fff;outline-offset:2px}
