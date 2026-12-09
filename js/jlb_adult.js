@@ -155,7 +155,7 @@ function berandaTop(d, now, hb) {
 function berandaSlider() {
   const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Langkah demi langkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
   const Jp = jalanState(), dd = dayOf(todayK()), pdot = jBegun() && !dd.jp;
-  it.push(['pn_perjalanan', 'Perjalanan', jBegun() ? 'Titik ' + (Jp.stop + 1) + ' · Hari ' + Math.min(Jp.n + (dd.jp ? 0 : 1), STOP_DAYS) + '/' + STOP_DAYS : 'Mulai Titik 1', '#perjalanan', pdot]);
+  it.push(['pn_perjalanan', 'Perjalanan', jBegun() ? 'Titik ' + (Jp.stop + 1) + ' · Hari ' + Math.min(Jp.n + (dd.jp ? 0 : 1), STOP_DAYS) + '/' + STOP_DAYS : 'Mulai Titik 1', Jp.stop === 0 ? '#titik' : '#perjalanan', pdot]);
   return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h, dot]) => `<a class="hsc${dot ? ' dot' : ''}" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 62%),url(${jimg('ikon/' + ic + '.webp')})"><b>${esc(t)}</b><small>${esc(sb)}</small></a>`).join('')}</div></section>`;
 }
 function renderCatatan() {
@@ -218,7 +218,7 @@ function renderSaya() {
   <section class="jcard"><div class="jrow sp"><h2>Perjalanan</h2><span class="jmut">${CHAP[st[0]]}</span></div>
     <div class="jdots" aria-label="Titik ${J.stop + 1} dari 11">${STOPS.map((s, i) => `<i class="${i < J.stop ? 'd' : i === J.stop ? 'n' : ''}" title="${s[1]}"></i>`).join('')}</div>
     <p><b>${st[1]}</b>: ${esc(st[2])}</p>
-    <button class="jhab" data-jp aria-pressed="${!!d.jp}"><span><b>Amalan hari ini</b><small>${esc(st[3])}</small></span><span class="ck">${d.jp ? '✓' : ''}</span></button>
+    ${J.stop === 0 ? `<a class="jhab" href="#titik" style="text-decoration:none;color:inherit"><span><b>Amalan hari ini</b><small>${esc(st[3])}</small></span><span class="ck">${d.jp ? '✓' : '›'}</span></a>` : `<button class="jhab" data-jp aria-pressed="${!!d.jp}"><span><b>Amalan hari ini</b><small>${esc(st[3])}</small></span><span class="ck">${d.jp ? '✓' : ''}</span></button>`}
     <span class="jmut">${J.n} dari ${STOP_DAYS} hari</span>${J.ready ? jbtn('Lanjut ke titik berikutnya', 'data-jnext', 'gold block') : ''}
     <a class="jb ghost block" href="#perjalanan">Buka Perjalanan langit</a></section>
   <div class="jgrid2"><a class="jcard" href="#p40" style="text-decoration:none;color:inherit"><img src="${jimg('taman/pohon_iman_2.webp')}" alt="" height="80" style="height:80px;width:auto;align-self:center"><b>Pohon Iman 40 hari</b></a>
@@ -284,7 +284,7 @@ function titikCard(d) {
     ${J.stop === 0 && !kid && !done ? `<a class="jb navy block" href="#titik">Mulai hening 10 menit</a>` : ''}
     <details class="tt-ay"><summary class="jmut" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Ayat titik ini · ${esc(st[4])} ▾</summary>${AYAT ? ayatHTML(st[5]) : ''}</details>
     <div><b>Renungan satu pertanyaan</b><p style="margin:4px 0 0">${esc(ren)}</p></div>
-    <button class="jhab" data-jp aria-pressed="${done}" style="min-height:52px"><span><b>${done ? 'Sudah kulakukan' : 'Sudah kulakukan'}</b></span><span class="ck">${done ? '✓' : ''}</span></button>
+    ${J.stop === 0 && !kid ? '' : `<button class="jhab" data-jp aria-pressed="${done}" style="min-height:52px"><span><b>Sudah kulakukan</b></span><span class="ck">${done ? '✓' : ''}</span></button>`}
     ${done ? `<div><p style="margin:0">Tercatat. Alhamdulillah. Bagaimana rasanya hari ini?</p><div class="jtick" style="margin-top:6px">${F.map((f, i) => `<button class="jchip" data-jf="${i}" aria-pressed="${d.jf === i}" style="min-height:48px">${f}</button>`).join('')}</div>
       <a class="jmut" href="#catatan" style="display:inline-block;margin-top:8px">Tulis satu kalimat di Catatan ›</a><span class="jmut" style="display:block">Pilihan rasa tersimpan di perangkat dan dipakai untuk rekap, bukan untuk dinilai.</span></div>` : ''}</section>`;
 }
@@ -325,17 +325,18 @@ function renderTitikEntry() { clearInterval(JT.tm); hsStop(0.3); JT = { step: nu
 function renderTitik() {
   const el = $('#v-titik'), kid = isKidP(), d = dayOf(todayK()), J0 = jget('jalan', {});
   if (!AYAT) loadAyat().then(() => { if (document.body.dataset.view === 'titik') { const keep = JT.run; if (!keep) renderTitik(); } });
-  const step = JT.step || (jBegun() ? (d.jp ? 'done' : kid ? 'gate' : 'hening') : 'gate');
+  const step = JT.step || (jBegun() && d.jp ? 'done' : 'gate');
   JT.step = step;
   if (step === 'gate') {
     const when = J0.when || 'subuh', rem = J0.rem !== false;
     el.innerHTML = `<div class="jw" style="padding:0"><section class="tt-hero" style="background-image:linear-gradient(180deg,rgba(15,29,61,.5),rgba(15,29,61,0) 50%),url(${jimg('titik/hero_yaqazah.webp')})">
-        <div class="jrow" style="gap:8px">${back('#taman')}<span style="font-weight:800;font-size:.8rem;color:#DDE6FF">Perjalanan · Peta langit</span></div>
+        <div class="jrow" style="gap:8px">${back('#taman')}<a href="#perjalanan" style="font-weight:800;font-size:.8rem;color:#DDE6FF;text-decoration:none">Perjalanan · Peta langit ›</a></div>
         <div style="margin-top:22px"><span class="tt-k">Titik 1 dari 11 · ${CHAP.islam}</span><h1 style="margin:2px 0">Yaqazah</h1><p style="margin:0">${esc(kid ? STOPS[0][6] : STOPS[0][2])}.</p><span class="jmut" style="color:#FFF1C8">Titik pertama. Semua perjalanan dimulai dari sini.</span></div></section>
       <div style="padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px">
       <section class="jcard"><span class="jmut" style="color:#8A5D00;font-weight:800">Yang kamu lakukan, setiap hari</span>
         <h2 style="font-size:1.15rem;line-height:1.3">${kid ? esc(STOPS[0][7]) + '.' : 'Duduk hening 10 menit, mengingat kembalinya kita kepada Allah.'}</h2>
-        ${kid ? '' : '<p class="jmut" style="margin:0">Tanpa HP, tanpa membaca. Cukup duduk, bernapas pelan, dan bertanya: dari mana aku datang, ke mana aku kembali.</p>'}</section>
+        ${kid ? '' : '<p class="jmut" style="margin:0">Tanpa HP, tanpa membaca. Cukup duduk, bernapas pelan, dan bertanya: dari mana aku datang, ke mana aku kembali.</p>'}
+        ${!kid && jBegun() ? '<button class="jb gold block" data-jbegin style="min-height:56px">Mulai hening 10 menit</button>' : ''}</section>
       <section aria-label="Dalil"><span class="jmut" style="font-weight:800">Dalil · QS Saba’ 34:46</span>${AYAT ? ayatHTML('p_yaqazah') : '<div class="jload" aria-busy="true"><span></span></div>'}</section>
       ${kid ? '' : `<section class="jcard"><h2>Kapan waktu heningmu?</h2><div class="jtick">${TT_WHEN.map(w => `<button class="jchip" data-jwhen="${w[0]}" aria-pressed="${when === w[0]}" style="min-height:44px">${w[1]}</button>`).join('')}</div>
         <span class="jmut">Boleh diganti kapan saja.</span>
@@ -345,7 +346,7 @@ function renderTitik() {
         <div class="jrow" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><b class="tt-n" style="background:#FFF1D2;color:#8A5D00">2</b><span>Di hari 10, 20, 30, dan 40 terbuka satu penanda: kutipan, lalu 3 renungan di hari terakhir.</span></div>
         <div class="jrow" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><b class="tt-n" style="background:#E3EAFB;color:#16337F">3</b><span>Di akhir, satu doa terbuka di Kotak Ilmu dan titik berikutnya menanti.</span></div>
         <span class="jmut">Terlewat sehari? Batu yang sudah dilalui tidak hilang. Lanjut saja besok.</span></section>
-      <button class="jb gold block" data-jbegin style="min-height:56px">${jBegun() ? 'Catat hari ini' : 'Mulai Titik 1'}</button></div></div>`;
+      ${!jBegun() || kid ? `<button class="jb gold block" data-jbegin style="min-height:56px">${jBegun() ? 'Catat hari ini' : 'Mulai Titik 1'}</button>` : ''}</div></div>`;
     return;
   }
   if (step === 'hening') {
@@ -412,21 +413,23 @@ function titikSection(J, kid) {
 }
 
 /* ---------------- Perjalanan langit ---------------- */
-let JOPEN = null, JKID = null;
+let JOPEN = null, JKID = null, JPT = 'peta';
 function renderPerjalanan() {
   const J = jalanState(), kid = JKID === null ? isKidP() : JKID, H = 1397 / 780 * 100;
   if (!AYAT) loadAyat().then(() => { if (document.body.dataset.view === 'perjalanan') renderPerjalanan(); });
   const stops = STOPS.map((s, i) => { const done = i < J.stop, now = i === J.stop, [x, y] = STOP_POS[i];
     return `<button class="jstop ${done ? 'done' : now ? 'now' : 'lock'}" data-jstop="${i}" style="left:${x / 390 * 100}%;top:${y / 698 * 100}%;flex-direction:${i % 2 ? 'row-reverse' : 'row'}" aria-label="${s[1]}${done ? ', sudah ditempuh' : now ? ', sedang ditempuh' : ', terkunci'}"><i>${done ? '✓' : now ? '★' : ''}</i><span>${s[1]}</span></button>`; }).join('');
   const o = JOPEN === null ? null : STOPS[JOPEN];
-  $('#v-perjalanan').innerHTML = `<div class="jw"><section class="jsky" style="aspect-ratio:780/1397"><img class="bg" src="${jimg('langit/perjalanan_langit.webp')}" alt="Langit perjalanan dari bawah ke atas" decoding="async"><div class="band"></div>
+  const dd = dayOf(todayK());
+  const tabs = `<div class="jsub" role="tablist" aria-label="Perjalanan" style="margin:8px 0">${[['peta', 'Peta langit'], ['batu', 'Batu pijakan']].map(([k, n]) => `<button role="tab" class="jtab" data-jptab="${k}" aria-selected="${JPT === k}">${n}</button>`).join('')}</div>`;
+  const batu = `<a class="jb gold block" href="#titik" style="min-height:52px">${J.stop === 0 && dd.jp ? 'Lihat hari tercatat' : 'Buka Titik hari ini'}</a>${titikSection(J, kid)}`;
+  $('#v-perjalanan').innerHTML = `<div class="jw">${tabs}${JPT === 'batu' ? batu : `<section class="jsky" style="aspect-ratio:780/1397"><img class="bg" src="${jimg('langit/perjalanan_langit.webp')}" alt="Langit perjalanan dari bawah ke atas" decoding="async"><div class="band"></div>
     <div style="position:absolute;top:10px;left:12px;right:12px;display:flex;gap:8px;align-items:center">${back('#saya')}<div class="jsub" style="margin:0 0 0 auto">${['Dewasa', 'Anak'].map((n, i) => `<a href="#perjalanan" data-jkid="${i}" ${!!i === kid ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>
     ${stops}</section>
-  ${titikSection(J, kid)}
   <section class="jcard"><span class="jmut">Perjalanan mendekat kepada Allah lewat yang wajib, lalu yang sunnah. Bab yang dilalui, bukan peringkat yang dicapai.</span><span class="jsrc">QS Ali ‘Imran 3:31</span></section>
-  <section class="jcard"><span class="jmut">Bekal yang terus dibawa</span><p>${J.stop ? STOPS.slice(0, J.stop).map(s => s[1]).join(' · ') : 'Mulai dari Yaqazah'}</p></section></div>
+  <section class="jcard"><span class="jmut">Bekal yang terus dibawa</span><p>${J.stop ? STOPS.slice(0, J.stop).map(s => s[1]).join(' · ') : 'Mulai dari Yaqazah'}</p></section>`}</div>
   ${o ? `<div class="jsheet" data-jclose><div role="dialog" aria-modal="true" aria-label="${o[1]}"><div class="jrow sp"><span class="jmut">${CHAP[o[0]]} · Titik ${JOPEN + 1}</span>${jbtn('Tutup', 'data-jclose', 'ghost')}</div>
-    <h2>${o[1]}</h2><p>${esc(kid ? o[6] : o[2])}</p>${JOPEN > J.stop ? `<p class="jmut">Terbuka setelah ${STOPS[JOPEN - 1][1]}.</p>` : `<div class="jcard" style="background:var(--jsoft)"><b>Amalan</b><p>${esc(kid ? o[7] : o[3])}</p></div>`}
+    <h2>${o[1]}</h2><p>${esc(kid ? o[6] : o[2])}</p>${JOPEN > J.stop ? `<p class="jmut">Terbuka setelah ${STOPS[JOPEN - 1][1]}.</p>` : `<div class="jcard" style="background:var(--jsoft)"><b>Amalan</b><p>${esc(kid ? o[7] : o[3])}</p></div>${JOPEN === 0 ? '<a class="jb gold block" href="#titik">Buka Titik 1</a>' : ''}`}
     ${ayatHTML(o[5])}</div></div>` : ''}`;
 }
 
@@ -502,7 +505,7 @@ addEventListener('hashchange', () => { if (!location.hash.startsWith('#mujahadah
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
+  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jptab],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
   if (!t) return;
   const ds = t.dataset, tk = todayK(), view = document.body.dataset.view;
   if (ds.jam !== undefined) { AMOPEN = Number(ds.jam); return renderTaman(); }
@@ -526,6 +529,7 @@ document.addEventListener('click', async e => {
   if (ds.jren !== undefined) { const J = jalanState(), st = STOPS[J.stop], q = ttQs(st, isKidP()), l = CAT(); let c = 0;
     q.forEach((x, i) => { const v = ($('#jr' + i).value || '').trim(); if (v) { l.push({ d:tk, t:st[1] + ', hari ke-40. ' + x + ' ' + v }); c++; } });
     if (!c) return jtoast('Tulis minimal satu jawaban'); jset('cat', l); jJ({ ren:(jget('jalan', {}).ren || []).concat(J.stop) }); jtoast('Jawaban tersimpan di Catatan'); return renderPerjalanan(); }
+  if (ds.jptab !== undefined) { JPT = ds.jptab; return renderPerjalanan(); }
   if (ds.jstop !== undefined) { JOPEN = Number(ds.jstop); return renderPerjalanan(); }
   if (ds.jclose !== undefined && (e.target === t || t.tagName === 'BUTTON')) { JOPEN = null; return renderPerjalanan(); }
   if (ds.jkid !== undefined) { e.preventDefault(); JKID = ds.jkid === '1'; return renderPerjalanan(); }
