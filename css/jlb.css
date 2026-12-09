@@ -619,7 +619,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .nz-sel{display:flex;align-items:center;gap:8px;background:var(--jsoft);border-radius:16px;padding:8px 8px 8px 12px}
 .nz-sn{flex:1;font-weight:800;font-size:.9rem}.nz-sel .jb{min-height:44px;display:flex;align-items:center;text-decoration:none}
 .nz-er{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
-.nz-eh{border-radius:22px;min-height:84px;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.nz-eh{border-radius:22px;min-height:120px;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .nz-eh b{font-size:1.1rem}.nz-eh span{font-size:.82rem;font-weight:700}
 .nz-cd{display:flex;flex-direction:column;border-radius:22px;background:var(--jkidcard);border:2px solid var(--jline);color:inherit;text-decoration:none;overflow:hidden;margin-left:14px}
 .nz-cd.now{border-color:#2450D6}
@@ -650,3 +650,4 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .kchips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.kchips .jchip{flex:none}
 .kdd{position:relative}.kddl{position:absolute;z-index:5;left:0;right:0;max-height:260px;overflow:auto;background:var(--jcard);border:2px solid var(--jline);border-radius:16px;margin-top:4px}
 .kddl button{display:flex;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border:0;background:none;color:var(--jink);font:inherit;text-align:left;cursor:pointer;align-items:center}
+.kst>img{width:72px;height:72px;align-self:center;object-fit:contain}
