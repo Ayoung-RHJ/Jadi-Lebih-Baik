@@ -722,3 +722,25 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tt-snd{background:rgba(255,255,255,.1);color:#DDE6FF;border:1px solid rgba(255,255,255,.28);border-radius:999px;min-height:44px;padding:0 18px;font:700 .85rem var(--jfont);cursor:pointer}.tt-snd[aria-pressed=true]{background:rgba(242,183,5,.18);border-color:#F2B705;color:#FFE9A8}
 
 .jtab{font:700 .9rem var(--jfont);padding:6px 16px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);min-height:40px;cursor:pointer}.jtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.cel{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(15,29,61,.6)}
+.cel.on{display:flex}
+.cel-b{position:relative;width:100%;max-width:520px;box-sizing:border-box;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-family:var(--jfont);animation:celUp .35s cubic-bezier(.2,.9,.3,1)}
+.cel-b .jb{align-self:stretch}
+.cel-k{font:800 .78rem var(--jfont);letter-spacing:.06em;text-transform:uppercase;color:#8A5D00}
+.cel-h{font-size:1.3rem;line-height:1.2}
+.cel-t{margin:0;color:var(--muted);font-size:.95rem;line-height:1.4}
+.cel-ic{filter:drop-shadow(0 6px 14px rgba(242,183,5,.5));animation:celPop .6s ease-out}
+.cel.kid{align-items:stretch;background:linear-gradient(180deg,#7B5CF0,#3AA6C8)}
+.cel.kid .cel-b{max-width:none;border-radius:0;background:transparent;color:#fff;justify-content:center;padding-top:calc(24px + env(safe-area-inset-top))}
+.cel.kid .cel-k{color:#FFE9A8;font-size:1.6rem}
+.cel.kid .cel-h{font-size:1.5rem}
+.cel.kid .cel-t{color:#fff;font-size:1.05rem;background:rgba(255,255,255,.16);border-radius:18px;padding:12px 14px}
+.cel-jim{width:min(62vw,240px);height:auto;animation:celBounce 1s ease-in-out infinite}
+.cel-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cel-conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:celFall 2.4s linear infinite}
+@keyframes celUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes celPop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes celBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes celFall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion: reduce){.cel-b,.cel-ic,.cel-jim,.cel-conf i{animation:none}}
