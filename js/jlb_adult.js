@@ -519,7 +519,7 @@ document.addEventListener('click', async e => {
   if (ds.jp !== undefined) { dayPut(tk, d => { d.jp = d.jp ? 0 : 1; }); return RENDER[view](); }
   if (ds.jnext !== undefined) { const J = jget('jalan', {}), s0 = J.stop || 0, doa = STOP_DOA[s0]; jset('jalan', Object.assign({}, J, { stop:Math.min(STOPS.length - 1, s0 + 1), since:dkey(jAdd(new Date(), 1)), doa:(J.doa || []).concat(doa ? [doa[0]] : []) })); jtoast('Satu doa terbuka di Kotak Ilmu. Bab baru dimulai, bismillah!'); return RENDER[view](); }
   if (ds.jf !== undefined) { dayPut(tk, d => { d.jf = Number(ds.jf); }); return view === 'titik' ? renderTitik() : RENDER[view](); }
-  if (ds.jbegin !== undefined) { jJ({ begun:true }); if (isKidP()) return ttMark(); JT.step = 'hening'; return renderTitik(); }
+  if (ds.jbegin !== undefined) { jJ({ begun:true }); if (isKidP()) return ttMark(); clearInterval(JT.tm); hsStop(0.3); JT.run = false; JT.fade = 0; JT.left = 600000; JT.end = 0; JT.step = 'hening'; return renderTitik(); }
   if (ds.jwhen) { jJ({ when:ds.jwhen }); return renderTitik(); }
   if (ds.jrem !== undefined) { jJ({ rem:!!t.checked }); return; }
   if (ds.jstart !== undefined) { if (JT.run) { JT.run = false; clearInterval(JT.tm); hsStop(1.5); } else { const first = JT.left >= 600000; JT.run = true; JT.fade = 0; JT.end = Date.now() + JT.left; hsStart(first); } return renderTitik(); }
