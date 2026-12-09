@@ -640,8 +640,11 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .pnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pn{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--jink);background:var(--jcard);border:2px solid var(--jline);border-radius:18px;padding:10px 4px;min-height:92px;font-size:.78rem}
 .pn b{font-size:.78rem;line-height:1.1}
-.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.hsc{flex:0 0 62%;scroll-snap-align:start;text-decoration:none;color:inherit;gap:4px}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px}
+.hsc{position:relative;aspect-ratio:1/1;border-radius:18px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px;text-decoration:none;color:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hsc b{font:800 .95rem/1.15 var(--jfont);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hsc small{font-size:.72rem;line-height:1.2;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hsc:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* jlb38: Kotak Ilmu */
 .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 2px}
 .kst{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:96px;border-radius:18px;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.12);color:#fff;text-align:left;padding:10px;font-family:inherit;cursor:pointer}
