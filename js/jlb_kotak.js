@@ -16,7 +16,7 @@ const kLoad = () => KDATA ? Promise.resolve(KDATA) : fetch('js/jlb_doa.json?v=' 
 const kcat = id => KCATS.find(c => c[0] === id);
 const kAdult = d => d.tag.indexOf('nikah') >= 0 || d.tag.indexOf('hamil') >= 0;       // tidak tampil di mode anak
 const kVis = () => { const kid = isKidP(); return (KDATA || []).filter(d => !(kid && kAdult(d))); };
-const kOk = d => { if (!d.src) return true; try { return !!kaRec(d.src).done; } catch (e) { return false; } };
+const kOk = d => { if (!d.src) return true; if ((jget('jalan', {}).doa || []).includes(d.id)) return true; try { return !!kaRec(d.src).done; } catch (e) { return false; } };
 const kJudul = n => { try { const k = kaFind(n); return k ? k.t : ''; } catch (e) { return ''; } };
 const kSort = (a, b) => a.k !== b.k ? (a.k === 'q' ? -1 : 1) : a.k === 'q' ? (a.s - b.s || a.a - b.a) : a.no - b.no;
 const kRef = d => d.k === 'q' ? `QS ${d.sn} ${d.s}:${d.a}${d.b > d.a ? '–' + d.b : ''}` : `HR. ${d.kit} no. ${d.no}`;
