@@ -98,7 +98,7 @@ function renderTaman() {
     return `<button data-jam="${i}" class="sk ${s.f ? 'done' : ''} ${lock ? 'lock' : ''}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 72%),url(${jimg('sholat/langit_' + p + '.webp')})" aria-current="${i === open}" ${lock ? 'disabled' : ''} aria-label="${PRN[p]} ${hm(P.t[p])}, ${done} dari ${parts.length}">${PRN[p]}<small>${hm(P.t[p])}</small><small>${d.h ? 'berhalangan' : done + '/' + parts.length}</small></button>`;
   }).join('');
   const op = PR[open], s = (d.s || {})[op] || {};
-  const chip = (k, t) => `<button class="jchip" data-amk="${op}:${k}" aria-pressed="${!!s[k]}">${k === 'f' ? `<img src="${jimg('sholat/ikon_fardhu.webp')}" alt="" width="36" height="36">` : k === 'j' ? `<img src="${jimg('sholat/ikon_berjamaah.webp')}" alt="" width="54" height="34">` : ''}${t}</button>`;
+  const chip = (k, t) => `<button class="jchip" data-amk="${op}:${k}" aria-pressed="${!!s[k]}">${k === 'f' ? `<img src="${jimg('sholat/ikon_fardhu.webp')}" alt="" width="36" height="36" onerror="this.remove()">` : k === 'j' ? `<img src="${jimg('sholat/ikon_berjamaah.webp')}" alt="" width="54" height="34" onerror="this.remove()">` : ''}${t}</button>`;
   const sheet = d.h ? `<p class="jmut">Hari ini ditandai berhalangan. Tidak dihitung kurang, dan hanya kamu yang melihatnya.</p>`
     : `<div class="jtick">${rw && RAWATIB[op].includes('q') ? chip('q', 'Qabliyah') : ''}${chip('f', 'Fardhu')}${chip('j', 'Berjamaah')}${rw && RAWATIB[op].includes('b') ? chip('b', 'Ba’diyah') : ''}</div>`;
   const hb = myHabits(), J = jalanState(), st = STOPS[J.stop], p40 = jget('40', null);
@@ -147,16 +147,16 @@ function berandaTop(d, now, hb) {
   const bekal = `<section class="jcard bk" aria-label="Bekal hari ini"><span class="jmut">Bekal hari ini</span>${hd.ar.length > 110 ? `<details><summary class="jmut">Lihat teks Arab</summary>${arab}</details>` : arab}<p class="bk-id">${esc(hd.idn)}</p><span class="jmut">${esc(hd.src.replace(/ \(sebagian\)/, '').replace(/, shahih/, ''))} · Sahih</span><div class="jrow" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="jb ghost" data-bkmore style="min-height:44px">Hadith lain ↻</button>${amal}</div></section>`;
   const pin = (ic, t, h) => `<a class="pn" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%),url(${jimg('ikon/' + ic + '.webp')})"><b>${t}</b></a>`;
   const last = CAT().slice(-1)[0];
-  const Jp = jalanState(), pdot = jBegun() && !d.jp;
-  const pinP = `<a class="pn ${pdot ? 'dot' : ''}" href="#perjalanan" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%),url(${jimg('ikon/pn_perjalanan.webp')})"><b>Perjalanan</b><small>${jBegun() ? 'Titik ' + (Jp.stop + 1) + ' · Hari ' + Math.min(Jp.n + (d.jp ? 0 : 1), STOP_DAYS) + '/' + STOP_DAYS : 'Mulai Titik 1'}</small></a>`;
-  return bekal + titikCard(d) + `<h2 style="margin:4px 0 0">Jalan pintas</h2><nav class="pnrow" aria-label="Pintasan">${pinP}${pin('pn_catatan', 'Catatan', '#catatan')}${pin('pn_kotak', 'Kotak Ilmu', '#kotak')}${pin('pn_amal', 'Amal', '#amal')}${pin('pn_peti', 'Peti', '#peti')}</nav>
+  return bekal + titikCard(d) + `<h2 style="margin:4px 0 0">Jalan pintas</h2><nav class="pnrow" aria-label="Pintasan">${pin('pn_catatan', 'Catatan', '#catatan')}${pin('pn_kotak', 'Kotak Ilmu', '#kotak')}${pin('pn_amal', 'Amal', '#amal')}${pin('pn_peti', 'Peti', '#peti')}</nav>
   <section class="jcard" aria-label="Catatan cepat"><div class="jrow sp"><h2>Catatan cepat</h2><a href="#catatan" class="jmut">Semua</a></div>
     <div class="jrow" style="gap:8px;flex-wrap:nowrap"><input id="catIn" class="inp" style="flex:1;min-height:48px" maxlength="400" placeholder="Tulis sesuatu" aria-label="Catatan cepat"><button class="jb" data-catadd style="min-height:48px">Simpan</button><a class="nz-b" href="#mujahadah" aria-label="Catatan terkunci dengan PIN" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${I('lock')}</a></div>
     <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>`;
 }
 function berandaSlider() {
   const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Langkah demi langkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
-  return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h]) => `<a class="hsc" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 62%),url(${jimg('ikon/' + ic + '.webp')})"><b>${esc(t)}</b><small>${esc(sb)}</small></a>`).join('')}</div></section>`;
+  const Jp = jalanState(), dd = dayOf(todayK()), pdot = jBegun() && !dd.jp;
+  it.push(['pn_perjalanan', 'Perjalanan', jBegun() ? 'Titik ' + (Jp.stop + 1) + ' · Hari ' + Math.min(Jp.n + (dd.jp ? 0 : 1), STOP_DAYS) + '/' + STOP_DAYS : 'Mulai Titik 1', '#perjalanan', pdot]);
+  return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h, dot]) => `<a class="hsc${dot ? ' dot' : ''}" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 62%),url(${jimg('ikon/' + ic + '.webp')})"><b>${esc(t)}</b><small>${esc(sb)}</small></a>`).join('')}</div></section>`;
 }
 function renderCatatan() {
   const L = CAT().slice().reverse();
@@ -272,7 +272,8 @@ function stonesHTML(n, total, cls) {
 const nextMs = n => TT_MS.find(m => m > n);
 function titikCard(d) {
   const kid = isKidP(), J = jalanState(), st = STOPS[J.stop], n = J.n;
-  if (!jBegun()) return `<section class="jcard tt-c" aria-label="Titik hari ini"><span class="jmut">Perjalanan · Titik 1 dari 11 · ${CHAP.islam}</span><h2>Yaqazah</h2><p class="jmut" style="margin:0">${esc(kid ? STOPS[0][6] : STOPS[0][2])}</p><a class="jb gold block" href="#titik">Mulai Titik 1</a></section>`;
+  if (!jBegun()) return '';
+  if (0) return `<section class="jcard tt-c" aria-label="Titik hari ini"><span class="jmut">Perjalanan · Titik 1 dari 11 · ${CHAP.islam}</span><h2>Yaqazah</h2><p class="jmut" style="margin:0">${esc(kid ? STOPS[0][6] : STOPS[0][2])}</p><a class="jb gold block" href="#titik">Mulai Titik 1</a></section>`;
   if (!AYAT) loadAyat().then(() => { if (document.body.dataset.view === 'taman') renderTaman(); });
   const done = !!d.jp, F = jFeel(kid), nm = nextMs(n);
   const ren = kid ? STOP_REN_KID : STOP_REN[J.stop];
