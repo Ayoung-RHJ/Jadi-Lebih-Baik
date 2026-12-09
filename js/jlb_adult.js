@@ -111,8 +111,10 @@ function renderTaman() {
     <span style="opacity:.9">${P.next ? 'Berikutnya ' + PRN[P.next] + ' ' + hm(P.t[P.next]) : 'Waktu Isya, istirahat yang cukup ya'} · ${esc(setting('city', 'Jakarta'))}</span></section>
   ${petiInbox()}
   ${fastCard(d)}
+  ${berandaTop(d, now, hb)}
   <section class="jcard" aria-label="Amaliyah sholat"><div class="jrow sp"><h2>Amaliyah sholat</h2>${isWoman() ? `<button class="jchip" data-jh aria-pressed="${!!d.h}">Berhalangan</button>` : ''}</div>
     <div class="jam" role="group">${strip}</div><div class="jrow sp"><b>${PRN[op]}</b><span class="jmut">${hm(P.t[op])}</span></div>${sheet}</section>
+  ${berandaSlider()}
   <section class="jcard" aria-label="Taman"><div class="jrow sp"><h2>Tamanku</h2><span class="jmut">7 hari terakhir</span></div>
     <div style="position:relative;border-radius:18px;overflow:hidden;padding-top:8px;background:linear-gradient(180deg,#CFE6FF,#EAF5D8 70%)"><div class="jplants">${Object.keys(PILLAR).map(k => { const n = stageOf(act[k]);
       return `<div><img src="${jimg('taman/plant_' + PILLAR[k].plant + '_' + n + '.webp')}" alt="Tanaman ${PILLAR[k].n} tahap ${n}" loading="lazy" decoding="async" width="120" height="180"><span style="background:${PILLAR[k].c}">${PILLAR[k].n}</span></div>`; }).join('')}</div><div style="height:16px;background:#B98B54"></div></div></section>
@@ -128,6 +130,36 @@ function renderTaman() {
     ${fri ? `<a class="jcard" href="#keluarga" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><img src="${jimg('anak/chest.webp')}" alt="" width="64" height="64"><span><h2>Rekap Keluarga Jumat</h2><span class="jmut">Ketuk untuk membuka</span></span></a>` : ''}
   </section></div>`;
 }
+
+/* ---------------- jlb38: Beranda dewasa · Bekal, pintasan, Catatan cepat, jalan pintas belajar ---------------- */
+const CAT = () => jget('cat', []);
+function berandaTop(d, now, hb) {
+  const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
+  const bekal = H ? `<a class="jcard bk" href="#amal" style="text-decoration:none;color:inherit"><span class="jmut">Bekal hari ini</span><b style="font-size:1.1rem">${esc(H.n)}</b><span class="jmut">${SLOTS[SLOT_I[H.t]][1]} · ${PILLAR[H.p].n}. Ketuk untuk mencatatnya.</span></a>`
+    : `<section class="jcard bk"><span class="jmut">Bekal hari ini</span><b style="font-size:1.1rem">Semua amal hari ini sudah tercatat</b><span class="jmut">Alhamdulillah. Istirahat yang cukup ya.</span></section>`;
+  const pin = (ic, t, h, sub) => `<a class="pn" href="${h}"><img class="jic" src="${jimg('ikon/' + ic + '.webp')}" alt="" width="44" height="44" loading="lazy" decoding="async"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</a>`;
+  const last = CAT().slice(-1)[0];
+  return bekal + `<nav class="pnrow" aria-label="Pintasan">${pin('muhasabah', 'Catatan', '#catatan')}${pin('ilmu', 'Kotak Ilmu', '#kotak', '')}${pin('sedekah', 'Amal', '#amal')}${pin('berbuat_baik', 'Peti', '#peti')}</nav>
+  <section class="jcard" aria-label="Catatan cepat"><div class="jrow sp"><h2>Catatan cepat</h2><a href="#catatan" class="jmut">Semua</a></div>
+    <div class="jrow" style="gap:8px;flex-wrap:nowrap"><input id="catIn" class="inp" style="flex:1;min-height:48px" maxlength="400" placeholder="Tulis sesuatu" aria-label="Catatan cepat"><button class="jb" data-catadd style="min-height:48px">Simpan</button><a class="nz-b" href="#mujahadah" aria-label="Catatan terkunci dengan PIN" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${I('lock')}</a></div>
+    <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>`;
+}
+function berandaSlider() {
+  const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Selangkah demi selangkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
+  return `<section aria-label="Jalan pintas belajar"><h2 style="margin:4px 0 8px">Jalan pintas belajar</h2><div class="hs">${it.map(([ic, t, sb, h]) => `<a class="jcard hsc" href="${h}"><img class="jic" src="${jimg('ikon/' + ic + '.webp')}" alt="" width="56" height="56" loading="lazy" decoding="async"><b>${t}</b><span class="jmut">${sb}</span></a>`).join('')}</div></section>`;
+}
+function renderCatatan() {
+  const L = CAT().slice().reverse();
+  $('#v-catatan').innerHTML = `<div class="jw"><div class="jrow sp" style="padding-top:8px">${back('#taman')}<h1>Catatan</h1><a class="jb ghost" href="#mujahadah" style="min-height:44px;display:flex;align-items:center;text-decoration:none">${I('lock')} Terkunci</a></div>
+  <section class="jcard"><div class="jrow" style="gap:8px;flex-wrap:nowrap"><input id="catIn" class="inp" style="flex:1;min-height:48px" maxlength="400" placeholder="Tulis catatan" aria-label="Catatan baru"><button class="jb" data-catadd style="min-height:48px">Simpan</button></div>
+    <span class="jmut">Catatan biasa tersimpan di perangkat ini. Untuk catatan rahasia, buka Terkunci: dikunci PIN sendiri dan catatan lamamu tetap aman di sana.</span></section>
+  ${L.length ? L.map((n, i) => `<section class="jcard"><span class="jmut">${esc(n.d || '')}</span><p style="margin:0">${esc(n.t)}</p>${jbtn('Hapus', 'data-catdel="' + (L.length - 1 - i) + '"', 'ghost')}</section>`).join('') : '<section class="jcard"><span class="jmut">Belum ada catatan.</span></section>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-catadd]'), x = e.target.closest('[data-catdel]');
+  if (a) { const inp = $('#catIn'), v = (inp && inp.value || '').trim(); if (!v) return; const l = CAT(); l.push({ d: todayK(), t: v }); jset('cat', l); jtoast('Catatan tersimpan'); return document.body.dataset.view === 'catatan' ? renderCatatan() : renderTaman(); }
+  if (x) { const l = CAT(); l.splice(Number(x.dataset.catdel), 1); jset('cat', l); renderCatatan(); }
+});
 function habBtn(h, d, now) {
   const H = HABITS[h], on = !!(d.a || {})[h];
   return `<button class="jhab${now ? ' jnow' : ''}" data-jhab="${h}" aria-pressed="${on}">${jicon(H.ic, '', H.fb)}<span><b>${esc(H.n)}</b><small>${SLOTS[SLOT_I[H.t]][1]} · ${PILLAR[H.p].n}</small></span><span class="ck">${on ? '✓' : ''}</span></button>`;

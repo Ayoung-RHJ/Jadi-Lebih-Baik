@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb37';
+const JLB_VER = 'jlb38';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -290,7 +290,7 @@ function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
   return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['belajar', tt('Learn','Belajar'), 'book'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
-const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman' };
+const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman' };
 Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
@@ -299,6 +299,8 @@ Object.assign(RENDER, {
   perjalanan:() => jlazy(['adult'], 'perjalanan', () => renderPerjalanan()),
   p40:() => jlazy(['adult'], 'p40', () => render40()),
   mujahadah:() => jlazy(['adult'], 'mujahadah', () => renderMujahadah()),
+  catatan:() => jlazy(['adult'], 'catatan', () => renderCatatan()),
+  kotak:() => jlazy(['soal', 'learn', 'kisahdata', 'kisah', 'kisah_rasul', 'kisah_nabi', 'adult', 'kotak'], 'kotak', () => renderKotak()),
   rekap:() => jlazy(['rekap'], 'rekap', () => renderRekap()),
   hijriah:() => jlazy(['rekap'], 'hijriah', () => renderHijriah()),
   keluarga:() => jlazy(['rekap'], 'keluarga', () => renderKeluarga()),

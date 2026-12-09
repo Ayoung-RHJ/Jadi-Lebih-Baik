@@ -359,7 +359,93 @@ function renderKSeri(ser) {
     <div class="jrow ka-top">${back('#belajar/kisah')}<b>${rasul ? 'Kisah Rasulullah' : 'Kisah Para Nabi'}</b>${jsoundBtn()}</div>
     <p class="jmut">Nabi dan Rasul tidak digambar. Gambarnya hanya siluet cahaya. Isi diperiksa ustadz.</p>
     ${rasul && isKidP() ? `<div class="jtick" role="group" aria-label="Jenjang usia">${KTIER.map((t, i) => `<button class="jchip" data-ktier="${i}" aria-pressed="${KTI === i}">${t[0]}</button>`).join('')}</div>` : ''}
-    <div class="ka-list">${rasul ? (rows.length ? rows.map(row).join('') : '<p class="note">Bab untuk jenjang ini segera hadir.</p>') : nabi()}</div>
+    <div class="ka-list">${rasul ? (rows.length ? rows.map(row).join('') : '<p class="note">Bab untuk jenjang ini segera hadir.</p>') : ''}</div>${rasul ? '' : nabiZaman(L)}
     ${rasul && L.length ? `<p class="jmut">Bab peperangan baru muncul mulai 10–12 tahun, difokuskan pada akhlak. Bab lain menyusul.</p>` : ''}</div>`;
+  if (!rasul) setTimeout(nzCenter, 0);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ktier]'); if (!b) return; KTI = Number(b.dataset.ktier); renderKSeri('kr'); });
+
+
+/* ---------------- jlb38: Kisah Para Nabi · silsilah dan garis zaman ---------------- */
+const NZ = { z: 2, sel: 'ibrahim', v: false, vz: 0 };
+const NZ_ZS = [0.5, 0.75, 1, 1.3], NZ_VS = [1, 1.5, 2.2];
+const NZ_W = 88, NZ_H = 36;
+// nama, x, y, lebar (opsional), nomor kisah (urutan KNABI)
+const NZ_N = {
+  adam: ['Adam', 436, 0, 0, 1], idris: ['Idris', 436, 80, 0, 2], nuh: ['Nuh', 436, 160, 0, 3], hud: ['Hud', 20, 240, 0, 4], shalih: ['Shalih', 120, 240, 0, 5], ibrahim: ['Ibrahim', 436, 240, 0, 6],
+  ismail: ['Ismail', 330, 320, 0, 8], ishaq: ['Ishaq', 520, 320, 0, 9], luth: ['Luth (keponakan)', 650, 320, 120, 7], syuaib: ['Syu’aib', 790, 320, 0, 13],
+  muhammad: ['Nabi Muhammad saw.', 230, 400, 148, 0], yaqub: ['Ya’qub', 520, 400, 0, 10], ayyub: ['Ayyub', 800, 400, 0, 12],
+  yusuf: ['Yusuf', 300, 480, 0, 11], yunus: ['Yunus', 396, 480, 0, 21], musa: ['Musa', 492, 480, 0, 14], harun: ['Harun', 588, 480, 0, 15], daud: ['Dawud', 684, 480, 0, 17], dzulkifli: ['Dzulkifli', 800, 480, 0, 16],
+  ilyas: ['Ilyas', 540, 560, 0, 19], ilyasa: ['Ilyasa’', 636, 560, 0, 20], sulaiman: ['Sulaiman', 780, 560, 0, 18], zakariya: ['Zakaria', 560, 640, 0, 22], isa: ['Isa (melalui Maryam)', 700, 640, 140, 24], yahya: ['Yahya', 560, 720, 0, 23]
+};
+// induk, anak, putus-putus (1) atau penuh (0)
+const NZ_E = [['adam', 'idris', 1], ['idris', 'nuh', 1], ['nuh', 'hud', 1], ['nuh', 'shalih', 1], ['nuh', 'ibrahim', 1], ['ibrahim', 'ismail', 0], ['ibrahim', 'ishaq', 0], ['ibrahim', 'luth', 1], ['ibrahim', 'syuaib', 1], ['ismail', 'muhammad', 1], ['ishaq', 'yaqub', 0], ['ishaq', 'ayyub', 1], ['ayyub', 'dzulkifli', 1], ['yaqub', 'yusuf', 0], ['yaqub', 'yunus', 1], ['yaqub', 'musa', 1], ['yaqub', 'harun', 1], ['yaqub', 'daud', 1], ['harun', 'ilyas', 1], ['harun', 'ilyasa', 1], ['daud', 'sulaiman', 0], ['zakariya', 'yahya', 0]];
+const NZ_ERA = [
+  ['Awal manusia', 'Sangat lama sebelum sejarah tertulis', 'linear-gradient(135deg,#2DB37E,#0B3B33)', '#2DB37E', [1, 2]],
+  ['Zaman banjir besar', 'Waktunya tidak diketahui pasti', 'linear-gradient(135deg,#5B7CF5,#0F1D3D)', '#5B7CF5', [3]],
+  ['Kaum-kaum terdahulu', 'Sebelum zaman Ibrahim', 'linear-gradient(135deg,#D98A00,#4A2B00)', '#D98A00', [4, 5]],
+  ['Zaman Ibrahim dan keluarganya', 'Kira-kira 2000 SM', 'linear-gradient(135deg,#F2B705,#6B3F00)', '#F2B705', [6, 7, 8, 9, 10, 11]],
+  ['Zaman Fir’aun dan Bani Israil', 'Kira-kira 1300 SM', 'linear-gradient(135deg,#9B6BE8,#2B1450)', '#9B6BE8', [12, 13, 14, 15, 16]],
+  ['Kerajaan Bani Israil', 'Kira-kira 1000 SM dan sesudahnya', 'linear-gradient(135deg,#3AA6C8,#0B3B50)', '#3AA6C8', [17, 18, 19, 20, 21]],
+  ['Menjelang Rasulullah saw.', 'Sekitar awal Masehi', 'linear-gradient(135deg,#E96BA0,#4A1430)', '#E96BA0', [22, 23, 24]]
+];
+function nzTreeHtml() {
+  const sc = NZ_ZS[NZ.z], seg = [];
+  const line = (l, t, w, h, d) => seg.push(`<i class="nz-ln${d ? ' d' : ''}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></i>`);
+  NZ_E.forEach(([a, b, d]) => {
+    const A = NZ_N[a], B = NZ_N[b], aw = A[3] || NZ_W, bw = B[3] || NZ_W;
+    const ax = A[1] + aw / 2, ay = A[2] + NZ_H, bx = B[1] + bw / 2, by = B[2], my = ay + (by - ay) / 2;
+    line(ax - 1, ay, 2, my - ay, d); line(Math.min(ax, bx) - 1, my - 1, Math.abs(bx - ax) + 2, 2, d); line(bx - 1, my, 2, by - my, d);
+  });
+  const nodes = Object.keys(NZ_N).map(k => { const n = NZ_N[k], cls = 'nz-nd' + (NZ.sel === k ? ' on' : '') + (k === 'muhammad' ? ' ras' : '') + (k === 'isa' || k === 'luth' ? ' alt' : '');
+    return `<button class="${cls}" data-nznode="${k}" aria-pressed="${NZ.sel === k}" style="left:${n[1]}px;top:${n[2]}px;width:${n[3] || NZ_W}px">${esc(n[0])}</button>`; });
+  return `<div style="position:relative;width:${Math.round(920 * sc)}px;height:${Math.round(800 * sc)}px"><div style="position:absolute;left:0;top:0;width:920px;height:800px;transform:scale(${sc});transform-origin:0 0">${seg.join('')}${nodes.join('')}</div></div>`;
+}
+function nzSelHtml() {
+  const n = NZ_N[NZ.sel], ras = NZ.sel === 'muhammad', nm = n[0].replace(' (melalui Maryam)', '').replace(' (keponakan)', '');
+  const href = ras ? '#belajar/kr' : (typeof KN !== 'undefined' && KN[n[4] - 1] ? kaRoute(KN[n[4] - 1].n) : '#belajar/kn');
+  return `<span class="nz-sn">${ras ? 'Nabi Muhammad saw. (seri Rasulullah)' : 'Nabi ' + esc(nm) + ' a.s.'}</span><a class="jb" href="${href}">Buka kisahnya</a>`;
+}
+function nzCenter() {
+  const t = $('#nzTree'); if (!t) return; const n = NZ_N[NZ.sel], sc = NZ_ZS[NZ.z];
+  t.scrollLeft = (n[1] + (n[3] || NZ_W) / 2) * sc - t.clientWidth / 2; t.scrollTop = (n[2] + NZ_H / 2) * sc - t.clientHeight / 2;
+}
+function nzPaint(center) {
+  const t = $('#nzTree'), s = $('#nzSel'), zt = $('#nzZt'); if (!t) return;
+  const sl = t.scrollLeft, st = t.scrollTop; t.innerHTML = nzTreeHtml(); t.scrollLeft = sl; t.scrollTop = st; if (center) nzCenter();
+  if (s) s.innerHTML = nzSelHtml(); if (zt) zt.textContent = Math.round(NZ_ZS[NZ.z] * 100) + '%';
+}
+function nzViewerHtml() {
+  const f = NZ_VS[NZ.vz], src = jimg('silsilah_jlb.svg');
+  return `<div class="nz-vw" role="dialog" aria-modal="true" aria-label="Gambar silsilah para nabi lengkap"><div class="nz-vh"><b>Silsilah para nabi, lengkap</b><button class="nz-b" data-nzv="close" aria-label="Tutup gambar">×</button></div>
+    <div class="nz-vb" role="group" aria-label="Gambar, bisa digeser dan diperbesar"><img src="${src}" alt="Silsilah para nabi lengkap" style="width:${Math.round(100 * f)}%;max-width:none;height:auto;display:block"></div>
+    <div class="nz-vf"><button class="nz-b" data-nzv="out" aria-label="Perkecil gambar">−</button><span class="nz-zt">${Math.round(f * 100)}%</span><button class="nz-b on" data-nzv="in" aria-label="Perbesar gambar">+</button>
+      <a class="jb ghost" href="${src}" download="silsilah-para-nabi-jlb.svg">Simpan gambar</a><button class="jb" data-nzv="share">Bagikan</button></div>
+    <p class="jmut" style="margin:6px 14px 12px;font-size:.78rem">Geser untuk melihat bagian lain. Gambar dibuat dari data silsilah dan diperiksa ustadz.</p></div>`;
+}
+function nabiZaman(L) {
+  const doneN = L.filter(k => kaRec(k.n).done).length, tot = L.length || 24;
+  const card = (k, no) => { const r = kaRec(k.n), pg = kaProg()[k.n], st = r.mum ? ['Mumtaz ★', 'mum'] : r.done ? ['Selesai', 'done'] : pg ? ['Lanjut', 'now'] : ['Baru', 'new'], nm = (KNABI[no - 1] || '');
+    return `<a class="nz-cd${st[1] === 'now' ? ' now' : ''}" href="${kaRoute(k.n)}" aria-label="Nabi ${esc(nm)} a.s., kisah ${no} dari ${tot}"><span class="nz-cv"><img src="${kaImg(k.n, 1)}" alt="" loading="lazy" onerror="this.remove()"><span class="nz-no">${no}</span><span class="ka-st ${st[1]} nz-st">${st[0]}</span></span><span class="nz-ct"><b>Nabi ${esc(nm)} a.s.</b><span class="jmut">${esc(k.t.replace(/^Nabi [^:]+:\s*/, ''))}</span><span class="jmut">Kisah ${no} dari ${tot}${k.tema ? ' · ' + esc(k.tema) : ''}</span></span></a>`; };
+  const era = NZ_ERA.map(([title, time, grad, col, idx]) => `<div class="nz-er"><div class="nz-eh" style="background:${grad}"><b>${esc(title)}</b><span>${esc(time)}</span></div>${idx.map(i => { const k = L.find(x => x.n === 'kn:' + i); return k ? card(k, i) : ''; }).join('')}</div>`).join('');
+  return `<section class="jcard nz-sum"><div class="jrow" style="gap:8px"><b style="flex:1;font-size:1.05rem">${tot} kisah, urut zaman</b><span class="jmut">${doneN} selesai</span></div>
+    <span class="nz-bar"><span style="width:${Math.round(100 * doneN / tot)}%"></span></span>
+    <span class="jmut" style="font-size:.8rem">Dari Nabi Adam sampai Nabi Isa a.s. Kisah Nabi Muhammad saw. ada di seri Kisah Rasulullah. Gambar hanya lambang cerita dan siluet cahaya, bukan wajah.</span></section>
+  <section class="jcard nz-sil" aria-label="Silsilah para nabi"><div class="jrow" style="gap:6px"><b style="flex:1;font-size:1.05rem">Silsilah para nabi</b>
+    <button class="nz-b" data-nzz="-1" aria-label="Perkecil">−</button><span class="nz-zt" id="nzZt">${Math.round(NZ_ZS[NZ.z] * 100)}%</span><button class="nz-b on" data-nzz="1" aria-label="Perbesar">+</button></div>
+    <div id="nzTree" class="nz-tree" role="group" aria-label="Pohon silsilah, bisa digeser dan diperbesar">${nzTreeHtml()}</div>
+    <div id="nzSel" class="nz-sel">${nzSelHtml()}</div>
+    <button class="jb ghost" data-nzv="open">Lihat gambar lengkap</button>
+    <span class="jmut" style="font-size:.74rem">Garis penuh: anak langsung. Garis putus-putus: ada beberapa generasi di antaranya, atau letaknya menurut sebagian ahli nasab. Nabi Luth adalah keponakan Nabi Ibrahim. Silsilah digambar sendiri dan diperiksa ustadz.</span></section>
+  <section aria-label="Garis zaman"><h2 style="margin:14px 0 2px">Garis zaman</h2><p class="jmut" style="margin:0 0 8px">Gulir ke bawah dari zaman paling awal. Waktu hanya perkiraan, para ahli berbeda pendapat.</p>${era}</section>
+  <div id="nzV" hidden></div>`;
+}
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-nznode]'); if (n) { NZ.sel = n.dataset.nznode; return nzPaint(); }
+  const z = e.target.closest('[data-nzz]'); if (z) { NZ.z = Math.max(0, Math.min(3, NZ.z + Number(z.dataset.nzz))); return nzPaint(true); }
+  const v = e.target.closest('[data-nzv]'); if (!v) return; const a = v.dataset.nzv, box = $('#nzV'); if (!box) return;
+  if (a === 'open') { NZ.vz = 0; box.hidden = false; box.innerHTML = nzViewerHtml(); return; }
+  if (a === 'close') { box.hidden = true; box.innerHTML = ''; return; }
+  if (a === 'in' || a === 'out') { NZ.vz = Math.max(0, Math.min(2, NZ.vz + (a === 'in' ? 1 : -1))); const b = box.querySelector('.nz-vb img'), t = box.querySelector('.nz-zt'); if (b) b.style.width = Math.round(100 * NZ_VS[NZ.vz]) + '%'; if (t) t.textContent = Math.round(NZ_VS[NZ.vz] * 100) + '%'; return; }
+  if (a === 'share') { const u = location.origin + '/' + jimg('silsilah_jlb.svg'); if (navigator.share) navigator.share({ title: 'Silsilah para nabi · Jadi Lebih Baik', url: u }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => jtoast('Tautan gambar disalin.')); }
+});
