@@ -744,3 +744,10 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 @keyframes celBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes celFall{to{transform:translateY(105vh) rotate(540deg)}}
 @media (prefers-reduced-motion: reduce){.cel-b,.cel-ic,.cel-jim,.cel-conf i{animation:none}}
+
+.jdays{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.jdy{flex:0 0 auto;min-width:48px;min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--jfont);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 6px;cursor:pointer}
+.jdy small{font-size:.68rem;font-weight:700;color:var(--muted)}.jdy b{font-size:1rem}.jdy span{font-size:.8rem;min-height:1em;font-weight:800}
+.jdy.part{background:#FFF1D2;border-color:#F2B705}.jdy.ok{background:#E3F6EF;border-color:#2DB37E}
+.jdy[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.jdy[aria-pressed=true] small{color:var(--bg)}
+.jtag{display:inline-block;font:800 .7rem var(--jfont);color:#8A5D00;background:#FFF1D2;border-radius:99px;padding:2px 8px;margin-left:6px}
