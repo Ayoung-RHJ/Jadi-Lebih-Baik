@@ -603,3 +603,50 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 
 .jalb-tabs{display:flex;gap:6px;margin:8px 0 10px}.jalb-tabs button{flex:1;min-height:40px;border:2px solid #C9D4EA;background:#fff;border-radius:12px;font:inherit;font-weight:700;font-size:13px;color:#1E3A8A}.jalb-tabs button.on{background:#1E3A8A;border-color:#1E3A8A;color:#fff}
 .ka-cover img.kstk{object-fit:contain;background:none;border-radius:0}
+
+/* jlb38: Kisah Para Nabi · silsilah dan garis zaman */
+.nz-sum{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.nz-bar{height:8px;border-radius:4px;background:var(--jline);overflow:hidden;display:block}.nz-bar>span{display:block;height:8px;border-radius:4px;background:#2DB37E}
+.nz-sil{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.nz-b{width:44px;height:44px;border-radius:22px;border:2px solid var(--jline);background:var(--jcard);color:var(--jink);font-family:inherit;font-weight:800;font-size:1.3rem;cursor:pointer;flex:none}
+.nz-b.on{background:#2450D6;border-color:#2450D6;color:#fff}
+.nz-zt{min-width:46px;text-align:center;font-size:.8rem;font-weight:800;color:var(--jmut)}
+.nz-tree{position:relative;height:330px;overflow:auto;border-radius:16px;background:var(--jsoft)}
+.nz-ln{position:absolute;display:block;background:#5B7CF5}.nz-ln.d{background:#9AB0E0}
+.nz-nd{position:absolute;height:36px;border-radius:12px;border:2px solid var(--jline);background:var(--jcard);color:var(--jink);font-family:inherit;font-weight:800;font-size:.8rem;line-height:1.1;padding:0 4px;cursor:pointer}
+.nz-nd.alt{border-style:dashed}.nz-nd.ras{background:#FFF1D2;color:#6B4A00;border-color:#E9C77B}
+.nz-nd.on{background:#2450D6;border-color:#2450D6;color:#fff}
+.nz-sel{display:flex;align-items:center;gap:8px;background:var(--jsoft);border-radius:16px;padding:8px 8px 8px 12px}
+.nz-sn{flex:1;font-weight:800;font-size:.9rem}.nz-sel .jb{min-height:44px;display:flex;align-items:center;text-decoration:none}
+.nz-er{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.nz-eh{border-radius:22px;min-height:84px;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.nz-eh b{font-size:1.1rem}.nz-eh span{font-size:.82rem;font-weight:700}
+.nz-cd{display:flex;flex-direction:column;border-radius:22px;background:var(--jkidcard);border:2px solid var(--jline);color:inherit;text-decoration:none;overflow:hidden;margin-left:14px}
+.nz-cd.now{border-color:#2450D6}
+.nz-cv{position:relative;height:104px;display:block;background:linear-gradient(135deg,#0F1D3D,#2450D6)}
+.nz-cv img{width:100%;height:100%;object-fit:cover;display:block}
+.nz-no{position:absolute;left:10px;top:10px;min-width:28px;height:28px;border-radius:14px;background:rgba(15,29,61,.7);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.nz-st{position:absolute;right:10px;top:10px}
+.nz-ct{display:flex;flex-direction:column;gap:3px;padding:10px 14px 14px}.nz-ct b{font-size:1.1rem;line-height:1.15}
+.nz-vw{position:fixed;inset:0;z-index:60;background:#0F1D3D;color:#fff;display:flex;flex-direction:column}
+.nz-vh{display:flex;align-items:center;gap:6px;padding:10px 12px}.nz-vh b{flex:1;font-size:1.05rem}
+.nz-vh .nz-b{background:#fff;color:#0F1D3D;border:0}
+.nz-vb{flex:1;margin:0 12px;border-radius:16px;background:#F3F7FF;overflow:auto}
+.nz-vf{display:flex;align-items:center;gap:6px;padding:10px 12px 4px}.nz-vf .nz-b{background:transparent;color:#fff;border-color:#9AB0E0}.nz-vf .nz-b.on{background:#fff;color:#0F1D3D;border-color:#fff}
+.nz-vf .jb{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}.nz-vf .nz-zt{color:#fff}
+.nz-vf .jb.ghost{color:#fff;border:2px solid #9AB0E0;background:transparent}
+/* jlb38: Beranda */
+.bk{display:flex;flex-direction:column;gap:4px;border-left:6px solid #2DB37E}
+.pnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pn{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--jink);background:var(--jcard);border:2px solid var(--jline);border-radius:18px;padding:10px 4px;min-height:92px;font-size:.78rem}
+.pn b{font-size:.78rem;line-height:1.1}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hsc{flex:0 0 62%;scroll-snap-align:start;text-decoration:none;color:inherit;gap:4px}
+/* jlb38: Kotak Ilmu */
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 2px}
+.kst{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:96px;border-radius:18px;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.12);color:#fff;text-align:left;padding:10px;font-family:inherit;cursor:pointer}
+.kst b{font-size:.82rem;line-height:1.15}.kst span{font-size:.75rem;font-weight:800;opacity:.95}
+.kst.kid{min-height:112px;font-size:1rem}.kst.lk{opacity:.85}.kst.soon{cursor:default}
+.kchips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.kchips .jchip{flex:none}
+.kdd{position:relative}.kddl{position:absolute;z-index:5;left:0;right:0;max-height:260px;overflow:auto;background:var(--jcard);border:2px solid var(--jline);border-radius:16px;margin-top:4px}
+.kddl button{display:flex;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border:0;background:none;color:var(--jink);font:inherit;text-align:left;cursor:pointer;align-items:center}
