@@ -27,6 +27,7 @@ function renderTentang() {
       <p>Isi keislaman diperiksa ustadz sebelum dipakai. Jimon Pintar bekerja tanpa internet dan gratis.</p>
       <p class="jmut">Catatanmu tersimpan di HP ini. Data hanya dibagikan ke keluarga bila kamu memakai kode keluarga.</p></section>
     ${C.pt ? `<section class="jcard"><span class="jmut">Dikelola oleh</span><b>${tEsc(C.pt)}</b></section>` : ''}
+    <section class="jcard"><h2>Sumber teks doa</h2><span class="jmut">Al-Qur’an: Arab dari The Noble Qur’an Encyclopedia (quranenc.com), terjemah Kemenag RI, lewat paket quran-json (lisensi CC BY 4.0). Hadith: dataset hadith-api oleh fawazahmed0, Arab dari edisi kitab aslinya dan terjemah dari edisi bahasa Indonesia. Audio: EveryAyah.com, qari Mishary Alafasy.</span></section>
     <section class="jcard"><h2>Hubungi kami</h2>
       ${rows.length ? rows.map(([n, v, h]) => `<a class="jhab" href="${tEsc(h)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span><b>${n}</b><small>${tEsc(v)}</small></span><span>›</span></a>`).join('') : '<p class="jmut">Kontak akan segera ditambahkan.</p>'}
       <span class="jmut">Ada saran atau menemukan masalah? Ceritakan lewat kontak di atas. Kami baca semuanya.</span></section>
