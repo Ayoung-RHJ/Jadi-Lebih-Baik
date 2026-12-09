@@ -636,7 +636,10 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .nz-vf .jb{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}.nz-vf .nz-zt{color:#fff}
 .nz-vf .jb.ghost{color:#fff;border:2px solid #9AB0E0;background:transparent}
 /* jlb38: Beranda */
-.bk{display:flex;flex-direction:column;gap:4px;border-left:6px solid #2DB37E}
+.bk{display:flex;flex-direction:column;gap:6px;border-left:6px solid #2DB37E}
+.bk-ar{font-family:'Amiri',serif;font-size:1.35rem;line-height:2;margin:0;text-align:right}
+.bk-id{margin:0;font-weight:600}
+.bk-a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--jgreen,#1f8f63);text-decoration:none}
 .pnrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pn{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--jink);background:var(--jcard);border:2px solid var(--jline);border-radius:18px;padding:10px 4px;min-height:92px;font-size:.78rem}
 .pn b{font-size:.78rem;line-height:1.1}
