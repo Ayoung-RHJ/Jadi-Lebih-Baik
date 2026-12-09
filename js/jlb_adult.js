@@ -292,7 +292,36 @@ function titikCard(d) {
 /* ---- Titik 1: gerbang, hening 10 menit, hari tercatat ---- */
 let JT = { step: null, end: 0, left: 600000, run: false, tm: null };
 const ttFmt = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
-function renderTitikEntry() { clearInterval(JT.tm); JT = { step: null, end: 0, left: 600000, run: false, tm: null }; renderTitik(); }
+/* Suara Hening: dibuat langsung di HP (tanpa file audio). Dengung 136 Hz + kuin, ayunan napas 6x/menit,
+   denyut alfa 10 Hz yang halus, lonceng 3 detik di awal dan di akhir. */
+let HS = null;
+const hsOnPref = () => jget('hsuara', true) !== false;
+function hsGraph(c, dest) {
+  const master = c.createGain(); master.gain.value = 0; master.connect(dest || c.destination);
+  const iso = c.createGain(), sw = c.createGain(); iso.gain.value = 1; sw.gain.value = 0.8; sw.connect(iso); iso.connect(master);
+  [[136.1, .5], [136.3, .3], [204.15, .22], [204, .12], [68.05, .25], [272.2, .06]].forEach(([f, a]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = a * 0.22; o.connect(g); g.connect(sw); o.start(); });
+  [[0.1, 0.2, sw], [10, 0.212, iso]].forEach(([f, d, t]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = d; o.connect(g); g.connect(t.gain); o.start(); });
+  return master;
+}
+function hsBellAt(c, at, dest) {
+  const out = c.createGain(); out.gain.setValueAtTime(1, at); out.gain.setValueAtTime(1, at + 2.5); out.gain.linearRampToValueAtTime(0, at + 3); out.connect(dest || c.destination);
+  [[1, 1, .5], [2, .45, .35], [2.76, .28, .25], [4.07, .14, .18], [5.4, .08, .12]].forEach(([r, a, tau]) => {
+    const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 392 * r;
+    g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(a * 0.15, at + 0.008); g.gain.setTargetAtTime(0.0001, at + 0.008, tau);
+    o.connect(g); g.connect(out); o.start(at); o.stop(at + 3.05);
+  });
+}
+function hsEnsure() {
+  if (HS) return HS;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  try { const c = new AC(); HS = { c, master: hsGraph(c) }; } catch (e) { HS = null; }
+  return HS;
+}
+function hsRamp(v, sec) { if (!HS) return; const g = HS.master.gain, t = HS.c.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + sec); }
+function hsStart(bell) { if (!hsOnPref()) return; const h = hsEnsure(); if (!h) return; try { h.c.resume(); if (bell) hsBellAt(h.c, h.c.currentTime + 0.05); hsRamp(1, 5); } catch (e) {} }
+function hsStop(sec) { if (!HS) return; try { hsRamp(0, sec == null ? 1.5 : sec); } catch (e) {} }
+function hsEndBell() { if (!hsOnPref()) return; const h = hsEnsure(); if (!h) return; try { h.c.resume(); hsBellAt(h.c, h.c.currentTime + 0.05); } catch (e) {} }
+function renderTitikEntry() { clearInterval(JT.tm); hsStop(0.3); JT = { step: null, end: 0, left: 600000, run: false, tm: null }; renderTitik(); }
 function renderTitik() {
   const el = $('#v-titik'), kid = isKidP(), d = dayOf(todayK()), J0 = jget('jalan', {});
   if (!AYAT) loadAyat().then(() => { if (document.body.dataset.view === 'titik') { const keep = JT.run; if (!keep) renderTitik(); } });
@@ -325,7 +354,8 @@ function renderTitik() {
       <div class="tt-ring" id="ttRing" style="background:conic-gradient(#F2B705 ${pct}deg,rgba(255,255,255,.16) 0)"><div class="tt-in"><img src="${jimg('titik/lentera_nyala.webp')}" alt="" width="34" height="32"><b id="ttTime">${ttFmt(left)}</b><span id="ttSt">${JT.run ? 'Sedang hening' : left < 600000 ? 'Dijeda' : 'Siap dimulai'}</span></div></div>
       <p class="tt-q" id="ttQ" aria-live="polite">Tarik napas pelan.<br>${TT_ASK[0]}</p><div id="ttAy" class="jmut" style="text-align:center;color:#DDE6FF;min-height:36px"></div>
       <div class="jrow" style="gap:8px"><button class="jb gold" data-jstart style="flex:1;min-height:56px">${JT.run ? 'Jeda' : left < 600000 ? 'Lanjut' : 'Mulai hening'}</button></div>
-      <section class="tt-hint"><b>Selama hening</b><span>Layar tetap redup dan tanpa suara. Pertanyaan berganti pelan. Di menit terakhir, ayat titik ini muncul sebentar.</span></section>
+      <div class="jrow" style="justify-content:center"><button class="tt-snd" data-jsnd aria-pressed="${hsOnPref()}">Suara ${hsOnPref() ? 'nyala' : 'mati'}</button></div>
+      <section class="tt-hint"><b>Selama hening</b><span>Layar tetap redup. Ada dengung lembut dengan lonceng singkat di awal dan akhir, bisa dimatikan. Pertanyaan berganti pelan. Di menit terakhir, ayat titik ini muncul sebentar.</span></section>
       <a class="tt-skip" href="#titik" data-jskip>Sudah hening tanpa pengatur waktu? Catat langsung ›</a>
       <span class="jmut" style="color:#9FB0D8;text-align:center">Hitungan memakai jam HP, jadi tetap benar walau layar terkunci. Getar singkat menandai selesai.</span></div>`;
     if (JT.run) { clearInterval(JT.tm); JT.tm = setInterval(ttTick, 500); }
@@ -346,15 +376,16 @@ function renderTitik() {
     <a class="jb gold block" href="#taman" style="min-height:56px">Kembali ke Beranda</a></div>`;
 }
 function ttTick() {
-  const t = $('#ttTime'); if (!t) { clearInterval(JT.tm); JT.run = false; return; }
+  const t = $('#ttTime'); if (!t) { clearInterval(JT.tm); JT.run = false; hsStop(0.5); return; }
   if (!JT.run) return;
   const left = Math.max(0, JT.end - Date.now()); JT.left = left; t.textContent = ttFmt(left);
   const ring = $('#ttRing'); if (ring) ring.style.background = `conic-gradient(#F2B705 ${(1 - left / 600000) * 360}deg,rgba(255,255,255,.16) 0)`;
   const q = $('#ttQ'); if (q) q.innerHTML = 'Tarik napas pelan.<br>' + esc(TT_ASK[Math.min(TT_ASK.length - 1, Math.floor((600000 - left) / 120000))]);
   const ay = $('#ttAy'); if (ay && left <= 60000 && AYAT && AYAT.p_yaqazah) ay.textContent = AYAT.p_yaqazah.id.map(x => x.replace(/\d+\)/g, '')).join(' ').slice(0, 220);
+  if (left <= 5000 && !JT.fade) { JT.fade = 1; hsStop(Math.max(0.5, left / 1000 - 0.3)); }
   if (left <= 0) ttFinish();
 }
-function ttFinish() { clearInterval(JT.tm); JT.run = false; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} ttMark(); }
+function ttFinish() { clearInterval(JT.tm); JT.run = false; JT.fade = 0; hsEndBell(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} ttMark(); }
 function ttMark() { dayPut(todayK(), d => { d.jp = 1; }); jJ({ begun: true }); JT.step = 'done'; jtoast('Tercatat. Alhamdulillah.'); renderTitik(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && JT.run) ttTick(); });
 
@@ -471,7 +502,7 @@ addEventListener('hashchange', () => { if (!location.hash.startsWith('#mujahadah
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
+  const t = e.target.closest('[data-jam],[data-amk],[data-jh],[data-jhab],[data-saran],[data-hadd],[data-dmon],[data-jp],[data-jnext],[data-jf],[data-jbegin],[data-jwhen],[data-jrem],[data-jstart],[data-jsnd],[data-jskip],[data-jniat],[data-jren],[data-jstop],[data-jclose],[data-jkid],[data-p40sel],[data-p40go],[data-p40shield],[data-p40new],[data-mjopen],[data-mjlock],[data-mjadd]');
   if (!t) return;
   const ds = t.dataset, tk = todayK(), view = document.body.dataset.view;
   if (ds.jam !== undefined) { AMOPEN = Number(ds.jam); return renderTaman(); }
@@ -488,8 +519,9 @@ document.addEventListener('click', async e => {
   if (ds.jbegin !== undefined) { jJ({ begun:true }); if (isKidP()) return ttMark(); JT.step = 'hening'; return renderTitik(); }
   if (ds.jwhen) { jJ({ when:ds.jwhen }); return renderTitik(); }
   if (ds.jrem !== undefined) { jJ({ rem:!!t.checked }); return; }
-  if (ds.jstart !== undefined) { if (JT.run) { JT.run = false; clearInterval(JT.tm); } else { JT.run = true; JT.end = Date.now() + JT.left; } return renderTitik(); }
-  if (ds.jskip !== undefined) { e.preventDefault(); clearInterval(JT.tm); JT.run = false; return ttMark(); }
+  if (ds.jstart !== undefined) { if (JT.run) { JT.run = false; clearInterval(JT.tm); hsStop(1.5); } else { const first = JT.left >= 600000; JT.run = true; JT.fade = 0; JT.end = Date.now() + JT.left; hsStart(first); } return renderTitik(); }
+  if (ds.jsnd !== undefined) { const on = !hsOnPref(); jset('hsuara', on); if (JT.run) { if (on) hsStart(false); else hsStop(0.8); } return renderTitik(); }
+  if (ds.jskip !== undefined) { e.preventDefault(); clearInterval(JT.tm); JT.run = false; hsStop(0.3); return ttMark(); }
   if (ds.jniat !== undefined) { const v = ($('#ttNiat').value || '').trim(); if (!v) return jtoast('Tulis dulu pesannya'); const l = CAT(); l.push({ d:tk, t:'Pesan untuk diriku: ' + v }); jset('cat', l); jJ({ niat:v }); return jtoast('Pesan tersimpan di Catatan'); }
   if (ds.jren !== undefined) { const J = jalanState(), st = STOPS[J.stop], q = ttQs(st, isKidP()), l = CAT(); let c = 0;
     q.forEach((x, i) => { const v = ($('#jr' + i).value || '').trim(); if (v) { l.push({ d:tk, t:st[1] + ', hari ke-40. ' + x + ' ' + v }); c++; } });
