@@ -5,11 +5,12 @@
    ========================================================= */
 const TENTANG_CFG = {
   pt: 'PT Wahana Insan Raharja',                    // nama PT pengelola dan penerima donasi, mis. 'PT Contoh Nama'
-  wa: '628118121742',                    // nomor WhatsApp, mis. '6281234567890' (tanpa + dan spasi)
-  email: 'septian.raharja@usewirtix.com',                 // mis. 'halo@contoh.id'
-  ig: '',                    // nama akun Instagram tanpa @
+  wa: '',                    // nomor WhatsApp, mis. '6281234567890' (tanpa + dan spasi)
+  email: 'halo@usewirtix.com',                 // mis. 'halo@contoh.id'
+  ig: 'life.jadilebihbaik',  // nama akun Instagram tanpa @
   qris: 'img/jlb/donasi/qris.webp',                  // jalur gambar QRIS, mis. 'img/jlb/donasi/qris.webp'
-  laporan: []                // mis. [{ m:'Desember 2026', t:'Rp 500.000', d:'Untuk biaya server dan domain.' }]
+  // jlb37: transfer bank. Kosongkan `no` untuk menyembunyikan tab Transfer Bank.
+  bank: { nama: 'Bank Syariah Indonesia (BSI)', logo: 'img/jlb/donasi/bsi.webp', no: '735 599 2084', an: 'PT WAHANA INSAN RAHARJA', cabang: 'KCP JKT Al Azhar Kebayoran' },
 };
 const DONASI_PAKAI = ['Biaya server dan domain', 'Pembuatan kisah, suara, dan gambar baru', 'Pemeriksaan isi oleh ustadz'];
 const tEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -32,25 +33,55 @@ function renderTentang() {
     <a class="jcard" href="#donasi" style="text-decoration:none;color:inherit"><div class="jrow sp"><span><h2>Donasi dakwah digital</h2><span class="jmut">Untuk semua umur, berapa pun</span></span><span>›</span></div></a></div>`;
 }
 
+let donasiTab = 'qris';
 function renderDonasi() {
-  const C = TENTANG_CFG;
+  const C = TENTANG_CFG, K = C.bank && C.bank.no ? C.bank : null;
+  if (!K) donasiTab = 'qris'; else if (!C.qris) donasiTab = 'bank';
+  const tabs = K && C.qris ? `<div class="jrow" style="gap:8px;justify-content:center">${[['qris', 'QRIS'], ['bank', 'Transfer Bank']].map(([k, n]) =>
+    `<button class="jchip" data-dtab="${k}" aria-pressed="${donasiTab === k}" style="flex:1">${n}</button>`).join('')}</div>` : '';
+  const bankHtml = K ? `<span class="jmut">Transfer dari bank mana pun</span>${K.logo
+           ? `<img src="${tEsc(K.logo)}" alt="${tEsc(K.nama)}" width="224" height="195" style="width:120px;height:auto;margin:8px auto;background:#fff;padding:10px 14px;border-radius:12px">`
+           : `<b>${tEsc(K.nama)}</b>`}
+         <div style="font:800 1.7rem var(--jfont);letter-spacing:.04em;margin:8px auto;padding:12px 16px;border:2px dashed var(--jline);border-radius:12px">${tEsc(K.no)}</div>
+         <span>a.n. <b>${tEsc(K.an)}</b></span>${K.cabang ? `<span class="jmut">${tEsc(K.cabang)}</span>` : ''}
+         <button class="jb ghost block" data-tcopy="no">Salin nomor rekening</button>
+         <button class="jb ghost block" data-tcopy="an">Salin nama penerima</button>` : '';
   $('#v-donasi').innerHTML = `<div class="jw"><nav class="jsub"><a href="#tentang">‹ Tentang dan kontak</a></nav>
     <section class="jcard"><h1>Donasi dakwah digital</h1><b>Ikut menebar kebaikan lewat JLB</b>
       <p>JLB dibuat gratis agar setiap keluarga bisa belajar dan bertumbuh bersama. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup, supaya kebaikannya sampai ke lebih banyak keluarga. Tidak ada kewajiban, dan berapa pun nilainya berarti.</p>
       <p class="jmut">“Sedekah tidak akan mengurangi harta.” (HR. Muslim) · sudah diperiksa ustadz</p></section>
-    <section class="jcard" style="text-align:center">${C.qris
+    ${tabs}
+    <section class="jcard" style="text-align:center">${donasiTab === 'bank' && K ? bankHtml : C.qris
       ? `<span class="jmut">Scan dengan dompet digital atau m-banking</span><img src="${tEsc(C.qris)}" alt="QRIS" style="width:min(260px,80%);margin:8px auto;background:#fff;padding:8px;border-radius:12px">
          ${C.pt ? `<b>${tEsc(C.pt)}</b>` : ''}<span class="jmut">Nominal bebas · ditentukan saat scan</span>
          <a class="jb ghost block" href="${tEsc(C.qris)}" download="QRIS-JLB.webp">Simpan gambar QRIS</a>
          ${C.pt ? `<button class="jb ghost block" data-tcopy>Salin nama penerima</button>` : ''}`
       : '<h2>QRIS segera hadir</h2><span class="jmut">Kode QRIS akan dipasang di sini setelah siap.</span>'}</section>
     <section class="jcard"><h2>Dipakai untuk</h2>${DONASI_PAKAI.map(u => `<div class="jrow" style="gap:8px"><span>✓</span><span>${u}</span></div>`).join('')}</section>
-    <section class="jcard"><h2>Laporan bulanan</h2><span class="jmut">Disusun dari mutasi rekening, ditulis manual setiap bulan.</span>
-      ${C.laporan.length ? C.laporan.map(r => `<div><b>${tEsc(r.m)} · ${tEsc(r.t)}</b><br><span class="jmut">${tEsc(r.d)}</span></div>`).join('') : '<p class="jmut">Laporan pertama akan terbit setelah donasi diterima.</p>'}</section></div>`;
+    <section class="jcard"><h2>Cara lain ikut menebar kebaikan</h2>
+      <p>“Siapa yang menunjukkan kebaikan, pahalanya seperti orang yang mengerjakannya.”</p>
+      <span class="jmut">HR. Muslim · sudah diperiksa ustadz</span>
+      ${[['📤', 'Bagikan JLB ke keluarga', '', 'data-tshare'],
+         C.ig && ['📷', 'Ikuti @' + C.ig, 'https://instagram.com/' + C.ig, ''],
+         C.email && ['💬', 'Kirim saran ke kami', 'mailto:' + C.email, '']].filter(Boolean).map(([i, n, h, a]) =>
+        h ? `<a class="jhab" href="${tEsc(h)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div style="display:flex;align-items:center;gap:12px;flex:1"><i style="font-style:normal;font-size:1.35rem">${i}</i><b>${tEsc(n)}</b></div><span>›</span></a>`
+          : `<button class="jhab" ${a} style="width:100%;font:inherit;color:inherit;text-align:left"><div style="display:flex;align-items:center;gap:12px;flex:1"><i style="font-style:normal;font-size:1.35rem">${i}</i><b>${tEsc(n)}</b></div><span>›</span></button>`).join('')}
+      <div class="jrow" style="gap:8px"><span>🤲</span><span>Doakan JLB terus bermanfaat bagi banyak keluarga.</span></div></section></div>`;
 }
 document.addEventListener('click', e => {
-  if (!e.target.closest('[data-tcopy]')) return;
-  const t = TENTANG_CFG.pt; try { navigator.clipboard.writeText(t); jtoast('Nama penerima tersalin'); } catch (x) { jtoast(t); }
+  if (e.target.closest('[data-tshare]')) {
+    const u = 'https://jadilebihbaik.life', t = 'JLB, aplikasi gratis untuk keluarga muslim: belajar agama dan membangun kebiasaan baik bersama.';
+    if (navigator.share) navigator.share({ title: 'Jadi Lebih Baik', text: t, url: u }).catch(() => {});
+    else { try { navigator.clipboard.writeText(t + ' ' + u).then(() => jtoast('Tautan JLB tersalin'), () => jtoast(u)); } catch (x) { jtoast(u); } }
+    return;
+  }
+  const tb = e.target.closest('[data-dtab]');
+  if (tb) { donasiTab = tb.dataset.dtab; renderDonasi(); return; }
+  const b = e.target.closest('[data-tcopy]'); if (!b) return;
+  const K = TENTANG_CFG.bank || {}, w = b.dataset.tcopy;
+  const t = w === 'no' ? String(K.no).replace(/\D/g, '') : w === 'an' ? K.an : TENTANG_CFG.pt;
+  const msg = w === 'no' ? 'Nomor rekening tersalin' : 'Nama penerima tersalin';
+  try { navigator.clipboard.writeText(t).then(() => jtoast(msg), () => jtoast(t)); } catch (x) { jtoast(t); }
 });
 
 /* ---- Friday pop-up: once a day, only on the Garden screen, adults at once, kids after today's missions, no XP ---- */
@@ -68,7 +99,7 @@ function donasiCek() {
     <p>${kid ? 'Kata Rasulullah: siapa yang menunjukkan kebaikan, pahalanya seperti orang yang mengerjakannya. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup, supaya kebaikannya sampai ke lebih banyak keluarga. Tidak ada hadiah atau XP, cukup doa kebaikan.'
       : 'JLB dibuat gratis agar setiap keluarga bisa belajar dan bertumbuh bersama. Kalau JLB terasa bermanfaat, kamu boleh ikut menjaganya tetap hidup. Tidak ada kewajiban, dan berapa pun nilainya berarti.'}</p>
     <p class="jmut">${kid ? 'HR. Muslim · sudah diperiksa ustadz' : 'Sedekah tidak akan mengurangi harta (HR. Muslim) · sudah diperiksa ustadz'}</p>
-    <button class="jb navy block" data-donasi="go">Lihat QRIS</button><button class="jb ghost block" data-donasi="x">${kid ? 'Nanti ya' : 'Nanti saja'}</button>
+    <button class="jb navy block" data-donasi="go">Lihat cara donasi</button><button class="jb ghost block" data-donasi="x">${kid ? 'Nanti ya' : 'Nanti saja'}</button>
     <span class="jmut">Muncul sekali tiap Jumat. Selalu ada di Saya → Tentang dan kontak.</span></div>`;
   document.body.appendChild(el);
 }
