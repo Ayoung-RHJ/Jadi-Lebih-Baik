@@ -16,7 +16,7 @@ const kLoad = () => KDATA ? Promise.resolve(KDATA) : fetch('js/jlb_doa.json?v=' 
 const kcat = id => KCATS.find(c => c[0] === id);
 const kAdult = d => d.tag.indexOf('nikah') >= 0 || d.tag.indexOf('hamil') >= 0;       // tidak tampil di mode anak
 const kVis = () => { const kid = isKidP(); return (KDATA || []).filter(d => !(kid && kAdult(d))); };
-const kOk = d => { if (!d.src) return true; if ((jget('jalan', {}).doa || []).includes(d.id)) return true; try { return !!kaRec(d.src).done; } catch (e) { return false; } };
+const kOk = d => kUnlocked(d);   // jlb53: semua doa terkunci sampai aktivitasnya selesai (aturan di jlb_core.js doaOpen)
 const kJudul = n => { try { const k = kaFind(n); return k ? k.t : ''; } catch (e) { return ''; } };
 const kSort = (a, b) => a.k !== b.k ? (a.k === 'q' ? -1 : 1) : a.k === 'q' ? (a.s - b.s || a.a - b.a) : a.no - b.no;
 const kRef = d => d.k === 'q' ? `QS ${d.sn} ${d.s}:${d.a}${d.b > d.a ? '–' + d.b : ''}` : `HR. ${d.kit} no. ${d.no}`;
@@ -25,7 +25,7 @@ function renderKotak() {
   if (!KDATA) { el.innerHTML = '<div class="jw"><p class="jmut" style="padding:24px 0">Memuat doa…</p></div>'; kLoad().then(() => { if (document.body.dataset.view === 'kotak') renderKotak(); }).catch(() => { el.innerHTML = '<div class="jw"><p class="jmut" style="padding:24px 0">Doa belum bisa dimuat. Periksa internet lalu buka lagi.</p></div>'; }); return; }
   const all = kVis(), tot = all.length, got = all.filter(kOk).length, tilt = i => [-3, 2, -2, 3, -1, 2][i % 6];
   const head = `<div class="jrow sp" style="padding-top:8px">${back('#taman')}<h1>Kotak Ilmu</h1><span class="jpill">${got}/${tot}</span></div>
-    <p class="jmut" style="margin:0 0 4px">${kid ? 'Kumpulkan stiker doa. Selesaikan kisahnya, stikernya terbuka!' : 'Doa dari Al-Qur’an dan hadith sahih. Sebagian terbuka setelah kamu menyelesaikan kisahnya.'}</p>`;
+    <p class="jmut" style="margin:0 0 4px">${kid ? 'Kumpulkan stiker doa. Selesaikan kisah dan pelajarannya, stikernya terbuka!' : 'Setiap doa adalah bekal dari yang sudah kamu kerjakan. Selesaikan kisah, pelajaran, atau Titik untuk membukanya.'}</p>`;
   const bar = `<span class="nz-bar"><span style="width:${tot ? Math.round(100 * got / tot) : 0}%"></span></span>`;
   const cats = KCATS.map(c => ({ c, list: all.filter(d => d.tag.indexOf(c[0]) >= 0) })).filter(x => x.list.length);
   if (!KI.cat) {
@@ -47,8 +47,19 @@ function renderKotak() {
 function kTags(d) {
   return `<div class="kchips" role="group" aria-label="Juga ada di album">${d.tag.map(t => { const c = kcat(t); return c ? `<button class="jchip" data-kcat="${t}" aria-pressed="${t === KI.cat}">${esc(c[1])}</button>` : ''; }).join('')}</div>`;
 }
+function kLockCard(d) {
+  const u = d.u || '', [t, x] = u ? u.split(':') : ['kisah', d.src];
+  let why = 'Terbuka setelah kamu menyelesaikan kisah ini.', go = ['Baca kisahnya', d.src ? kaRoute(d.src) : '#belajar/kisah'];
+  try {
+    if (t === 'kisah' || t === 'kn' || t === 'kr') { const k = u ? x : d.src, kk = u ? t + ':' + x : d.src; why = 'Terbuka setelah kamu menyelesaikan kisah <b>' + esc(kJudul(kk) || 'ini') + '</b>.'; go = ['Baca kisahnya', kaRoute(kk)]; }
+    else if (t === 'ls') { const l = LESSONS.find(z => z.id === x); why = 'Terbuka setelah kamu menyelesaikan pelajaran <b>' + esc(l ? l.n : '') + '</b> di Jalur Belajar.'; go = ['Buka Jalur Belajar', '#belajar/jalur']; }
+    else if (t === 'un') { why = 'Terbuka setelah kamu menyelesaikan semua pelajaran unit <b>' + esc(UNITS[Number(x) - 1][0]) + '</b> di Jalur Belajar.'; go = ['Buka Jalur Belajar', '#belajar/jalur']; }
+    else if (t === 'tt') { why = 'Terbuka setelah Titik ' + x + ' <b>' + esc(STOPS[Number(x) - 1][1]) + '</b> selesai (40 hari).'; go = ['Buka Perjalanan', Number(x) === 1 ? '#titik' : '#perjalanan']; }
+  } catch (e) {}
+  return `<section class="jcard" id="kCard"><div class="jrow sp"><b>${esc(d.t)}</b><button class="nz-b" data-kopen="" aria-label="Tutup kartu">×</button></div><span class="jmut">${why}</span><a class="jb" href="${go[1]}" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none">${esc(go[0])}</a></section>`;
+}
 function kCard(d) {
-  if (!kOk(d)) return `<section class="jcard"><b>${esc(d.t)}</b><span class="jmut">Terbuka setelah kamu menyelesaikan kisah ini.</span><a class="jb" href="${kaRoute(d.src)}" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none">Baca kisahnya</a></section>`;
+  if (!kOk(d)) return kLockCard(d);
   const j = d.src ? kJudul(d.src) : '';
   const kisah = j ? `<a href="${kaRoute(d.src)}" class="jb ghost" style="min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none">Baca lagi: ${esc(j)}</a>` : '';
   const close = `<div class="jrow sp"><h2>${esc(d.t)}</h2><button class="nz-b" data-kopen="" aria-label="Tutup kartu">×</button></div>`;

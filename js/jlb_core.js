@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb52';
+const JLB_VER = 'jlb53';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -380,3 +380,89 @@ Object.keys(RENDER).forEach(k => {
     return r;
   };
 });
+
+
+/* ---- jlb53: perayaan pencapaian + kunci doa Kotak Ilmu ----
+   Doa terbuka karena aktivitas: d.src (kisah 'kn:6'/'kr:12'), d.u: 'ls:u2-4' pelajaran, 'un:3' unit (5 langkah), 'tt:5' Titik ke-5 selesai.
+   Pencapaian dibandingkan dengan daftar yang sudah dirayakan (jlb:cel). Pertama kali: daftar diisi diam-diam, tanpa pop-up. */
+let CELD = null, CELQ = [], CELON = false, CELBUSY = false;
+const celL2 = () => jget('learn2', {}) || {};
+function doaOpen(d, L, J) {
+  if ((J.doa || []).includes(d.id)) return true;
+  if (d.src) return !!(L[typeof d.src === 'string' ? d.src : 'ka:' + d.src] || {}).done;
+  const u = d.u; if (!u) return false;
+  const [t, x] = u.split(':');
+  if (t === 'kn' || t === 'kr') return !!(L[u] || {}).done;
+  if (t === 'ls') return !!(L['s:' + x] || {}).done;
+  if (t === 'un') { for (let i = 1; i <= 5; i++) if (!(L['s:u' + x + '-' + i] || {}).done) return false; return true; }
+  if (t === 'tt') return (J.stop || 0) >= Number(x);
+  return false;
+}
+const kUnlocked = d => doaOpen(d, celL2(), jget('jalan', {}) || {});
+function celNow() {
+  const L = celL2(), J = jget('jalan', {}) || {}, out = {};
+  Object.keys(L).forEach(k => {
+    const r = L[k] || {};
+    if (/^k[arn]:/.test(k) && r.done) out[k] = ['kisah', k];
+    else if (/^s:/.test(k) && r.done) out[k] = ['pelajaran', k];
+    else if (/^[eb]:/.test(k) && r.mum) out[k] = ['ujian', k];
+    else if (/^h:/.test(k) && r.ok) out[k] = ['hafalan', k];
+  });
+  const st = J.stop || 0, n = J.n || 0;
+  for (let i = 0; i < st; i++) out['ts:' + i] = ['titik', i];
+  [10, 20, 30].forEach(m => { if (n >= m) out['tm:' + st + ':' + m] = ['tanda', m]; });
+  (CELD || []).forEach(d => { if (!isKidP() && (d.tag.indexOf('nikah') >= 0 || d.tag.indexOf('hamil') >= 0)) return; if (doaOpen(d, L, J)) out['doa:' + d.id] = ['doa', d.id]; });
+  return out;
+}
+function celText(kind, ids, kid) {
+  const nm = k => { try { if (/^k[arn]:/.test(k)) { const K = kaFind(k); return K ? K.t : ''; } } catch (e) {} return ''; };
+  const stn = i => { try { return STOPS[i][1]; } catch (e) { return ''; } };
+  const doaT = id => { const d = (CELD || []).find(x => x.id === id); return d ? d.t : ''; };
+  if (kind === 'doa') { const ts = ids.map(doaT).filter(Boolean), more = ts.length > 2 ? ' dan ' + (ts.length - 2) + ' lainnya' : '', head = ts.slice(0, 2).join(', ') + more;
+    return { h: ids.length > 1 ? ids.length + ' doa baru terbuka' : (kid ? 'Stiker doa baru!' : 'Doa baru terbuka'), t: kid ? 'Hore! ' + head + ' sekarang jadi milikmu!' : 'Alhamdulillah, ' + head + ' terbuka. Doa ini sekarang jadi bekalmu.', go: ['Lihat di Kotak Ilmu', '#kotak'], img: 'kotak/kt_harian.webp', pose: 'p_buka_kado' }; }
+  if (kind === 'kisah') return { h: 'Kisah selesai', t: kid ? 'Hore! Kamu selesai membaca ' + (nm(ids[0]) || 'kisah ini') + '!' : 'Alhamdulillah, ' + (nm(ids[0]) || 'kisah ini') + ' selesai. Hikmahnya jadi bekalmu.', img: 'titik/lentera_nyala.webp', pose: 'p_lompat' };
+  if (kind === 'pelajaran') { const n = ids.length > 1 ? ids.length + ' langkah' : 'satu langkah'; return { h: 'Pelajaran selesai', t: kid ? 'Hebat! ' + n + ' belajar selesai.' : 'Alhamdulillah, ' + n + ' belajar selesai.', img: 'titik/lentera_nyala.webp', pose: 'p_lompat' }; }
+  if (kind === 'ujian') return { h: 'Ujian lulus', t: kid ? 'Luar biasa! Kamu lulus ujiannya!' : 'Alhamdulillah, ujian ini lulus. Teruskan perjalananmu.', img: 'titik/batu_tanda.webp', pose: 'p_peluk_bintang' };
+  if (kind === 'hafalan') return { h: 'Hafalan tercatat', t: kid ? 'Hore! Hafalanmu tercatat!' : 'Alhamdulillah, hafalanmu tercatat. Ulangi pelan-pelan agar kuat.', img: 'titik/lentera_nyala.webp', pose: 'p_peluk_bintang' };
+  if (kind === 'tanda') return { h: 'Penanda hari ke-' + ids[0], t: kid ? 'Wow, ' + ids[0] + ' hari! Kamu terus melangkah!' : 'Alhamdulillah, penanda hari ke-' + ids[0] + ' tercapai. Batu pijakanmu bersinar.', go: ['Buka Titik hari ini', '#titik'], img: 'titik/batu_tanda.webp', pose: 'p_kaget_senang' };
+  if (kind === 'titik') return { h: 'Titik selesai', t: kid ? 'Hore! Titik ' + stn(ids[0]) + ' selesai!' : 'Alhamdulillah, Titik ' + stn(ids[0]) + ' selesai, 40 hari. Perjalanan berlanjut ke titik berikutnya.', go: ['Buka peta langit', '#perjalanan'], img: 'titik/batu_hari40.webp', pose: 'p_kaget_senang' };
+  return null;
+}
+function celChime() {
+  if (jget('hsuara', true) === false) return;
+  try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const c = new A(), t0 = c.currentTime;
+    [[659.25, 0], [880, 0.16], [1318.5, 0.34]].forEach(([f, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.12, t0 + d + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 1.1); o.start(t0 + d); o.stop(t0 + d + 1.2); });
+    setTimeout(() => { try { c.close(); } catch (e) {} }, 2000); } catch (e) {}
+}
+function celShow() {
+  if (CELON || !CELQ.length) return;
+  if (typeof JT !== 'undefined' && JT && JT.run) return;
+  const it = CELQ.shift(), kid = isKidP(); CELON = true;
+  let el = document.getElementById('jCel'); if (!el) { el = document.createElement('div'); el.id = 'jCel'; document.body.appendChild(el); }
+  const go = it.go ? `<a class="jb gold block" href="${it.go[1]}" data-celx style="min-height:52px">${esc(it.go[0])}</a>` : '';
+  const art = kid ? `<div class="cel-conf" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 6) * 0.12}s;background:${['#F2B705', '#2DB37E', '#E96B5B', '#5B7CF5', '#E96BA0', '#3AA6C8'][i % 6]}"></i>`).join('')}</div><img class="cel-jim" src="${jimg('jimon/pose/' + it.pose + '.webp')}" alt="" width="220" height="220" onerror="this.remove()">`
+    : `<img class="cel-ic" src="${jimg(it.img)}" alt="" width="96" height="96" onerror="this.remove()">`;
+  el.className = 'cel ' + (kid ? 'kid' : 'adult'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', it.h);
+  el.innerHTML = `<div class="cel-b"><span class="cel-k">${esc(kid ? 'Hore!' : it.h)}</span>${art}<b class="cel-h">${esc(kid ? it.h : it.t.split('. ')[0] + (it.t.includes('. ') ? '.' : ''))}</b><p class="cel-t">${esc(kid ? it.t : (it.t.includes('. ') ? it.t.slice(it.t.indexOf('. ') + 2) : ''))}</p>${go}<button class="jb ${it.go ? 'ghost' : 'gold'} block" data-celx style="min-height:${kid ? 60 : 48}px">Lanjut</button></div>`;
+  el.classList.add('on'); celChime(); try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {}
+}
+function celClose() { const el = document.getElementById('jCel'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } CELON = false; setTimeout(celShow, 250); }
+document.addEventListener('click', e => { if (e.target.closest('[data-celx]')) { const a = e.target.closest('a'); if (!a) e.preventDefault(); celClose(); } }, true);
+function celSweep() {
+  if (CELBUSY) return; CELBUSY = true;
+  const run = () => { try {
+    const cur = celNow(), store = jget('cel', null);
+    if (!store) { jset('cel', { seen: Object.keys(cur) }); return; }
+    const seen = new Set(store.seen || []), fresh = Object.keys(cur).filter(k => !seen.has(k));
+    if (!fresh.length) return;
+    jset('cel', { seen: Array.from(new Set([...seen, ...fresh])) });
+    const by = {}; fresh.forEach(k => { const [kind, id] = cur[k]; (by[kind] = by[kind] || []).push(id); });
+    ['titik', 'tanda', 'ujian', 'hafalan', 'kisah', 'pelajaran', 'doa'].forEach(kind => { if (by[kind]) { const x = celText(kind, by[kind], isKidP()); if (x) CELQ.push(x); } });
+    celShow();
+  } finally { CELBUSY = false; } };
+  if (CELD) return run();
+  fetch('js/jlb_doa.json?v=' + JLB_VER).then(r => r.json()).then(j => { CELD = (j.q || []).concat(j.h || []); run(); }).catch(() => { CELD = []; run(); });
+}
+addEventListener('hashchange', () => setTimeout(celSweep, 700));
+setInterval(() => { if (!document.hidden) celSweep(); }, 3000);
+setTimeout(celSweep, 1500);
