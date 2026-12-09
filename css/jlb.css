@@ -657,3 +657,26 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .kdd{position:relative}.kddl{position:absolute;z-index:5;left:0;right:0;max-height:260px;overflow:auto;background:var(--jcard);border:2px solid var(--jline);border-radius:16px;margin-top:4px}
 .kddl button{display:flex;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border:0;background:none;color:var(--jink);font:inherit;text-align:left;cursor:pointer;align-items:center}
 .kst>img{width:72px;height:72px;align-self:center;object-fit:contain}
+
+/* jlb42: Kisah Rasulullah */
+.kr-sil,.kr-tier{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.kr-ch{display:flex;flex-direction:column}
+.kr-n{position:relative;padding:3px 0 3px 26px}
+.kr-n::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:#B9C8E8}
+.kr-d{position:absolute;border-radius:50%;border:2px solid var(--jcard);z-index:1}
+.kr-nd{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 10px;border-radius:14px;border:2px solid #E1E7F4;background:#F7F9FD;color:#3B4A6B;font-weight:800;font-size:.85rem;text-decoration:none}
+.kr-nd small{font-size:.72rem;font-weight:700;opacity:.85}
+.kr-nd.big{min-height:44px;font-size:.95rem;background:#E3EAFB;border-color:#B9C8E8;color:#16337F}
+.kr-nd.gold{background:#FFF1D2;border-color:#E9C77B;color:#6B4A00}
+.kr-gap{border:2px dashed #C9A24A;background:#FFF8E0;border-radius:14px;padding:8px 10px;font-size:.78rem;color:#6B4A00;line-height:1.4}
+.kr-tier{overflow:hidden}
+.kr-glow{position:relative;height:130px;margin:-14px -14px 0;background:radial-gradient(circle at 50% 40%,#FFF6D6 0%,#F2B705 38%,#6B3F00 100%);overflow:hidden}
+.kr-glow i{position:absolute;left:50%;background:#fff;opacity:.9;filter:blur(2px);display:block}
+.kr-glow i:nth-child(1){top:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%}
+.kr-glow i:nth-child(2){top:48px;width:44px;height:90px;margin-left:-22px;border-radius:22px 22px 0 0}
+.kr-glow span{position:absolute;left:12px;right:12px;bottom:8px;font-size:.72rem;font-weight:700;color:#fff;background:rgba(15,29,61,.5);border-radius:8px;padding:3px 8px}
+.kr-tb{flex:1;min-height:56px;border-radius:16px;border:2px solid var(--jline);background:var(--jcard);color:var(--jink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 .85rem/1.2 var(--jfont);cursor:pointer}
+.kr-tb small{font-size:.7rem;font-weight:700}
+.kr-tb[aria-pressed="true"]{background:#2450D6;border-color:#2450D6;color:#fff}
+.kr-hint{background:var(--jsoft);border-radius:16px;padding:10px 12px;font-size:.85rem;line-height:1.4}
+.kr-er{position:relative}.kr-er .nz-cd{margin-left:0}
