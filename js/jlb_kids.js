@@ -140,6 +140,7 @@ function renderKamar(fed) {
   if (!jget('jimon', {}).since) jset('jimon', Object.assign({}, jget('jimon', {}), { since:todayK() }));
   const J = jget('jimon', {}), dirt = KBATH ? 0 : jimonDirt(), xp = xpTotal(), L = levelOf(xp), got = badgesGot(), d = dayOf(todayK()), missDone = Object.keys(d.m || {}).length > 0;
   const wear = jWear(J.wear), tidur = jTidur(J), worn = Object.keys(wear).length;
+  { const seen = J.badgeSeen; if (!seen) jset('jimon', Object.assign({}, J, { badgeSeen:[...got] })); else if ([...got].some(b => !seen.includes(b))) { jset('jimon', Object.assign({}, jget('jimon', {}), { badgeSeen:[...got] })); setTimeout(() => jvoice('j_lencana', () => { if (typeof jOwned === 'function' && jOwned().includes('rak_buku')) jvoice('j_buku_nambah'); }), 700); } }
   if (dirt && !KBATH && KVOICE !== 'debu' + todayK()) { KVOICE = 'debu' + todayK(); jvoice('j_debu'); }
   const canBath = !KBATH && !tidur && (dirt ? missDone : J.bath !== todayK());
   if (!JSLOTS[KACC]) KACC = 0;
@@ -168,7 +169,7 @@ function renderKamar(fed) {
 const STOPS_KID_NAME = () => { const n = ['Yaqazah', 'Taubah', 'Muhasabah', 'Istiqamah', 'Ikhlas', 'Sabar', 'Syukur', 'Tawakkal', 'Muraqabah', 'Mahabbah', 'Ridha']; return n[(jget('jalan', {}).stop) || 0]; };
 function checkLevelUp() {   // show the level-up sheet once per new level
   const L = levelOf(xpTotal()).l, J = jget('jimon', {});
-  if ((J.seenLv || 1) < L) { const k = Object.keys(JACC).find(x => JACC[x].lv === L); jset('jimon', Object.assign({}, J, { seenLv:L })); KPOP = k || ''; jvoice('c_naik'); }
+  if ((J.seenLv || 1) < L) { const k = Object.keys(JACC).find(x => JACC[x].lv === L); jset('jimon', Object.assign({}, J, { seenLv:L })); KPOP = k || ''; jvoice('c_naik', () => jvoice('j_level')); }
 }
 
 /* ---------------- Peti Akhir Pekan (jlb15): terbuka Jumat, Sabtu, Minggu ---------------- */

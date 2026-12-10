@@ -335,6 +335,7 @@ async function suratImage() {
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 async function suratShare() {
+  jvoice('j_surat_kirim');
   const name = PROF.name, D = suratData(), st = D.stats.filter(([v]) => v), txt = 'Surat Jumat dari Jimon untuk ' + name + (st.length ? ': ' + st.map(([v, n]) => v + ' ' + n).join(', ') + '.' : '.') + ' MasyaAllah!';
   try {
     const blob = await suratImage(), file = new File([blob], 'surat-jimon-' + dkey(D.fri) + '.png', { type:'image/png' });

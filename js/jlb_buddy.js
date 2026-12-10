@@ -356,6 +356,7 @@ const JPOS = { karpet:[50, 88, 46], tanaman:[90, 52, 15], lampu_bulan:[11, 50, 1
   tikus:[72, 90, 12], tongkat_bulu:[63, 80, 10], lonceng:[44, 30, 8], bantal_ikan:[30, 92, 18] };
 const JNAME = Object.fromEntries(JTOY.map(x => [x[0], x[1]]).concat(JFURN));
 const JTOYK = JTOY.map(x => x[0]);
+const JTOYV = { tikus:'j_tikus', tongkat_bulu:'j_tongkat', lonceng:'j_lonceng', bantal_ikan:'j_bantal', lampu_bulan:'j_lampu', rak_buku:'j_rak_datang', lentera:'j_lentera_baru' };
 const misTotal = () => { const D = jget('day', {}) || {}; return Object.values(D).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0); };
 const misWeek = () => { const D = jget('day', {}) || {}, wk = weekKey(); return Object.keys(D).filter(k => weekKey(kOf(k)) === wk).reduce((a, k) => a + Object.keys(D[k].m || {}).filter(m => D[k].m[m]).length, 0); };
 const jGift = () => Object.assign({ toys:{}, furn:{} }, (jget('jimon', {}) || {}).gift || {});
@@ -409,7 +410,7 @@ function jbNightFlow(step) {
 function jbToyGive(k) {
   jbSaveJ(J => { const G = Object.assign({ toys:{}, furn:{} }, J.gift || {}); G.toys = Object.assign({}, G.toys, { [k]:todayK() }); J.gift = G; J.hap = Math.min(100, (J.hap ?? 70) + 10); });
   jbSheet(`<span class="jbs-gift"><img class="jbs-pose ka-hop" src="${JBP('buka_kado')}" alt="Jimon membuka kado"><img class="jbs-item" src="${JBB(k)}" alt=""></span><h2>Wah! ${esc(JNAME[k])} untukku? Terima kasih!</h2><p class="jmut">${esc(JNAME[k])} sekarang ada di kamar Jimon.</p>${jbtn('Sama-sama, Jimon!', 'data-jbx', 'gold block')}`);
-  jbuzz([20, 40, 20]); jvoice('v_pendek_horee', () => jvoice('v_puji_rawat'));
+  jbuzz([20, 40, 20]); jvoice('v_pendek_horee', () => jvoice(JTOYV[k] || 'j_hadiah_baru', () => jvoice('v_puji_rawat')));
   if (document.body.dataset.view === 'saya') renderKamar();
 }
 function jbGiftFromJimon(open) {
@@ -417,7 +418,7 @@ function jbGiftFromJimon(open) {
   if (!open) { jbSheet(`<img class="jbs-pose jwig" src="${JBP('beri_kado')}" alt="Jimon memberi kado"><h2>Ehem. Ini kado untukmu!</h2><p class="jmut">Karena kamu rajin menyelesaikan misi pekan ini.</p>${jbtn('Buka kado', 'data-jbgiftopen', 'gold block')}`); return jvoice('v_pendek_ehem'); }
   jbSaveJ(J => { const X = Object.assign({ toys:{}, furn:{} }, J.gift || {}); X.furn = Object.assign({}, X.furn, { [nf[0]]:weekKey() }); J.gift = X; });
   $('#jbSheet .jbs').innerHTML = `<img class="jbs-item big ka-hop" src="${JBB(nf[0])}" alt=""><h2>${esc(nf[1])} untuk kamar kita!</h2><p class="jmut">Kamu bisa menatanya di kamar Jimon. Ketuk Tata kamar.</p>${jbtn('Asyik!', 'data-jbx', 'gold block')}`;
-  jbuzz([30, 50, 30]); jvoice('v_pendek_asyik');
+  jbuzz([30, 50, 30]); jvoice('v_pendek_asyik', () => jvoice('j_hadiah_baru'));
   if (document.body.dataset.view === 'saya') renderKamar();
 }
 document.addEventListener('click', e => {
@@ -428,7 +429,7 @@ document.addEventListener('click', e => {
   if (ds.jbtoy) return jbToyGive(ds.jbtoy);
   if (ds.jbgiftj !== undefined) return jbGiftFromJimon(false);
   if (ds.jbgiftopen !== undefined) return jbGiftFromJimon(true);
-  if (ds.jbedit !== undefined) { JEDIT = !JEDIT; jbuzz(8); renderKamar(); if (JEDIT) { const r = $('.jkamar'); if (r) r.scrollIntoView({ behavior:jbReduce() ? 'auto' : 'smooth', block:'start' }); } return; }
+  if (ds.jbedit !== undefined) { JEDIT = !JEDIT; if (JEDIT) jvoice('j_tata_kamar'); jbuzz(8); renderKamar(); if (JEDIT) { const r = $('.jkamar'); if (r) r.scrollIntoView({ behavior:jbReduce() ? 'auto' : 'smooth', block:'start' }); } return; }
   if (ds.jbshow) { jbSaveJ(J => { const R = Object.assign({}, J.room || {}); const p = Object.assign({}, R[ds.jbshow] || {}); p.on = p.on === false; R[ds.jbshow] = p; J.room = R; }); return renderKamar(); }
   if (ds.jbreset !== undefined) { jbSaveJ(J => { const R = {}; Object.keys(J.room || {}).forEach(k => { if ((J.room[k] || {}).on === false) R[k] = { on:false }; }); J.room = R; }); return renderKamar(); }
 });
