@@ -39,8 +39,7 @@
 .jback{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);display:inline-flex;align-items:center;justify-content:center;color:#0F1D3D;flex-shrink:0}
 
 .jhero{position:relative;margin:0 -16px;min-height:260px;border-radius:0 0 32px 32px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
-.jhero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 82%;z-index:0}
-.jhero>img.bg[src*="sky_isya"]{object-position:50% 74%}
+.jhero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:0}
 .jhero>*{position:relative;z-index:1}
 .jhero .shade{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(180deg,rgba(15,29,61,0),rgba(15,29,61,.7));z-index:0}
 .jhero .jtop{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2}
@@ -272,7 +271,7 @@ body.jaudio .jqari{display:block}
 #wizard.wzk .sheet-in{max-width:520px}
 .wzk-hero{position:relative;margin:calc(-14px - env(safe-area-inset-top,0px)) -20px 0;height:290px;border-radius:0 0 32px 32px;overflow:hidden;background:#8EC5FF}
 .wzk-hero.big{height:380px}
-.wzk-hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 82%;opacity:.8}
+.wzk-hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.8}
 .wzk-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2}
 .wzk-ic,.wzk-top .jsnd{min-width:44px;min-height:44px;border:0;border-radius:22px;background:#fff;color:#2450D6;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .wzk-paws{flex:1;display:flex;justify-content:center;gap:4px;background:rgba(255,255,255,.88);border-radius:22px;padding:8px}
@@ -322,7 +321,7 @@ body.jaudio .jqari{display:block}
 /* ===== jlb12: Kisah Akhlak ===== */
 .ka-head{position:relative;margin:0 -16px;height:250px;overflow:hidden;background:#8EC5FF;color:#fff}
 .ka-head.tall{height:300px}
-.ka-head .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:.8}
+.ka-head .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.8}
 .ka-top{position:absolute;top:8px;left:12px;right:12px;gap:8px}.ka-top b{flex:1;font-size:1.3rem;text-shadow:0 1px 3px rgba(15,29,61,.5)}
 .ka-say{position:absolute;top:66px;left:16px;right:170px;background:#fff;color:#0F1D3D;border-radius:20px 20px 4px 20px;padding:10px 14px;font-weight:700;line-height:1.35;box-shadow:0 4px 14px rgba(15,29,61,.12)}
 .ka-say.c{top:16px;right:16px;text-align:center}
@@ -872,3 +871,33 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jwa-h .jback,.jwa-h .jsnd{background:rgba(255,255,255,.2);border:0;color:#fff;box-shadow:none}
 .jwa-h .jback svg,.jwa-h .jsnd svg{stroke:#fff;color:#fff}
 .jwa-s{color:#fff}
+
+/* jlb64: hero Beranda dewasa (jam sholat) dan halaman Kiblat */
+.jhero.hb{padding-top:62px;gap:5px}
+.jhero.hb .shade{height:85%;background:linear-gradient(180deg,rgba(15,29,61,0),rgba(15,29,61,.78))}
+.jhero .hg{margin:0;font:800 1rem var(--jfont)}
+.jhero .hd{font-size:.8rem;opacity:.95}
+.jhero .hp{align-self:flex-start;background:rgba(255,255,255,.22);border-radius:14px;padding:3px 10px;font:800 .8rem var(--jfont)}
+.jhero .hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:4px}
+.jhero .hnow{display:flex;flex-direction:column}
+.jhero .hnow span,.jhero .hnext span{font-weight:700;font-size:.85rem}
+.jhero .hnow b{font-size:2.9rem;line-height:1.05;letter-spacing:.02em;font-weight:800}
+.jhero .hnext{display:flex;flex-direction:column;gap:4px}
+.jhero .hbar{height:8px;border-radius:4px;background:rgba(255,255,255,.28)}
+.jhero .hbar i{display:block;height:8px;border-radius:4px;background:#FFE08A}
+.jhero .hloc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.jhero .hl{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.85rem}
+.jhero .hgo{font:800 .8rem var(--jfont);min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid #fff;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;text-shadow:inherit}
+.jhero .hgo.on{border-color:transparent;background:transparent;padding:0 4px;opacity:.9}
+.jhero .hk{display:inline-flex;flex-shrink:0;align-items:center;gap:5px;min-height:44px;padding:0 14px;border-radius:22px;background:#fff;color:#0B6B57;font:800 .85rem var(--jfont);text-decoration:none;text-shadow:none}
+.kb-w{position:relative;width:260px;max-width:100%;margin:6px auto 2px;padding-top:12px}
+.kb-top{position:absolute;top:0;left:50%;margin-left:-9px;border:9px solid transparent;border-top:14px solid var(--jink);border-bottom:0;z-index:2}
+.kb{position:relative;width:260px;max-width:100%;aspect-ratio:1;border-radius:50%;background:var(--jcard);border:3px solid var(--jline);box-shadow:0 2px 12px rgba(15,29,61,.1);transition:transform .12s linear}
+.kb-t{position:absolute;left:0;top:0;width:100%;height:100%}
+.kb-l{position:absolute;font-weight:800;color:var(--jmut)}
+.kb-n{position:absolute;left:50%;top:50%;width:6px;height:40%;margin-left:-3px;margin-top:-40%;background:#0B6B57;border-radius:3px;transform-origin:50% 100%}
+.kb-c{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#F2B705;border:3px solid var(--jcard)}
+.kb-k{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:6px;background:#14213D;display:flex;align-items:center;justify-content:center}
+.kb-k u{display:block;width:100%;height:5px;background:#F2B705;margin-top:-6px}
+.kb.ok{box-shadow:0 0 0 4px rgba(11,107,87,.35),0 2px 12px rgba(15,29,61,.1)}
+@media (prefers-reduced-motion:reduce){.kb{transition:none}}
