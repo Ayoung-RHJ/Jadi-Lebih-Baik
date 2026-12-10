@@ -36,7 +36,7 @@ const KPIL = [['ibadah', 'Ibadah'], ['ilmu', 'Ilmu'], ['akhlak', 'Akhlak'], ['ja
 const KSLOT = { subuh:'Bangun pagi', pagi:'Pagi', siang:'Siang', sore:'Sore', maghrib:'Maghrib', isya:'Sebelum tidur' };
 const KSLOT_K = Object.keys(KSLOT);
 const KDEF_MIS = ['doa_bangun', 'sikat', 'minum', 'rapikan', 'bantu', 'baca', 'baik', 'jalan', 'tidur'];   // the 9 on before jlb8; new ones start off
-const ortu = id => Object.assign({ cap:240, chat:true, limit:10, missions:KDEF_MIS.slice(), marks:{}, own:[] }, pget(id || CUR, 'jlb:ortu', {}) || {});
+const ortu = id => Object.assign({ cap:240, chat:true, missions:KDEF_MIS.slice(), marks:{}, own:[] }, pget(id || CUR, 'jlb:ortu', {}) || {});
 /* A mission by id: built-in, or one the family added in Ruang Orang Tua */
 const kmDef = (id, O) => MISSIONS[id] || (() => { const x = ((O || ortu()).own || []).find(o => o.id === id); return x ? { n:x.n, ic:null, p:'own', t:x.t || 'sore', own:1 } : null; })();
 const kmIcon = (m, sz = 54) => m.ic ? `<img src="${jimg('ikon/' + m.ic + '.webp')}" alt="" width="${sz}" height="${sz}" loading="lazy"${m.fb ? ` onerror="this.onerror=null;this.src='${jimg('ikon/' + m.fb + '.webp')}'"` : ''}>` : `<img src="${jimg('anak/star_jar.webp')}" alt="" width="${sz}" height="${sz}" loading="lazy">`;
@@ -255,17 +255,23 @@ function renderOrtu() {
       <label for="oAjA"><b>Jimon menjawab</b></label><input id="oAjA" class="inp" maxlength="160" placeholder="contoh: Suka sekali! Tapi aku lebih suka belajar bersamamu." autocomplete="off">
       ${jbtn('Simpan jawaban', 'data-oajar', 'navy block')}
       ${(O.ajar || []).map((x, i) => `<div class="jrow sp"><span><b>${esc(x.q)}</b><br><span class="jmut">${esc(x.a)}</span></span>${jbtn('Hapus', 'data-oajdel="' + i + '"', 'ghost')}</div>`).join('') || '<span class="jmut">Belum ada.</span>'}</section>
+    ${jmissHTML()}
     <section class="jcard"><h2>Jimon</h2><label class="jrow sp"><span>Boleh ngobrol dengan Jimon</span><input type="checkbox" data-ochat ${O.chat ? 'checked' : ''} style="width:24px;height:24px"></label>
       <label class="jrow sp"><span>Jimon memanggil nama anak dengan suara HP<br><span class="jmut">Saat sapaan pertama hari ini, misi atau kisah pertama selesai, dan saat lama tidak bertemu</span></span><input type="checkbox" data-onama ${O.nama !== false ? 'checked' : ''} style="width:24px;height:24px"></label>
-      <b>Batas pesan per hari</b><div class="jtick">${[5, 10, 15, 20, 30].map(n => `<button class="jchip" data-olim="${n}" aria-pressed="${O.limit === n}">${n} pesan</button>`).join('')}</div>
-      <span class="jmut">Jimon Pintar bekerja tanpa internet dan gratis, jadi batas ini hanya untuk mengatur waktu layar. Sekarang ${O.limit} pesan per hari; perubahan langsung berlaku hari ini. Mengelus Jimon tidak memberi XP.</span>
+      <span class="jmut">Jimon Pintar bekerja tanpa internet dan gratis, jadi obrolan tidak dibatasi. Mengelus Jimon tidak memberi XP.</span>
       <b>Obrolan terakhir</b>${chat.length ? chat.map(c => `<p class="jmut">${c.me ? 'Anak' : 'Jimon'}: ${esc(c.t)}</p>`).join('') : '<p class="jmut">Belum ada obrolan.</p>'}</section></div>`;
+}
+/* jlb59: kalimat yang belum dikenali Jimon (tersimpan di HP ini saja) */
+function jmissHTML() {
+  const L = jget('miss', []) || [];
+  return `<section class="jcard"><h2>Yang belum Jimon pahami</h2><span class="jmut">Kalimat anak yang belum dikenali Jimon, tersimpan di HP ini saja. Ketuk “Ajari” untuk mengisinya ke kolom Ajari Jimon di atas, lalu tulis jawabannya.</span>
+    ${L.length ? L.slice(0, 10).map((x, i) => `<div class="jrow sp"><span><b>${esc(x.t)}</b>${x.n > 1 ? ' <span class="jmut">(' + x.n + '×)</span>' : ''}</span><span class="jrow" style="gap:6px">${jbtn('Ajari', 'data-ojq="' + i + '"', 'navy')}${jbtn('Hapus', 'data-ojdel="' + i + '"', 'ghost')}</span></div>`).join('') : '<span class="jmut">Belum ada. Semua yang ditulis anak sudah dikenali Jimon.</span>'}</section>`;
 }
 const setOrtu = patch => { const O = Object.assign({}, pget(CUR, 'jlb:ortu', {}) || {}, patch); jset('ortu', O); };
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-kwudhu],[data-kwgo],[data-klan],[data-kmis],[data-kpet],[data-kbath],[data-kwear],[data-kpop],[data-kpeti],[data-oopen],[data-olock],[data-oreq],[data-ocap],[data-olim],[data-omode],[data-oisl],[data-oajar],[data-oajdel],[data-oownt],[data-oownadd],[data-oowndel]');
+  const t = e.target.closest('[data-kwudhu],[data-kwgo],[data-klan],[data-kmis],[data-kpet],[data-kbath],[data-kwear],[data-kpop],[data-kpeti],[data-oopen],[data-olock],[data-oreq],[data-ocap],[data-ojq],[data-ojdel],[data-omode],[data-oisl],[data-oajar],[data-oajdel],[data-oownt],[data-oownadd],[data-oowndel]');
   if (!t || t.disabled) return;
   const ds = t.dataset, tk = todayK();
   if (ds.kwudhu) { KWUDHU = tk + ds.kwudhu; return renderKidHome(); }
@@ -290,7 +296,8 @@ document.addEventListener('click', async e => {
   if (ds.olock !== undefined) { OUNLOCK = false; return renderOrtu(); }
   if (ds.oreq) { const [k, st] = ds.oreq.split(':'), R = jget('peti', {}); if (R[k]) { R[k] = Object.assign({}, R[k], { st, at:Date.now() }); jset('peti', R); } return renderOrtu(); }
   if (ds.ocap) { setOrtu({ cap:Number(ds.ocap) }); return renderOrtu(); }
-  if (ds.olim) { setOrtu({ limit:Number(ds.olim) }); return renderOrtu(); }
+  if (ds.ojq !== undefined && OUNLOCK) { const L = jget('miss', []) || [], x = L[Number(ds.ojq)], q = $('#oAjQ'); if (x && q) { q.value = x.t; q.scrollIntoView({ block:'center' }); q.focus(); jtoast('Tulis jawaban Jimon, lalu Simpan jawaban.'); } return; }
+  if (ds.ojdel !== undefined && OUNLOCK) { const L = (jget('miss', []) || []).slice(); L.splice(Number(ds.ojdel), 1); jset('miss', L); return renderOrtu(); }
   if (ds.oisl && OUNLOCK) { const [n, st] = ds.oisl.split(':'), I = Object.assign({}, ortu().isl || {}); if (st === 'auto') delete I[n]; else I[n] = { st, d:todayK() }; setOrtu({ isl:I }); return renderOrtu(); }
   if (ds.oajar !== undefined && OUNLOCK) { const q = ($('#oAjQ').value || '').trim(), a = ($('#oAjA').value || '').trim(); if (!q || !a) { jtoast('Isi kedua kolom dulu ya.'); return; }
     setOrtu({ ajar:[{ q, a }].concat(ortu().ajar || []).slice(0, 40) }); jtoast('Jimon sudah belajar jawaban baru'); return renderOrtu(); }

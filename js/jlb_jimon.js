@@ -120,18 +120,22 @@ function jimonReply(txt, st) {
   if (st.ask === 'lagiapa') { st.ask = null; if (toks.length <= 6 && !JPAIRS.some(p => p.k.some(k => jhit(msg, toks, k) >= 3))) return [jpick(['Wah, seru! Jangan lupa istirahat dan minum air ya.', 'Keren! Aku ikut senang.', 'Semangat! Nanti cerita lagi ya.']), 'tertawa', '']; }
   /* closest pair */
   let best = null, bs = 0;
-  JPAIRS.forEach((p, i) => { if (p.short && toks.length > 3) return; let s = 0; p.k.forEach(k => { s = Math.max(s, jhit(msg, toks, k)); }); s -= i * 0.001; if (s > bs) { bs = s; best = p; } });
+  const ALL = typeof JPUS !== 'undefined' ? JPAIRS.concat(JPUS) : JPAIRS;
+  ALL.forEach((p, i) => { if (p.short && toks.length > 3) return; let s = 0; p.k.forEach(k => { s = Math.max(s, jhit(msg, toks, k)); }); s -= i * 0.001; if (s > bs) { bs = s; best = p; } });
   if (best && bs >= 1.9) {
     st.ask = best.ask || null;
     if (best.fact) return [jpick(JFACT), best.f, jpick(['meong_1', 'meong_2'])];
     if (/kuis|tebak|soal|tanya aku|pertanyaan/.test(msg)) return jimonQuiz(st);
     st.rot = st.rot || {}; const ri = st.rot[best.k[0]] = (st.rot[best.k[0]] ?? -1) + 1, r = best.r[ri % best.r.length];
-    return [r[0], best.f, r[1] || ''];
+    return [typeof r[0] === 'function' ? r[0]() : r[0], best.f, r[1] || ''];
   }
   if (/kuis|tebak|soal|tanya aku|pertanyaan/.test(msg)) return jimonQuiz(st);
   st.ask = null;
-  st.miss = (st.miss || 0) + 1;
-  return st.miss % 2 ? ['Hmm, aku belum tahu itu. Mau kuis, kisah, atau gerak?', 'dengar', 'o_belum'] : ['Aku belum mengerti. Coba pakai kata lain ya, atau minta Ayah dan Ibu mengajariku.', 'dengar', ''];
+  st.miss = (st.miss || 0) + 1; st.missed = true;   /* jlb59: dicatat untuk Ayah dan Ibu (jmissLog) */
+  const FB = [['Hmm, aku belum tahu itu. Mau kuis, kisah, atau gerak?', 'o_belum'], ['Aku belum mengerti. Coba pakai kata lain ya, atau minta Ayah dan Ibu mengajariku.', ''],
+    ['Wah, itu baru buatku. Aku catat dulu, nanti Ayah atau Ibu bisa mengajariku. Mau cerita yang lain?', ''], ['Aku belum paham, maaf ya. Tanya Ayah atau Ibu, atau kita main dulu?', ''],
+    ['Hmm, coba bilang dengan cara lain. Atau kita dengar kisah?', '']], fb = FB[(st.miss - 1) % FB.length];
+  return [fb[0], 'dengar', fb[1]];
 }
 function jimonQuiz(st) {
   let pool = JQ.map(q => ({ q:q[0], opts:q[1].slice(), r:q[1][0], ref:q[2] }));
@@ -145,50 +149,75 @@ function greet() { const p = skyNow();
   return ['Halo! Aku Jimon. Mau ngobrol apa hari ini?', 'o_halo', null]; }
 
 let JC = null;
+/* jlb60: layar obrolan penuh gaya WA (satu tempat ngobrol; riwayat maksimal 200 pesan) */
+const jwaTime = t => { const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const jwaDay = t => { const d = new Date(t || Date.now()); return d.toDateString() === new Date().toDateString() ? 'Hari ini' : d.toLocaleDateString('id-ID', { day:'numeric', month:'long' }); };
+const JWAQ = ['Ceritakan kisah', 'Kasih aku kuis', 'Aku capek', 'Aku bosan', 'Tentang kucing'];
 function renderJimonChat() {
-  const O = ortu(), J = jget('jimon', {}), el = $('#v-jimon'), tk = todayK(), cn = jget('chatn', {});
-  if (!JC) { const g = greet(); JC = { msgs:[{ t:g[0] }], face:'senang', quiz:null, anim:true, hearts:false, taps:[], ask:g[2] }; setTimeout(() => { if (JC && document.body.dataset.view === 'jimon') jvoice(g[1]); }, 2300);
+  const O = ortu(), J = jget('jimon', {}), el = $('#v-jimon');
+  if (!JC) { const g = greet(); let gt = g[0]; JC = { msgs:[], face:'senang', quiz:null, typing:false, ask:g[2] };
     /* jlb13: one question a day; the greeting's own question waits */
     const q = O.chat && typeof jbQuestion === 'function' ? jbQuestion() : null;
-    if (q) { jbAsked(); JC.msgs = [{ t:g[0].replace(/ (Sudah sholat \w+|Mau ngobrol apa hari ini)\?$/, '') }, { t:'Aku mau tanya, boleh? ' + q[1] }]; JC.ask = 'ingat:' + q[0]; } }
-  const used = cn.d === tk ? cn.n : 0, left = Math.max(0, O.limit - used);
-  const dirt = jimonDirt(), wear = jWear(J.wear);
-  const cat = dirt ? `<img src="${jimg('jimon/keadaan/j_debu.webp')}" alt="Jimon berdebu" width="190" height="184">` : jimonHTML({ face:JC.face, wear, w:180, blink:JC.face === 'senang', cls:JC.wig ? 'jwig' : 'jbreathe' });
-  el.innerHTML = `<div class="jw jkidw"><section class="jhero" style="min-height:300px;justify-content:flex-start"><img class="bg" src="${jimg('langit/sky_' + skyNow() + '.webp')}" alt="">
-    <div class="jtop">${back('#saya')}<b style="color:#0F1D3D;background:rgba(255,255,255,.8);border-radius:12px;padding:2px 10px">Jimon</b><span class="jpill" style="margin-left:auto">Sisa ${left} pesan</span>${jsoundBtn()}</div>
-    <div style="position:absolute;left:50%;bottom:6px;margin-left:-95px;width:190px;height:200px">
-      ${JC.anim ? `<div class="jwalk" style="position:absolute;inset:0"><div class="jwframes" style="position:absolute;inset:0">${[1, 2, 3, 4].map((n, i) => `<img class="jwf" src="${jimg('jimon/jalan/w' + n + '.webp')}" alt="" style="width:100%;animation-delay:${i * .13}s">`).join('')}</div><div class="jsit" style="position:absolute;inset:0;transform-origin:50% 100%"><button data-jpet aria-label="Elus Jimon" style="border:0;background:none;padding:0">${cat}</button></div></div>`
-        : `<button data-jpet aria-label="Elus Jimon" style="border:0;background:none;padding:0">${cat}</button>`}
-      ${JC.hearts ? '<span class="jheart" style="left:40%;top:0">♥</span><span class="jheart" style="left:62%;top:20px;animation-delay:.25s">♥</span>' : ''}</div>
-    ${JC.bubble ? `<span style="position:absolute;right:14px;top:80px;background:#fff;color:#0F1D3D;border-radius:16px;padding:6px 10px;font-weight:700">${esc(JC.bubble)}</span>` : ''}</section>
-  <div class="${JC.anim ? 'jafter' : ''}" style="display:flex;flex-direction:column;gap:10px">
-    ${!O.chat ? '<p class="note">Ayah atau Ibu belum menyalakan obrolan dengan Jimon. Kamu tetap bisa mengelus Jimon.</p>' : ''}
-    ${JC.msgs.map(m => `<div class="jmsg ${m.me ? 'me' : ''}">${esc(m.t)}</div>`).join('')}
-    ${O.chat ? `<div class="jtick">${[['Ceritakan kisah', 'kisah'], ['Kasih aku kuis', 'kuis'], ['Aku capek', 'capek'], ['Tentang kucing', 'kucing']].map(([n, k]) => jbtn(n, 'data-jq="' + n + '"', 'ghost')).join('')}</div>
-    <form class="jrow" data-jform><label for="jIn" class="sr" style="position:absolute;left:-9999px">Tulis pesan</label><input id="jIn" class="inp" autocomplete="off" placeholder="Tulis pesan…" ${left ? '' : 'disabled'} style="flex:1">${jbtn('Kirim', 'type="submit" ' + (left ? '' : 'disabled'))}</form>` : ''}
-    ${left ? '' : '<p class="jmut">Kita lanjut besok ya. Sekarang waktunya main di luar atau bantu Ibu?</p>'}
-    <p class="jmut" style="font-size:.78rem">Jimon menjawab dari isi yang sudah diperiksa ustadz dan jawaban yang diajarkan Ayah dan Ibu. Pertanyaan lain: tanya Ayah, Ibu, atau ustadz.</p></div></div>`;
-  if (JC.anim) setTimeout(() => { if (JC) JC.anim = false; }, 2400);
-  const box = $('#jIn'); if (box && !JC.anim) box.focus({ preventScroll:true });
+    if (q) { jbAsked(); gt = g[0].replace(/ (Sudah sholat \w+|Mau ngobrol apa hari ini)\?$/, '') + ' Aku mau tanya, boleh? ' + q[1]; JC.ask = 'ingat:' + q[0]; }
+    JC.msgs = (jget('chat', []) || []).slice(-200).map(m => ({ t:m.t, me:m.me ? 1 : 0, at:m.at })).concat([{ t:gt, at:Date.now() }]);
+    setTimeout(() => { if (JC && document.body.dataset.view === 'jimon') jvoice(g[1]); }, 900); }
+  const tid = jTidur(J), dirt = jimonDirt(), status = JC.typing ? 'mengetik…' : tid ? 'Tidur' : 'Aktif';
+  const av = dirt ? `<img src="${jimg('jimon/keadaan/j_debu.webp')}" alt="" width="44" height="44">` : jimonHTML({ face:JC.face, wear:jget('jimon', {}).wear, w:76, blink:false });
+  let last = '';
+  const rows = JC.msgs.map(m => { const d = jwaDay(m.at), sep = d !== last ? `<span class="jwa-day">${d}</span>` : ''; last = d;
+    return sep + `<div class="jwa-m ${m.me ? 'me' : ''}">${esc(m.t)}<span class="jwa-t">${jwaTime(m.at)}</span></div>`; }).join('');
+  el.innerHTML = `<div class="jwa"><header class="jwa-h">${back('#saya', 'Kembali ke Kamar Jimon')}<span class="jwa-av" aria-hidden="true">${av}</span><div class="jwa-n"><b>Jimon</b><small>${status}</small></div><span style="margin-left:auto"></span>${jsoundBtn()}</header>
+    <div class="jwa-l" id="jwaL" role="log" aria-live="polite" aria-label="Obrolan">${rows}${JC.typing ? '<div class="jwa-m jwa-ty">Jimon mengetik…</div>' : ''}${!O.chat ? '<p class="note">Ayah atau Ibu belum menyalakan obrolan dengan Jimon. Kamu tetap bisa kembali ke Kamar Jimon.</p>' : ''}</div>
+    ${O.chat ? `<div class="jwa-f"><div class="jwa-c" aria-label="Pilih cepat">${JWAQ.map(n => `<button type="button" data-jq="${n}">${n}</button>`).join('')}</div>
+      <form class="jwa-i" data-jform><label for="jIn" style="position:absolute;left:-9999px">Tulis pesan</label><input id="jIn" class="inp" autocomplete="off" placeholder="Tulis ke Jimon…" maxlength="120"><button class="jwa-s" type="submit" aria-label="Kirim">➤</button></form></div>` : ''}</div>`;
+  const L = $('#jwaL'); if (L) L.scrollTop = L.scrollHeight;
+  const box = $('#jIn'); if (box) box.focus({ preventScroll:true });
 }
 function jimonSend(txt) {
-  const O = ortu(), tk = todayK(), cn = jget('chatn', {}), used = cn.d === tk ? cn.n : 0;
-  if (!O.chat || used >= O.limit || !txt.trim()) return;
-  jset('chatn', { d:tk, n:used + 1 });
-  JC.msgs.push({ me:1, t:txt }); JC.face = 'dengar'; JC.anim = false; renderJimonChat();
-  setTimeout(() => { const [r, f, clip] = jimonReply(txt, JC); JC.msgs.push({ t:r }); JC.face = f; jvoice(clip || jpick(['meong_1', 'meong_2', 'meong_3'])); const log = jget('chat', []); log.push({ me:1, t:txt, at:Date.now() }, { t:r, at:Date.now() }); jset('chat', log.slice(-60));
-    if (document.body.dataset.view === 'jimon') renderJimonChat(); }, 900);
+  const O = ortu(); txt = String(txt || '').trim();
+  if (!O.chat || !txt || !JC || JC.typing) return;
+  JC.msgs.push({ me:1, t:txt, at:Date.now() }); JC.face = 'dengar'; JC.typing = true; renderJimonChat();
+  setTimeout(() => { if (!JC) return; JC.missed = false; const [r, f, clip] = jimonReply(txt, JC); if (JC.missed) jmissLog(txt);
+    JC.typing = false; JC.face = f; JC.msgs.push({ t:r, at:Date.now() }); JC.msgs = JC.msgs.slice(-200); jvoice(clip || jpick(['meong_1', 'meong_2', 'meong_3']));
+    const log = jget('chat', []); log.push({ me:1, t:txt, at:Date.now() }, { t:r, at:Date.now() }); jset('chat', log.slice(-200));
+    if (document.body.dataset.view === 'jimon') renderJimonChat();
+    setTimeout(() => { if (JC) { JC.face = 'senang'; if (document.body.dataset.view === 'jimon') renderJimonChat(); } }, 2500); }, 900);
 }
-document.addEventListener('submit', e => { if (!e.target.matches('[data-jform]')) return; e.preventDefault(); const v = $('#jIn').value; $('#jIn').value = ''; jimonSend(v); });
-document.addEventListener('click', e => {
-  const q = e.target.closest('[data-jq]'); if (q) return jimonSend(q.dataset.jq);
-  const p = e.target.closest('[data-jpet]'); if (!p || !JC || jimonDirt()) return;
-  const now = Date.now(); JC.taps = JC.taps.filter(x => now - x < 1500).concat(now); const g = JC.taps.length >= 3;
-  JC.face = g ? 'tertawa' : 'dengkur'; JC.hearts = true; jvoice(g ? 'tertawa' : 'dengkur'); JC.wig = g; JC.bubble = g ? 'Hihihi, geli!' : 'Prrr…'; if (g) JC.taps = []; JC.anim = false; renderJimonChat();
-  clearTimeout(JC._t); JC._t = setTimeout(() => { if (!JC) return; JC.face = 'senang'; JC.hearts = false; JC.wig = false; JC.bubble = ''; if (document.body.dataset.view === 'jimon') renderJimonChat(); }, 1700);
-});
-/* idle: sleepy after a minute, asleep a little later; a tap wakes him */
-setInterval(() => { if (!JC || document.body.dataset.view !== 'jimon' || document.hidden) return; JC.idle = (JC.idle || 0) + 1;
-  if (JC.idle === 4) { JC.face = 'ngantuk'; JC.bubble = 'Hoaam…'; jvoice('menguap'); renderJimonChat(); } }, 15000);
-document.addEventListener('pointerdown', () => { if (JC && JC.face === 'ngantuk') { JC.idle = 0; JC.face = 'senang'; JC.bubble = 'Halo lagi!'; if (document.body.dataset.view === 'jimon') renderJimonChat(); setTimeout(() => { if (JC) { JC.bubble = ''; } }, 1400); } else if (JC) JC.idle = 0; });
+document.addEventListener('submit', e => { if (!e.target.matches('[data-jform]')) return; e.preventDefault(); const b = $('#jIn'), v = b ? b.value : ''; if (b) b.value = ''; jimonSend(v); });
+document.addEventListener('click', e => { const q = e.target.closest('[data-jq]'); if (q) jimonSend(q.dataset.jq); });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#jimon')) JC = null; });
+
+/* ---- jlb59: kalimat yang belum dikenali Jimon dicatat di HP ini saja, tampil di Ruang Orang Tua ---- */
+function jmissLog(t) {
+  t = String(t || '').trim().slice(0, 60); if (!t) return;
+  const L = (jget('miss', []) || []).slice(), n = jnorm(t), i = L.findIndex(x => jnorm(x.t) === n);
+  if (i >= 0) { L[i] = Object.assign({}, L[i], { n:(L[i].n || 1) + 1, at:Date.now() }); } else L.unshift({ t, n:1, at:Date.now() });
+  jset('miss', L.slice(0, 40));
+}
+
+/* ---- jlb59: ngobrol langsung di Kamar Jimon (kolom ketik di bawah gelembung), tanpa batas pesan ---- */
+let JK = null, JKECHO = '', JKN = 0;   /* JKN: pesan anak dalam satu kunjungan ke Kamar (jlb60: setelah 3 muncul "Lanjut ngobrol") */
+const JKQ = ['Ceritakan kisah', 'Aku capek', 'Aku bosan'], JKMAX = 3;
+function jkChatHTML() {
+  if (!ortu().chat) return '<p class="note">Ayah atau Ibu belum menyalakan obrolan dengan Jimon. Kamu tetap bisa mengelus Jimon.</p>';
+  const echo = JKECHO ? `<div class="jk-me">${esc(JKECHO)}</div>` : '';
+  if (JKN >= JKMAX) return `<section class="jk-chat" aria-label="Ngobrol dengan Jimon">${echo}<a class="jb jk-more" href="#jimon">Lanjut ngobrol ›</a></section>`;
+  return `<section class="jk-chat" aria-label="Ngobrol dengan Jimon">${echo}
+    <form class="jrow" data-jkform><label for="jkIn" style="position:absolute;left:-9999px">Tulis ke Jimon</label><input id="jkIn" class="inp" autocomplete="off" maxlength="120" placeholder="Tulis ke Jimon…" style="flex:1">${jbtn('Kirim', 'type="submit"')}</form>
+    <div class="jtick jk-chips">${JKQ.map(n => jbtn(n, 'data-jkq="' + n + '"', 'ghost')).join('')}</div>
+    <a class="jk-full" href="#jimon">Obrolan lengkap ›</a></section>`;
+}
+function jkSend(txt) {
+  txt = String(txt || '').trim(); if (!txt || !ortu().chat || JKN >= JKMAX) return;
+  JK = JK || { ask:null, quiz:null };
+  const J = jget('jimon', {});
+  if (jTidur(J)) { JKECHO = txt; KSAY = 'Zzz… Jimon sedang tidur. Bangunkan lewat Hiasan Jimon, ya.'; return renderKamar(); }
+  JKECHO = txt; KSAY = '…'; JKN++;
+  renderKamar();
+  setTimeout(() => { if (!JK) return; JK.missed = false; const [r, f, clip] = jimonReply(txt, JK); KSAY = r; jvoice(clip || jpick(['meong_1', 'meong_2', 'meong_3']));
+    const log = jget('chat', []); log.push({ me:1, t:txt, at:Date.now() }, { t:r, at:Date.now() }); jset('chat', log.slice(-200)); if (JK.missed) jmissLog(txt);
+    if (document.body.dataset.view === 'saya') { renderKamar(); const b = $('#jkIn'); if (b) b.focus({ preventScroll:true }); } }, 700);
+}
+document.addEventListener('submit', e => { if (!e.target.matches('[data-jkform]')) return; e.preventDefault(); const b = $('#jkIn'); const v = b ? b.value : ''; jkSend(v); });
+document.addEventListener('click', e => { const q = e.target.closest('[data-jkq]'); if (q) jkSend(q.dataset.jkq); });
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#saya')) { JK = null; JKECHO = ''; JKN = 0; } });

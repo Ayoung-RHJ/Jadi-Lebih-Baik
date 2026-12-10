@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb58';
+const JLB_VER = 'jlb60';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -300,7 +300,7 @@ Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
   detail:() => jlazy(['adult'], 'detail', () => renderDetail()),
-  saya:() => isKidP() ? jlazy(['kids', 'teman'], 'saya', () => renderKamar()) : jlazy(['adult'], 'saya', () => renderSaya()),
+  saya:() => isKidP() ? jlazy(['kids', 'teman', 'jimon', 'jimonpus'], 'saya', () => renderKamar()) : jlazy(['adult'], 'saya', () => renderSaya()),
   perjalanan:() => jlazy(['adult'], 'perjalanan', () => renderPerjalanan()),
   titik:() => jlazy(['adult'], 'titik', () => renderTitikEntry()),
   p40:() => jlazy(['adult'], 'p40', () => render40()),
@@ -315,7 +315,7 @@ Object.assign(RENDER, {
   ortu:() => jlazy(['kids', 'soal', 'learn', 'kisahdata'], 'ortu', () => renderOrtu()),
   main:() => jlazy(['kids', 'teman', 'main2'], 'main', () => renderMain()),
   surat:() => jlazy(['kids', 'teman'], 'surat', () => renderSurat()),
-  jimon:() => jlazy(['kids', 'jimon'], 'jimon', () => renderJimonChat()),
+  jimon:() => jlazy(['kids', 'jimon', 'jimonpus'], 'jimon', () => renderJimonChat()),
   belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar()),
   tadabbur:() => isKidP() ? (location.hash = '#taman') : jlazy(['tadabburdata', 'tadabbur'], 'tadabbur', () => renderTadabbur()),
   tentang:() => jlazy(['tentang'], 'tentang', () => renderTentang()),

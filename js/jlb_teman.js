@@ -83,6 +83,7 @@ function jimonRoomHTML(o) {
     <a class="jk-peti" href="#peti" aria-label="Peti Jumat"><img src="${jimg('anak/chest.webp')}" alt="" width="64" height="64"></a>
     <span class="jk-lv">Level ${o.lv}</span>
     <button class="cat" data-kpet aria-label="Elus Jimon">${cat}</button>${fx}</section>
+  ${typeof jkChatHTML === 'function' ? jkChatHTML() : ''}
   <section class="jcard jk-fish" style="background:var(--jkidcard)"><img src="${JBRG('ikan')}" alt="" width="64" height="29"><span><b>${S.fish} ikan</b><br><span class="jmut">Dapat 1 ikan setiap misi selesai</span></span>${jbtn('Beri ikan', 'data-kfeed ' + (S.fish && !KEAT && !o.bath ? '' : 'disabled'), 'green')}</section>
   <div class="jgrid2"><a class="jcard jk-act blue" href="#main"><b>Main bersama</b><span>${S.left ? S.left + ' kali lagi hari ini' : 'Besok main lagi ya'}</span></a>
     <button class="jcard jk-act" data-kbath ${o.canBath ? '' : 'disabled'}><b>Mandikan</b><span class="jmut">${o.dirt ? (o.missDone ? 'Ayo mandi!' : 'Selesaikan 1 misi dulu') : J.bath === todayK() ? 'Sudah wangi hari ini' : 'Biar wangi'}</span></button></div>
