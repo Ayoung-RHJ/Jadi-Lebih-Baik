@@ -295,7 +295,7 @@ function renderSurat() {
       ${D.stats.filter(([v]) => v).map(([v, n, c]) => `<span><b style="color:${c}">★ ${v}</b> ${n}</span>`).join('')}
       <p>Yang paling membuatku bangga: <u>${esc(D.best)}</u> MasyaAllah.</p>${D.kis ? `<p>Kisah yang kita baca: <u>${esc(D.kis.t)}</u></p><img class="kcov" src="${jimg('kisah/' + D.kis.cv + '.webp')}" alt="Sampul kisah ${esc(D.kis.t)}" loading="lazy" onerror="this.remove()">` : ''}<p>${D.next}</p>
       <div class="sign"><span>Salam sayang,<br>Jimon</span><img class="paw" src="${JPOSE('cap_kaki')}" alt="Cap kaki Jimon"></div></section>
-    <button class="jb block jwa" data-sshare>Bagikan ke WhatsApp</button>
+    <button class="jb block jwshare" data-sshare>Bagikan ke WhatsApp</button>
     <section class="jcard jk-fish" style="background:var(--jkidcard)"><img src="${jimg('jimon/stiker/st_' + st + '.webp')}" alt="Stiker ${JSTK_N[st]}" width="64" height="64" class="${got ? '' : 'jbreathe'}"><span><b>Stiker pekan ini: ${JSTK_N[st]}</b><br><span class="jmut">8 stiker berganti setiap pekan</span></span>${jbtn(got ? 'Tersimpan' : 'Ambil stiker', 'data-sstk ' + (got ? 'disabled' : ''), 'green')}</section>
     <section class="jcard" style="background:var(--jkidcard)">${albumHTML(album)}</section></div>`;
 }

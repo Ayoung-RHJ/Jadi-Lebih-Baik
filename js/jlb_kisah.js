@@ -140,7 +140,7 @@ function paintKAGulung() {
       <h2>${esc(H.judul)}</h2><span class="sc-sub">${esc(H.sub)}</span>
       ${H.g.map(g => `<h3>${esc(g.h)}</h3><ol start="${n + 1}">${g.i.map(t => { n++; return `<li>${esc(t)}</li>`; }).join('')}</ol>`).join('')}
       <span class="sc-src">${esc(H.sumber)}</span></div><i class="rod" aria-hidden="true"></i></section>
-    <button class="jb block jwa" data-kagulshare>Bagikan ke WhatsApp</button>
+    <button class="jb block jwshare" data-kagulshare>Bagikan ke WhatsApp</button>
     <div class="jrow ka-nav">${jbtn('Kembali ke cerita', 'data-kagulback', 'ghost')}${jbtn('Pesan dari kisah ini', 'data-kagulnext')}</div></div>`;
 }
 async function kaGulungImage() {
