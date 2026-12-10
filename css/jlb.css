@@ -925,3 +925,4 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jbshelf>i{display:block;height:8px;margin:0 -8px;border-radius:0 0 14px 14px;background:linear-gradient(#C9976A,#A8774C)}
 .jgrid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px}
 @media (max-width:360px){.jgrid6{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.jhero>img.bg.kid{object-position:50% 70%}
