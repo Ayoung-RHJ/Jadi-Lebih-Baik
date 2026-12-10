@@ -119,8 +119,26 @@ function tdFig(id) {
 function tdListen(ref) { return tdRefs(ref).map(r => `<div class="tdlis"><span>${esc(r.t)}</span>${listenBtn({ s: r.s, a: r.a, b: r.b })}</div>`).join(''); }
 function tdLinks(ls) { return ls.map(l => `<a class="tdlnk" href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])} ↗</a>`).join(''); }
 const tdLimit = lab => /^(Keterbatasan|Batas klaim|Cakupan)$/.test(lab);
+/* Topik dengan lebih dari satu rujukan: pecah Arab & terjemah per rujukan dari data yang sama (tanpa ketik ulang). */
+function tdAyatSet(d) {
+  const refs = tdRefs(d.ref); if (refs.length < 2) return null;
+  const ar = String(d.ar).split('۝').map(x => x.trim()).filter(Boolean);
+  const tr = String(d.tr).split(/\(\d+:\d+(?:-\d+)?\)\s*/).slice(1).map(x => x.trim());
+  const mk = String(d.tr).match(/\(\d+:\d+(?:-\d+)?\)/g) || [];
+  const n = refs.reduce((a, r) => a + (r.b - r.a + 1), 0);
+  if (ar.length !== n || tr.length !== n) return null;
+  let k = 0;
+  return refs.map(r => { const c = r.b - r.a + 1, i = k; k += c;
+    return { t: r.t, s: r.s, a: r.a, b: r.b, ar: ar.slice(i, i + c).join(' ۝ '), tr: c === 1 ? tr[i] : tr.slice(i, i + c).map((x, j) => mk[i + j] + ' ' + x).join(' '), pre: c === 1 }; });
+}
+function tdAyatMain(d) {
+  const set = tdAyatSet(d);
+  if (!set) return `<section class="tdsec dark"><div class="tdar big" lang="ar" dir="rtl">${esc(d.ar)}</div><p class="tdtr">${esc(d.tr)}</p>${tdListen(d.ref)}</section>`;
+  const i = Math.min(TDT && TDT.ref || 0, set.length - 1), c = set[i];
+  return `<section class="tdsec dark"><b class="tdh3 gold">AYAT* · PILIH SATU</b><div class="tdchips" role="tablist" aria-label="Pilih ayat">${set.map((x, k) => `<button role="tab" class="tdch" data-tdref="${k}" aria-selected="${k === i}">${esc(x.t)}</button>`).join('')}</div><div class="tdar big" lang="ar" dir="rtl">${esc(c.ar)}</div><p class="tdtr">${c.pre ? `<b class="tdrf2">(${esc(c.t)})</b> ` : ''}${esc(c.tr)}</p>${tdListen(c.t)}</section>`;
+}
 function tdTab(d, t) {
-  if (t === 'ayat') return `<section class="tdsec dark"><div class="tdar big" lang="ar" dir="rtl">${esc(d.ar)}</div><p class="tdtr">${esc(d.tr)}</p>${tdListen(d.ref)}</section>
+  if (t === 'ayat') return `${tdAyatMain(d)}
     ${d.p.length ? `<section class="tdsec"><b class="tdh3">Ayat yang menemani</b>${d.p.map(p => `<details class="tdco"><summary><span class="tdtag ${p[1] === 'P' ? 'p' : 'u'}">${p[1] === 'P' ? 'Paralel' : 'Kauniyah'}</span> ${esc(p[2])} <small>${esc(p[3])}</small></summary><div class="tdar" lang="ar" dir="rtl">${esc(p[4])}</div><p class="tdtj">${esc(p[5])}</p>${tdListen(p[3])}</details>`).join('')}<span class="tdnote2">Cuplikan; buka mushaf atau tombol dengarkan untuk ayat lengkapnya.</span></section>` : ''}`;
   if (t === 'tafsir') return `<section class="tdsec"><p>Tafsir lengkap ayat ini sedang disusun bersama ustadz. Sementara itu, catatan berikut membantu membaca ayat dengan hati-hati.</p><div class="tdwarn"><b>Ada perbedaan penafsiran</b><p>${esc(d.k)}</p></div></section>`;
   if (t === 'sains') { const main = d.s.filter(x => !tdLimit(x[0])), lim = d.s.filter(x => tdLimit(x[0]));
@@ -131,7 +149,7 @@ function tdTab(d, t) {
   return `<section class="tdsec"><div class="tdcred">Ilustrasi dibuat khusus untuk JLB sebagai gambaran renungan; bukan foto asli.</div><b class="tdh3">ARTIKEL YANG BISA DICEK</b>${arts.map(a => `<div class="tdart"><b>${esc(a[0])}</b>${tdLinks(a[1])}</div>`).join('')}<span class="tdnote2">Tautan mengarah ke sumber aslinya agar bisa kamu periksa sendiri.</span></section>`;
 }
 function tdTopic(id) {
-  const d = TD.T[id], el = $('#v-tadabbur'), D = tdDone(), rec = D[id] || {}, T = TDT && TDT.id === id ? TDT : (TDT = { id, tab: 'ayat', r: 1, step: 1, rep: false, rk: 0, sent: false, rtext: '' });
+  const d = TD.T[id], el = $('#v-tadabbur'), D = tdDone(), rec = D[id] || {}, T = TDT && TDT.id === id ? TDT : (TDT = { id, tab: 'ayat', ref: 0, r: 1, step: 1, rep: false, rk: 0, sent: false, rtext: '' });
   const col = TD.B[d.b][2], fig = tdFig(id);
   el.innerHTML = `<div class="td tdtopic"><div class="tdh light"><a class="tdback" href="#tadabbur" aria-label="Kembali ke Jaringan Ayat">${I('chev', 'flip')}</a><b>${esc(TD.B[d.b][1])}</b><span class="tdref">${esc(d.ref)}</span></div>
     <div class="tdttl"><h1>${esc(d.n)}</h1><p>${esc(d.q)}</p></div>
@@ -177,6 +195,7 @@ document.addEventListener('click', e => {
   if (q('[data-act="zoomhub"]')) return tdPick(TDM.sel, 0.62);
   if (!TDT) return;
   if ((b = q('[data-tab]'))) { TDT.tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => { x.setAttribute('aria-selected', x.dataset.tab === TDT.tab); x.setAttribute('aria-pressed', x.dataset.tab === TDT.tab); }); $('#tdBody').innerHTML = tdTab(TD.T[TDT.id], TDT.tab); return; }
+  if ((b = q('[data-tdref]'))) { TDT.ref = +b.dataset.tdref; $('#tdBody').innerHTML = tdTab(TD.T[TDT.id], TDT.tab); return; }
   if ((b = q('[data-tdstep]'))) { TDT.step = +b.dataset.tdstep; return tdTopic(TDT.id); }
   if ((b = q('[data-rk]'))) { const v = $('#tdKor'); if (v) TDT.rtext = v.value; TDT.rk = +b.dataset.rk; return tdTopic(TDT.id); }
   if (q('[data-act="next"]')) { TDT.r = Math.min(3, TDT.r + 1); return tdTopic(TDT.id); }
