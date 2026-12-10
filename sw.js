@@ -11,14 +11,14 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb62';
+const VER = 'jlb63';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v4';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb62', 'css/jlb.css?v=jlb62',
-  'js/core.js?v=jlb62', 'js/sync.js?v=jlb62', 'js/figures.js?v=jlb62', 'js/data.js?v=jlb62', 'js/engine.js?v=jlb62',
-  'js/calendar.js?v=jlb62', 'js/dalil_data.js?v=jlb62', 'js/journal.js?v=jlb62', 'js/ui.js?v=jlb62', 'js/player.js?v=jlb62',
-  'js/handwrap.js?v=jlb62', 'js/workouts.js?v=jlb62', 'js/jlb_core.js?v=jlb62', 'js/jlb_gerak.js?v=jlb62', 'js/boot.js?v=jlb62',
-  'js/jlb_adult.js?v=jlb62', 'js/jlb_buddy.js?v=jlb62', 'js/jlb_hafalan.js?v=jlb62', 'js/jlb_jimon.js?v=jlb62', 'js/jlb_jimonpus.js?v=jlb62', 'js/jlb_kids.js?v=jlb62', 'js/jlb_kisah.js?v=jlb62', 'js/jlb_kisah_nabi.js?v=jlb62', 'js/jlb_kisah_rasul.js?v=jlb62', 'js/jlb_kisahdata.js?v=jlb62', 'js/jlb_kotak.js?v=jlb62', 'js/jlb_learn.js?v=jlb62', 'js/jlb_main2.js?v=jlb62', 'js/jlb_rekap.js?v=jlb62', 'js/jlb_soal.js?v=jlb62', 'js/jlb_tadabbur.js?v=jlb62', 'js/jlb_tadabburdata.js?v=jlb62', 'js/jlb_teman.js?v=jlb62', 'js/jlb_tentang.js?v=jlb62',
+  'css/app.css?v=jlb63', 'css/jlb.css?v=jlb63',
+  'js/core.js?v=jlb63', 'js/sync.js?v=jlb63', 'js/figures.js?v=jlb63', 'js/data.js?v=jlb63', 'js/engine.js?v=jlb63',
+  'js/calendar.js?v=jlb63', 'js/dalil_data.js?v=jlb63', 'js/journal.js?v=jlb63', 'js/ui.js?v=jlb63', 'js/player.js?v=jlb63',
+  'js/handwrap.js?v=jlb63', 'js/workouts.js?v=jlb63', 'js/jlb_core.js?v=jlb63', 'js/jlb_gerak.js?v=jlb63', 'js/boot.js?v=jlb63',
+  'js/jlb_adult.js?v=jlb63', 'js/jlb_buddy.js?v=jlb63', 'js/jlb_hafalan.js?v=jlb63', 'js/jlb_jimon.js?v=jlb63', 'js/jlb_jimonpus.js?v=jlb63', 'js/jlb_kids.js?v=jlb63', 'js/jlb_kisah.js?v=jlb63', 'js/jlb_kisah_nabi.js?v=jlb63', 'js/jlb_kisah_rasul.js?v=jlb63', 'js/jlb_kisahdata.js?v=jlb63', 'js/jlb_kotak.js?v=jlb63', 'js/jlb_learn.js?v=jlb63', 'js/jlb_main2.js?v=jlb63', 'js/jlb_rekap.js?v=jlb63', 'js/jlb_soal.js?v=jlb63', 'js/jlb_tadabbur.js?v=jlb63', 'js/jlb_tadabburdata.js?v=jlb63', 'js/jlb_teman.js?v=jlb63', 'js/jlb_tentang.js?v=jlb63', 'js/jlb_doa.json?v=jlb63', 'js/jlb_ayat.json?v=jlb63', 'js/jlb_juz30.json?v=jlb63',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
@@ -48,6 +48,7 @@ self.addEventListener('fetch', e => {
   if (/\.(js|css|json|webmanifest)$/i.test(u.pathname)) {
     e.respondWith(caches.open(RUN).then(c => caches.match(r).then(hit => {
       const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit || caches.match(r));
+      if (hit) e.waitUntil(net.catch(() => {}));   // jlb63: the background refresh is allowed to finish
       return hit || net;
     })));
   }
