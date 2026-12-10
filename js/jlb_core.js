@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb54';
+const JLB_VER = 'jlb55';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -285,12 +285,17 @@ function jlazy(mods, view, fn) {
     .catch(() => { el.innerHTML = `<p class="note">${tt('Couldn’t load this part. Check the connection and try again.','Bagian ini belum bisa dimuat. Cek koneksi lalu coba lagi.')}</p>`; });
 }
 
+/* ---- Tadabbur Alam (jlb55): progress and personal notes stay on this device only, never synced ---- */
+const TD_N = 33, tdKey = () => 'jlbtd:' + (CUR || 'x');
+function tdLoad() { try { return JSON.parse(localStorage.getItem(tdKey()) || '{}') || {}; } catch (e) { return {}; } }
+function tdSave(o) { try { localStorage.setItem(tdKey(), JSON.stringify(o)); } catch (e) {} }
+const tdCount = () => { const o = tdLoad(); return Object.keys(o).filter(k => o[k] && o[k].ok).length; };
 /* ---- tabs and routes ---- */
 function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
   return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['belajar', tt('Learn','Belajar'), 'book'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
-const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', titik:'taman', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman' };
+const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', titik:'taman', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman', tadabbur:'belajar' };
 Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
@@ -312,6 +317,7 @@ Object.assign(RENDER, {
   surat:() => jlazy(['kids', 'teman'], 'surat', () => renderSurat()),
   jimon:() => jlazy(['kids', 'jimon'], 'jimon', () => renderJimonChat()),
   belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar()),
+  tadabbur:() => isKidP() ? (location.hash = '#taman') : jlazy(['tadabburdata', 'tadabbur'], 'tadabbur', () => renderTadabbur()),
   tentang:() => jlazy(['tentang'], 'tentang', () => renderTentang()),
   donasi:() => jlazy(['tentang'], 'donasi', () => renderDonasi())
 });

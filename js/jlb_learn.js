@@ -195,6 +195,11 @@ const hafDone = () => Object.keys(L2()).filter(k => /^h:\d+$/.test(k) && L2()[k]
 /* Tab Belajar untuk Dewasa (jlb18): tiga kartu, tanpa Jimon dan tanpa Roda Ilmu */
 const jdoor = (pic, old, h, pos = 'center') => `<img class="jdoor" src="${jimg('ikon/' + pic + '.webp')}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.className='jic';this.src='${jimg('ikon/' + old + '.webp')}'">`;
 const JDOOR = { cerita_anak: 'pintu_kisah', ilmu: 'pintu_jalur', roda: 'pintu_roda', tilawah: 'pintu_hafalan' };
+/* Kartu Tadabbur Alam (jlb55) di menu Belajar dewasa: gambar sendiri, progres dari perangkat ini */
+function tdCard() {
+  const n = tdCount(), pct = Math.round(n / TD_N * 100);
+  return `<a class="jcard" href="#tadabbur" style="text-decoration:none;color:inherit;gap:6px;overflow:hidden"><img class="jdoor" src="img/tadabbur/kartu-tadabbur.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><b>Tadabbur Alam</b><span class="jmut">Renungi ayat lewat alam. Hanya untuk dewasa.</span><div class="jbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="jmut">${n} dari ${TD_N} menyala</span></a>`;
+}
 function renderHubAdult() {
   LS = null;
   const A = L2(), P = pathItems(), done = P.filter(itemDone).length, kd = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
@@ -206,7 +211,8 @@ function renderHubAdult() {
     ${curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjutkan: ${esc(cur.n)}</a>` : ''}
     <div class="jgrid2">${card('Kisah', 'Rasulullah dan para nabi, jenjang 13 tahun ke atas.', '#belajar/kisah', nk + ' dari ' + nAll + ' selesai', Math.round(nk / nAll * 100), 'alt_kisah', 'cerita_anak')}
     ${card('Hafalan Juz 30', '37 surat, mulai dari An-Nas.', '#belajar/hafalan', hafDone() + ' dari 37 surat hafal', Math.round(hafDone() / 37 * 100), 'pintu_hafalan', 'tilawah')}
-    ${card('Jalur pelajaran', 'Langkah belajar bertahap.', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100), 'alt_jalur', 'ilmu')}</div></div>`;
+    ${card('Jalur pelajaran', 'Langkah belajar bertahap.', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100), 'alt_jalur', 'ilmu')}
+    ${tdCard()}</div></div>`;
 }
 function renderHub() {
   LS = null;

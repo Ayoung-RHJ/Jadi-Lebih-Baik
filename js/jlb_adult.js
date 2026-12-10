@@ -121,8 +121,6 @@ function renderTaman() {
   <section class="jcard" aria-label="Amal hari ini"><div class="jrow sp"><h2>Amal hari ini</h2><a href="#amal" class="jmut">Semua</a></div>
     ${(() => { const sn = slotNow(now), i0 = SLOT_I[sn], rot = hb.slice().sort((a, b) => ((SLOT_I[HABITS[a].t] - i0 + 7) % 7) - ((SLOT_I[HABITS[b].t] - i0 + 7) % 7)).slice(0, 5);
       return `<span class="jmut">Sekarang: <b>${SLOTS[i0][1]}</b></span>` + rot.map(h => habBtn(h, d, HABITS[h].t === sn)).join(''); })()}</section>
-  <section class="jcard jsoon" aria-label="Tadabbur Alam"><div class="jrow" style="gap:12px;flex-wrap:nowrap">${jicon('tadabbur', '', 'tilawah')}<span><span class="jpill">Segera hadir</span><h2 style="margin-top:6px">Tadabbur Alam</h2></span></div>
-    <span class="jmut">Merenungi ayat-ayat tentang langit, bumi, dan waktu, dengan lembar fakta dan 1 Ayat Sehari. Materinya sedang disiapkan dan diperiksa ustadz.</span></section>
   <section class="jsplit" style="display:grid;gap:16px">
     ${p40 && !p40.done ? `<a class="jcard" href="#p40" style="text-decoration:none;color:inherit"><span class="jmut">Pohon Iman</span><h2>Hari ${p40Day(p40)} dari 40</h2><span class="jmut">Siram hari ini</span></a>` : ''}
     ${fri ? `<a class="jcard" href="#keluarga" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><img src="${jimg('anak/chest.webp')}" alt="" width="64" height="64"><span><h2>Rekap Keluarga Jumat</h2><span class="jmut">Ketuk untuk membuka</span></span></a>` : ''}
@@ -140,6 +138,12 @@ function bekalHadith(now) {
   return pool[(h + BK.n) % pool.length];
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-bkmore]')) { BK.n++; renderTaman(); } });
+/* Tadabbur Alam (jlb55): blok di bawah Catatan cepat; hitungan dari perangkat ini (tdCount di jlb_core.js) */
+function tdBeranda() {
+  const n = tdCount(), pct = Math.round(n / TD_N * 100);
+  return `<a class="tdb" href="#tadabbur" aria-label="Tadabbur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><svg class="tdb-i" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9FB3E8" stroke-width="1.6" fill="none"><path d="M24 24 10 12M24 24 38 10M24 24 40 34M24 24 14 40"/></g><g fill="#F2B705"><circle cx="24" cy="24" r="5"/></g><g fill="#7C9CFF"><circle cx="10" cy="12" r="3.2"/><circle cx="38" cy="10" r="3.2"/><circle cx="40" cy="34" r="3.2"/><circle cx="14" cy="40" r="3.2"/></g></svg>
+    <span class="tdb-t"><b>Tadabbur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
+}
 function berandaTop(d, now, hb) {
   const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
   const hd = bekalHadith(now), amal = H ? `<a class="bk-a" href="#amal">Catat amal: ${esc(H.n)} ›</a>` : `<span class="jmut">Semua amal hari ini sudah tercatat. Alhamdulillah.</span>`;
@@ -150,7 +154,7 @@ function berandaTop(d, now, hb) {
   return bekal + titikCard(d) + `<nav class="pnrow" aria-label="Pintasan cepat">${pin('pn_catatan', 'Catatan', '#catatan', last && last.d === tk0 ? 'BARU' : '')}${pin('pn_kotak', 'Kotak Ilmu', '#kotak')}${pin('pn_amal', 'Amal', '#amal')}${pin('pn_peti', 'Peti', '#peti')}</nav>
   <section class="jcard" aria-label="Catatan cepat"><div class="jrow sp"><h2>Catatan cepat</h2><a href="#catatan" class="jmut">Semua</a></div>
     <div class="jrow" style="gap:8px;flex-wrap:nowrap"><input id="catIn" class="inp" style="flex:1;min-height:48px" maxlength="400" placeholder="Tulis sesuatu" aria-label="Catatan cepat"><button class="jb" data-catadd style="min-height:48px">Simpan</button><a class="nz-b" href="#mujahadah" aria-label="Catatan terkunci dengan PIN" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${I('lock')}</a></div>
-    <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>`;
+    <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>` + tdBeranda();
 }
 function berandaSlider() {
   const it = [['pintu_kisah', 'Kisah', 'Nabi dan Rasul', '#belajar/kn'], ['pintu_jalur', 'Jalur Belajar', 'Langkah demi langkah', '#belajar/jalur'], ['pintu_hafalan', 'Hafalan', 'Juz 30', '#belajar/hafalan']];
