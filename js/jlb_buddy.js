@@ -348,18 +348,19 @@ document.addEventListener('click', e => {
 });
 
 /* ---------------- Kamar: malam, hadiah, tata kamar ---------------- */
-const JTOY = [['tikus', 'Tikus mainan', 10], ['tongkat_bulu', 'Tongkat bulu', 25], ['lonceng', 'Lonceng', 45], ['bantal_ikan', 'Bantal ikan', 70]];
+const JTOY = [['tikus', 'Tikus mainan', 10], ['lampu_bulan', 'Lampu bulan', 15], ['tongkat_bulu', 'Tongkat bulu', 25], ['rak_buku', 'Rak buku', 35], ['lonceng', 'Lonceng', 45], ['lentera', 'Lentera', 55], ['bantal_ikan', 'Bantal ikan', 70]];
 const JFURN = [['karpet', 'Karpet bulat'], ['tanaman', 'Tanaman'], ['lampu_bulan', 'Lampu bulan'], ['rak_buku', 'Rak buku'], ['kasur', 'Kasur kucing'], ['bingkai', 'Bingkai hati'], ['sajadah', 'Sajadah kecil'], ['quran_kecil', 'Buku hias kecil'], ['lentera', 'Lentera']];
 /* default place in the room: centre x, centre y (% of the room) and width (%) */
 const JPOS = { karpet:[50, 88, 46], tanaman:[90, 52, 15], lampu_bulan:[11, 50, 12], rak_buku:[85, 34, 17], kasur:[22, 84, 28], bingkai:[30, 24, 12],
   sajadah:[72, 95, 20], quran_kecil:[30, 64, 11], lentera:[84, 53, 8],
   tikus:[72, 90, 12], tongkat_bulu:[63, 80, 10], lonceng:[44, 30, 8], bantal_ikan:[30, 92, 18] };
 const JNAME = Object.fromEntries(JTOY.map(x => [x[0], x[1]]).concat(JFURN));
+const JTOYK = JTOY.map(x => x[0]);
 const misTotal = () => { const D = jget('day', {}) || {}; return Object.values(D).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0); };
 const misWeek = () => { const D = jget('day', {}) || {}, wk = weekKey(); return Object.keys(D).filter(k => weekKey(kOf(k)) === wk).reduce((a, k) => a + Object.keys(D[k].m || {}).filter(m => D[k].m[m]).length, 0); };
 const jGift = () => Object.assign({ toys:{}, furn:{} }, (jget('jimon', {}) || {}).gift || {});
 const jRoom = () => (jget('jimon', {}) || {}).room || {};
-function jOwned() { const G = jGift(); return Object.keys(G.toys).concat(Object.keys(G.furn)); }
+function jOwned() { const G = jGift(); return [...new Set(Object.keys(G.toys).concat(Object.keys(G.furn)))]; }
 let JEDIT = false;
 /* decorations inside the room scene (called from jimonRoomHTML) */
 function jroomDecor() {
@@ -369,16 +370,24 @@ function jroomDecor() {
 }
 function jroomNight() { return jbNight(); }
 /* cards under the room (called from renderKamar) */
+/* rak buku prestasi: satu buku per lencana; warna mengikuti medali */
+function jbShelf() {
+  if (!jOwned().includes('rak_buku') || typeof badgesGot !== 'function' || typeof BADGES_K === 'undefined') return '';
+  const got = badgesGot(), col = { emas: '#E9B53D', perak: '#AEB9CC', perunggu: '#C98A52' };
+  const bk = BADGES_K.map(([k, n, m], i) => { const g = got.has(k), h = 54 + (i * 7) % 16;
+    return `<span class="jbk ${g ? 'on' : ''}" title="${esc(n)}" style="height:${h}px;${g ? 'background:' + col[m] : ''}"></span>`; }).join('');
+  return `<div class="jbshelf" role="img" aria-label="Rak buku Jimon: ${got.size} buku dari ${BADGES_K.length} lencana"><div class="jbrow">${bk}</div><i></i></div><span class="jmut">Rak buku Jimon: ${got.size} dari ${BADGES_K.length} buku. Setiap lencana yang kamu raih menjadi satu buku.</span>`;
+}
 function jbKamarExtra() {
   const J = jget('jimon', {}) || {}, G = jGift(), night = jbNight(), tidur = jTidur(J), dirt = jimonDirt(), tot = misTotal(), wk = weekKey(), wm = misWeek();
-  const nextFurn = JFURN.find(([k]) => !G.furn[k]), gotWeek = Object.values(G.furn).includes(wk), canGift = nextFurn && !gotWeek && wm >= 7;
+  const nextFurn = JFURN.find(([k]) => !G.furn[k] && !G.toys[k]), gotWeek = Object.values(G.furn).includes(wk), canGift = nextFurn && !gotWeek && wm >= 7;
   const owned = jOwned();
   return `${night && !tidur && !dirt ? `<button class="jcard jbnight" data-jbnight><img src="${JBP('piyama_duduk')}" alt="" width="70" height="82"><span><b>Ajak Jimon tidur</b><br><span class="jmut">Pakai piyama, berdoa, lalu tidur</span></span></button>` : ''}
   ${canGift ? `<button class="jcard jbgiftj" data-jbgiftj><img class="jwig" src="${JBP('beri_kado')}" alt="" width="64" height="88"><span><b>Jimon punya kado untukmu!</b><br><span class="jmut">Terima kasih sudah rajin pekan ini</span></span></button>` : ''}
   <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Hadiah untuk Jimon</h2><span class="jpill">${tot} misi</span></div>
-    <div class="jbtoys">${JTOY.map(([k, n, need]) => { const got = G.toys[k], open = tot >= need;
+    <div class="jbtoys">${JTOY.map(([k, n, need]) => { const got = G.toys[k] || G.furn[k], open = tot >= need;
       return `<div class="${got ? 'got' : open ? 'open' : 'lock'}"><img src="${JBB(k)}" alt="" loading="lazy"><b>${n}</b>${got ? '<small>Sudah diberikan</small>' : open ? jbtn('Berikan', 'data-jbtoy="' + k + '"', 'green') : `<small>${need - tot} misi lagi</small>`}</div>`; }).join('')}</div>
-    <span class="jmut">Hadiah terbuka dari jumlah misi yang selesai. Jimon membalas dengan perabot kamar setiap pekan kamu menyelesaikan 7 misi.</span></section>
+    <span class="jmut">Hadiah terbuka dari jumlah misi yang selesai. Jimon membalas dengan perabot kamar setiap pekan kamu menyelesaikan 7 misi.</span>${jbShelf()}</section>
   ${owned.length ? `<section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Tata kamar Jimon</h2>${jbtn(JEDIT ? 'Selesai menata' : 'Tata kamar', 'data-jbedit', JEDIT ? 'green' : 'ghost')}</div>
     ${JEDIT ? `<span class="jmut">Geser barang di kamar dengan jari. Ketuk nama barang untuk menyimpan atau mengeluarkannya.</span><div class="jtick">${owned.map(k => `<button class="jchip" data-jbshow="${k}" aria-pressed="${(jRoom()[k] || {}).on !== false}">${esc(JNAME[k])}</button>`).join('')}${jbtn('Kembalikan posisi', 'data-jbreset', 'ghost')}</div>`
       : `<span class="jmut">${owned.length} barang di kamar. Ketuk Tata kamar untuk memindahkannya.</span>`}</section>` : ''}`;

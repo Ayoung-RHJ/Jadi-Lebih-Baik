@@ -47,8 +47,13 @@ const BADGES_K = [
   ['subuh7', 'Subuh 7 hari', 'emas', 'sholat'], ['lengkap7', 'Sholat lengkap 7 hari', 'emas', 'sunnah'], ['doabangun', 'Doa bangun 14 kali', 'perak', 'doa_bangun'],
   ['pembantu', 'Pembantu hebat', 'perunggu', 'bantu_rumah'], ['iqro', 'Iqro 10 hari', 'perak', 'baca'], ['fatihah', 'Hafal Al-Fatihah', 'perak', 'tilawah'],
   ['puasa', 'Puasa pertama', 'emas', 'puasa'], ['roda', 'Roda Ilmu 10x', 'perunggu', 'roda'], ['unit', 'Unit pertama', 'perunggu', 'ilmu'],
-  ['ninja', 'Ninja 10 sesi', 'perunggu', 'ninja'], ['bersih', 'Jimon bersih 30 hari', 'perak', 'wudhu'], ['ramadan', 'Ramadan penuh', 'emas', 'puasa']
+  ['ninja', 'Ninja 10 sesi', 'perunggu', 'ninja'], ['bersih', 'Jimon bersih 30 hari', 'perak', 'wudhu'], ['ramadan', 'Ramadan penuh', 'emas', 'puasa'],
+  ['subuh14', 'Subuh 14 hari', 'perak', 'sholat'], ['subuh30', 'Subuh 30 hari', 'emas', 'sholat'], ['lengkap30', 'Sholat lengkap 30 hari', 'emas', 'sunnah'],
+  ['misi50', '50 misi selesai', 'perak', 'rapikan'], ['misi100', '100 misi selesai', 'emas', 'rapikan'], ['kisah5', '5 kisah akhlak', 'perak', 'cerita_anak'],
+  ['kisah10', '10 kisah akhlak', 'emas', 'cerita_anak'], ['doa30', 'Doa bangun 30 kali', 'emas', 'doa_bangun'], ['iqro30', 'Iqro 30 hari', 'emas', 'baca'],
+  ['level5', 'Level 5', 'perak', 'belajar'], ['level10', 'Level 10', 'emas', 'belajar'], ['ninja30', 'Ninja 30 sesi', 'perak', 'ninja']
 ];
+const kaDone = id => { const A = pget(id, 'jlb:learn2', {}) || {}; return Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length; };
 function badgesGot(id) {
   id = id || CUR; const days = pget(id, 'jlb:day', {}), O = ortu(id), learn = pget(id, 'jlb:learn', {}), roda = pget(id, 'jlb:roda', {}), log = pget(id, 'log', []);
   const run = test => { let best = 0, cur = 0; for (let i = 120; i >= 0; i--) { const d = days[dkey(jAdd(new Date(), -i))]; if (d && test(d)) { cur++; best = Math.max(best, cur); } else cur = 0; } return best; };
@@ -59,7 +64,12 @@ function badgesGot(id) {
     run(d => d.s && d.s.subuh && d.s.subuh.f) >= 7 && 'subuh7', run(d => PR.every(p => d.s && d.s[p] && d.s[p].f)) >= 7 && 'lengkap7',
     cnt('doa_bangun') >= 14 && 'doabangun', cnt('bantu') >= 20 && 'pembantu', cnt('baca') >= 10 && 'iqro', O.marks.fatihah && 'fatihah',
     (O.marks.puasa || puasa) && 'puasa', Object.values(roda).filter(x => x && x.ok).length >= 10 && 'roda', (Object.keys(learn).some(k => /-6$/.test(k) && learn[k].done) || Object.keys(pget(id, 'jlb:learn2', {}) || {}).some(k => k.startsWith('e:') && pget(id, 'jlb:learn2', {})[k].mum)) && 'unit',
-    log.length >= 10 && 'ninja', run(lit) >= 30 && 'bersih', O.marks.ramadan && 'ramadan'
+    log.length >= 10 && 'ninja', run(lit) >= 30 && 'bersih', O.marks.ramadan && 'ramadan',
+    run(d => d.s && d.s.subuh && d.s.subuh.f) >= 14 && 'subuh14', run(d => d.s && d.s.subuh && d.s.subuh.f) >= 30 && 'subuh30', run(d => PR.every(p => d.s && d.s[p] && d.s[p].f)) >= 30 && 'lengkap30',
+    Object.values(days).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0) >= 50 && 'misi50',
+    Object.values(days).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0) >= 100 && 'misi100',
+    kaDone(id) >= 5 && 'kisah5', kaDone(id) >= 10 && 'kisah10', cnt('doa_bangun') >= 30 && 'doa30', cnt('baca') >= 30 && 'iqro30',
+    levelOf(xpTotal(id)).l >= 5 && 'level5', levelOf(xpTotal(id)).l >= 10 && 'level10', log.length >= 30 && 'ninja30'
   ].filter(Boolean));
 }
 const JWORD = { 0:'', 1:'Kemarin kita tidak bertemu, aku jadi berdebu.', 2:'Aku kangen kamu… bulu-buluku jadi kusam.' };
@@ -148,7 +158,7 @@ function renderKamar(fed) {
     <span class="jmut">Pilih bagian, lalu pilih hiasannya. Tiap bagian bisa dipakai bersamaan.</span>${accTabs}${acc}
     <span class="jmut">Hiasan yang dipakai ikut terlihat di Beranda dan saat ngobrol dengan Jimon.</span></section>
   <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Rak lencanaku</h2><span class="jmut">${got.size} dari ${BADGES_K.length}</span></div>
-    <div class="jgrid4">${BADGES_K.map(([k, n, m, ic]) => { const g = got.has(k); return `<div style="text-align:center;opacity:${g ? 1 : .4};filter:${g ? 'none' : 'grayscale(1)'}"><span style="position:relative;display:inline-block;width:56px;height:70px"><img src="${jimg('anak/medali_' + m + '.webp')}" alt="" width="56" height="70" loading="lazy"><img src="${jimg('ikon/' + ic + '.webp')}" alt="" style="position:absolute;left:13px;top:11px;width:30px;height:30px;border-radius:50%" loading="lazy"></span><small style="display:block;font-size:.7rem;line-height:1.2">${n}</small></div>`; }).join('')}</div></section>
+    <div class="jgrid6">${BADGES_K.map(([k, n, m, ic]) => { const g = got.has(k); return `<div style="text-align:center;opacity:${g ? 1 : .4};filter:${g ? 'none' : 'grayscale(1)'}"><span style="position:relative;display:inline-block;width:44px;height:55px"><img src="${jimg('anak/medali_' + m + '.webp')}" alt="" width="44" height="55" loading="lazy"><img src="${jimg('ikon/' + ic + '.webp')}" alt="" style="position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%" loading="lazy"></span><small style="display:block;font-size:.62rem;line-height:1.15">${n}</small></div>`; }).join('')}</div></section>
   <a class="jcard" href="#tentang" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><b>Tentang dan kontak</b><span class="jmut">Tentang JLB dan donasi dakwah</span></a>
   ${ageKid() ? '<a href="#ortu" class="jmut" style="text-align:center;padding:12px">Untuk Ayah dan Ibu (PIN)</a>' : modeCard()}
   </div>${KPOP !== null ? `<div class="jsheet" data-kpop><div role="dialog" aria-modal="true" style="align-items:center;text-align:center"><span class="jmut" style="font-weight:800;letter-spacing:.06em">NAIK LEVEL!</span><h1>Level ${L.l}</h1>
