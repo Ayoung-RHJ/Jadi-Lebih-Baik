@@ -841,3 +841,34 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tdch{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #3A4F8F;background:#1B2A55;color:#fff;font:800 .88rem var(--jfont);cursor:pointer}
 .tdch[aria-selected="true"]{background:#F2B705;border-color:#F2B705;color:#0B1530}
 .tdrf2{color:#F2B705}
+/* jlb59: ngobrol langsung di Kamar Jimon */
+.jk-chat{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}
+.jk-me{align-self:flex-end;max-width:80%;background:#2450D6;color:#fff;border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
+.jk-chat .jtick{display:flex;flex-wrap:wrap;gap:6px}
+.jk-full{align-self:flex-end;font-weight:700;font-size:.82rem;min-height:44px;display:flex;align-items:center;color:var(--ja,#2450D6)}
+/* jlb60: obrolan penuh gaya WA + ngobrol mini di Kamar */
+.jwa{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:420px;background:var(--jkid,#EAF3FF);margin:0 -20px;font-family:var(--jfont);color:var(--jink)}
+.jwa-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#2450D6;color:#fff;min-height:60px}
+.jwa-h .jback{color:#fff}
+.jwa-av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#FFF1DC;position:relative;flex:none;display:block}
+.jwa-av>*{position:absolute;left:50%;top:4%;transform:translateX(-50%)}
+.jwa-n{display:flex;flex-direction:column;line-height:1.2}.jwa-n b{font-size:1.05rem}.jwa-n small{opacity:.9;font-size:.78rem}
+.jwa-h .jsnd{color:#fff}
+.jwa-l{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.jwa-day{align-self:center;background:var(--jcard,#fff);border-radius:10px;padding:3px 12px;font-size:.75rem;font-weight:700;color:var(--jmut,#55607A)}
+.jwa-m{align-self:flex-start;max-width:82%;background:var(--jcard,#fff);color:var(--jink);border-radius:16px 16px 16px 4px;padding:8px 12px 6px;font-size:.98rem;line-height:1.4;box-shadow:0 1px 3px rgba(15,29,61,.10);overflow-wrap:anywhere}
+.jwa-m.me{align-self:flex-end;background:#2450D6;color:#fff;border-radius:16px 16px 4px 16px}
+.jwa-t{display:block;text-align:right;font-size:.68rem;opacity:.65;margin-top:2px}
+.jwa-ty{color:var(--jmut,#55607A);font-style:italic}
+.jwa-f{background:var(--jcard,#F4F8FF);border-top:1.5px solid rgba(36,80,214,.18);padding:6px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.jwa-c{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.jwa-c button{flex:none;min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid #B9C8EA;background:var(--jcard,#fff);color:var(--jink);font:700 .8rem var(--jfont);cursor:pointer}
+.jwa-i{display:flex;gap:8px;align-items:center}.jwa-i .inp{flex:1;min-height:48px;border-radius:24px;padding:0 16px}
+.jwa-s{width:48px;height:48px;border-radius:50%;border:0;background:#2450D6;color:#fff;font-size:1.2rem;font-weight:800;box-shadow:0 3px 0 #16337F;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@media (min-width:700px){.jwa{max-width:480px;margin:0 auto;border-radius:18px;overflow:hidden}}
+.jk-chat .jk-chips{flex-wrap:nowrap;gap:6px}
+.jk-chat .jk-chips button{min-height:44px;flex:1 1 auto;padding:0 10px;font-size:.78rem}
+.jk-more{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:#2450D6;color:#fff;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 3px 0 #16337F}
+.jwa-h .jback,.jwa-h .jsnd{background:rgba(255,255,255,.2);border:0;color:#fff;box-shadow:none}
+.jwa-h .jback svg,.jwa-h .jsnd svg{stroke:#fff;color:#fff}
+.jwa-s{color:#fff}
