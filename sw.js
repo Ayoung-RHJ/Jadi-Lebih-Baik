@@ -11,14 +11,14 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb66';
+const VER = 'jlb67';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v5';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb66', 'css/jlb.css?v=jlb66',
-  'js/core.js?v=jlb66', 'js/sync.js?v=jlb66', 'js/figures.js?v=jlb66', 'js/data.js?v=jlb66', 'js/engine.js?v=jlb66',
-  'js/calendar.js?v=jlb66', 'js/dalil_data.js?v=jlb66', 'js/journal.js?v=jlb66', 'js/ui.js?v=jlb66', 'js/player.js?v=jlb66',
-  'js/handwrap.js?v=jlb66', 'js/workouts.js?v=jlb66', 'js/jlb_core.js?v=jlb66', 'js/jlb_gerak.js?v=jlb66', 'js/boot.js?v=jlb66',
-  'js/jlb_adult.js?v=jlb66', 'js/jlb_buddy.js?v=jlb66', 'js/jlb_hafalan.js?v=jlb66', 'js/jlb_jimon.js?v=jlb66', 'js/jlb_jimonpus.js?v=jlb66', 'js/jlb_kids.js?v=jlb66', 'js/jlb_kisah.js?v=jlb66', 'js/jlb_kisah_nabi.js?v=jlb66', 'js/jlb_kisah_rasul.js?v=jlb66', 'js/jlb_kisahdata.js?v=jlb66', 'js/jlb_kotak.js?v=jlb66', 'js/jlb_learn.js?v=jlb66', 'js/jlb_main2.js?v=jlb66', 'js/jlb_rekap.js?v=jlb66', 'js/jlb_soal.js?v=jlb66', 'js/jlb_tadabbur.js?v=jlb66', 'js/jlb_tadabburdata.js?v=jlb66', 'js/jlb_teman.js?v=jlb66', 'js/jlb_tentang.js?v=jlb66', 'js/jlb_doa.json?v=jlb66', 'js/jlb_ayat.json?v=jlb66', 'js/jlb_juz30.json?v=jlb66',
+  'css/app.css?v=jlb67', 'css/jlb.css?v=jlb67',
+  'js/core.js?v=jlb67', 'js/sync.js?v=jlb67', 'js/figures.js?v=jlb67', 'js/data.js?v=jlb67', 'js/engine.js?v=jlb67',
+  'js/calendar.js?v=jlb67', 'js/dalil_data.js?v=jlb67', 'js/journal.js?v=jlb67', 'js/ui.js?v=jlb67', 'js/player.js?v=jlb67',
+  'js/handwrap.js?v=jlb67', 'js/workouts.js?v=jlb67', 'js/jlb_core.js?v=jlb67', 'js/jlb_gerak.js?v=jlb67', 'js/boot.js?v=jlb67',
+  'js/jlb_adult.js?v=jlb67', 'js/jlb_buddy.js?v=jlb67', 'js/jlb_hafalan.js?v=jlb67', 'js/jlb_jimon.js?v=jlb67', 'js/jlb_jimonpus.js?v=jlb67', 'js/jlb_kids.js?v=jlb67', 'js/jlb_kisah.js?v=jlb67', 'js/jlb_kisah_nabi.js?v=jlb67', 'js/jlb_kisah_rasul.js?v=jlb67', 'js/jlb_kisahdata.js?v=jlb67', 'js/jlb_kotak.js?v=jlb67', 'js/jlb_learn.js?v=jlb67', 'js/jlb_main2.js?v=jlb67', 'js/jlb_rekap.js?v=jlb67', 'js/jlb_soal.js?v=jlb67', 'js/jlb_tadabbur.js?v=jlb67', 'js/jlb_tadabburdata.js?v=jlb67', 'js/jlb_teman.js?v=jlb67', 'js/jlb_tentang.js?v=jlb67', 'js/jlb_doa.json?v=jlb67', 'js/jlb_ayat.json?v=jlb67', 'js/jlb_juz30.json?v=jlb67',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
