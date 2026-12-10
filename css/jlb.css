@@ -832,3 +832,12 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tdsec.dark .jlisten{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}.tdsec.dark .jlisten[aria-pressed="true"]{border-color:#F2B705;color:#F2B705}
 .tdsec.dark .jqari,.tdco .jqari{font-size:.7rem;color:#C8D3F2;font-weight:600}
 .tdlis{flex-wrap:wrap}
+/* jlb58: mode gelap pada halaman topik (teks terjemah ayat pendamping tidak terbaca di jlb55-57) */
+.tdsec .tdtj{color:var(--jink)}
+:root[data-theme="dark"] .tdsec:not(.dark) .tdh3,:root[data-theme="dark"] .tdsec:not(.dark) .tdsi b,:root[data-theme="dark"] .tdsec:not(.dark) .tdlnk{color:#8FB0FF}:root[data-theme="dark"] .tdsec:not(.dark) .tdh3.g{color:#5FCB8A}:root[data-theme="dark"] .tdsec:not(.dark) .tdlis>span{color:#FFE08A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tdsec:not(.dark) .tdh3,:root:not([data-theme="light"]) .tdsec:not(.dark) .tdsi b,:root:not([data-theme="light"]) .tdsec:not(.dark) .tdlnk{color:#8FB0FF}:root:not([data-theme="light"]) .tdsec:not(.dark) .tdh3.g{color:#5FCB8A}:root:not([data-theme="light"]) .tdsec:not(.dark) .tdlis>span{color:#FFE08A}}
+/* jlb58: chip per rujukan (topik multi-ayat) */
+.tdh3.gold{color:#F2B705}.tdchips{display:flex;flex-wrap:wrap;gap:8px}
+.tdch{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #3A4F8F;background:#1B2A55;color:#fff;font:800 .88rem var(--jfont);cursor:pointer}
+.tdch[aria-selected="true"]{background:#F2B705;border-color:#F2B705;color:#0B1530}
+.tdrf2{color:#F2B705}
