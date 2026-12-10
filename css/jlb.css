@@ -915,3 +915,13 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jgrid3>.jcard{padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;min-height:76px;border-radius:16px}
 .jgrid3>.jcard b{font-size:.68rem;line-height:1.1;overflow-wrap:anywhere}.jgrid3>.jcard .jmut{display:none}
 .jgrid3>.jcard .jic,.jgrid3>.jcard img{width:40px;height:40px}
+/* jlb70: hadiah Jimon 7 buah, rak buku prestasi */
+.jbtoys{grid-template-columns:repeat(4,minmax(0,1fr))}
+.jbtoys small{font-size:.68rem;line-height:1.15}
+.jbshelf{margin:6px 0 2px;padding:8px 8px 0;border-radius:14px;background:var(--jsoft)}
+.jbrow{display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:72px}
+.jbk{flex:0 1 20px;min-width:12px;border-radius:3px 3px 1px 1px;background:rgba(150,160,185,.25);border:1.5px solid rgba(150,160,185,.45);box-sizing:border-box}
+.jbk.on{border-color:rgba(0,0,0,.25);box-shadow:inset -3px 0 0 rgba(0,0,0,.12)}
+.jbshelf>i{display:block;height:8px;margin:0 -8px;border-radius:0 0 14px 14px;background:linear-gradient(#C9976A,#A8774C)}
+.jgrid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px}
+@media (max-width:360px){.jgrid6{grid-template-columns:repeat(4,minmax(0,1fr))}}
