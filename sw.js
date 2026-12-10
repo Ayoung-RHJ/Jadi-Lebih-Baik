@@ -11,13 +11,14 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb61';
+const VER = 'jlb62';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v4';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb61', 'css/jlb.css?v=jlb61',
-  'js/core.js?v=jlb61', 'js/sync.js?v=jlb61', 'js/figures.js?v=jlb61', 'js/data.js?v=jlb61', 'js/engine.js?v=jlb61',
-  'js/calendar.js?v=jlb61', 'js/dalil_data.js?v=jlb61', 'js/journal.js?v=jlb61', 'js/ui.js?v=jlb61', 'js/player.js?v=jlb61',
-  'js/handwrap.js?v=jlb61', 'js/workouts.js?v=jlb61', 'js/jlb_core.js?v=jlb61', 'js/jlb_gerak.js?v=jlb61', 'js/boot.js?v=jlb61',
+  'css/app.css?v=jlb62', 'css/jlb.css?v=jlb62',
+  'js/core.js?v=jlb62', 'js/sync.js?v=jlb62', 'js/figures.js?v=jlb62', 'js/data.js?v=jlb62', 'js/engine.js?v=jlb62',
+  'js/calendar.js?v=jlb62', 'js/dalil_data.js?v=jlb62', 'js/journal.js?v=jlb62', 'js/ui.js?v=jlb62', 'js/player.js?v=jlb62',
+  'js/handwrap.js?v=jlb62', 'js/workouts.js?v=jlb62', 'js/jlb_core.js?v=jlb62', 'js/jlb_gerak.js?v=jlb62', 'js/boot.js?v=jlb62',
+  'js/jlb_adult.js?v=jlb62', 'js/jlb_buddy.js?v=jlb62', 'js/jlb_hafalan.js?v=jlb62', 'js/jlb_jimon.js?v=jlb62', 'js/jlb_jimonpus.js?v=jlb62', 'js/jlb_kids.js?v=jlb62', 'js/jlb_kisah.js?v=jlb62', 'js/jlb_kisah_nabi.js?v=jlb62', 'js/jlb_kisah_rasul.js?v=jlb62', 'js/jlb_kisahdata.js?v=jlb62', 'js/jlb_kotak.js?v=jlb62', 'js/jlb_learn.js?v=jlb62', 'js/jlb_main2.js?v=jlb62', 'js/jlb_rekap.js?v=jlb62', 'js/jlb_soal.js?v=jlb62', 'js/jlb_tadabbur.js?v=jlb62', 'js/jlb_tadabburdata.js?v=jlb62', 'js/jlb_teman.js?v=jlb62', 'js/jlb_tentang.js?v=jlb62',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
