@@ -125,16 +125,18 @@ function renderMisi() {
 
 /* ---------------- Kamar Jimon (Saya anak) ---------------- */
 let OWNT = 'sore';
-let KPET = 0, KBATH = false, KPOP = null, KVOICE = '';
+let KACC = 0, KPET = 0, KBATH = false, KPOP = null, KVOICE = '';
 function renderKamar(fed) {
   if (!jget('jimon', {}).since) jset('jimon', Object.assign({}, jget('jimon', {}), { since:todayK() }));
   const J = jget('jimon', {}), dirt = KBATH ? 0 : jimonDirt(), xp = xpTotal(), L = levelOf(xp), got = badgesGot(), d = dayOf(todayK()), missDone = Object.keys(d.m || {}).length > 0;
   const wear = jWear(J.wear), tidur = jTidur(J), worn = Object.keys(wear).length;
   if (dirt && !KBATH && KVOICE !== 'debu' + todayK()) { KVOICE = 'debu' + todayK(); jvoice('j_debu'); }
   const canBath = !KBATH && !tidur && (dirt ? missDone : J.bath !== todayK());
-  const acc = JSLOTS.map(([sl, sn]) => { const ks = Object.keys(JACC).filter(k => JACC[k].slot === sl);
-    return `<div class="jaccg"><b>${sn}${ks.length > 1 ? ' <small>pilih satu</small>' : ''}</b><div class="jacc">${ks.map(k => { const A = JACC[k], lock = L.l < A.lv, on = wear[sl] === k;
-      return `<button data-kwear="${k}" aria-pressed="${on}" ${lock ? 'disabled' : ''}><img src="${jimg('jimon/hiasan/a_' + k + '.webp')}" alt="" loading="lazy">${A.n}<small>${on ? 'dipakai' : lock ? 'Level ' + A.lv : 'terbuka'}</small></button>`; }).join('')}</div></div>`; }).join('');
+  if (!JSLOTS[KACC]) KACC = 0;
+  const accTabs = `<div class="jsub jacct" role="tablist" aria-label="Bagian hiasan">${JSLOTS.map(([sl, sn], i) => `<button role="tab" class="jchip" data-kacctab="${i}" aria-selected="${i === KACC}" aria-pressed="${i === KACC}">${sn}${wear[sl] ? ' ●' : ''}</button>`).join('')}</div>`;
+  const acc = (() => { const [sl, sn] = JSLOTS[KACC], ks = Object.keys(JACC).filter(k => JACC[k].slot === sl);
+    return `<div class="jaccg">${ks.length > 1 ? '<small>Pilih satu</small>' : ''}<div class="jacc">${ks.map(k => { const A = JACC[k], lock = L.l < A.lv, on = wear[sl] === k;
+      return `<button data-kwear="${k}" aria-pressed="${on}" ${lock ? 'disabled' : ''}><img src="${jimg('jimon/hiasan/a_' + k + '.webp')}" alt="" loading="lazy">${A.n}<small>${on ? 'dipakai' : lock ? 'Level ' + A.lv : 'terbuka'}</small></button>`; }).join('')}</div></div>`; })();
   $('#v-saya').innerHTML = `<div class="jw jkidw">
   ${jimonRoomHTML({ bath:KBATH, dirt, pet:KPET, lv:L.l, canBath, missDone, fed })}
   ${typeof jbKamarExtra === 'function' ? jbKamarExtra() : ''}
@@ -143,7 +145,7 @@ function renderKamar(fed) {
   <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Level ${L.l}</h2><span class="jpill">${xp} XP</span></div><div class="jbar"><i style="width:${L.pct}%"></i></div>
     <span class="jmut">${L.next ? (L.next - xp) + ' XP lagi ke Level ' + (L.l + 1) : 'Level tertinggi. MasyaAllah!'}</span><span class="jmut" style="font-size:.78rem">Level dihitung dari semua XP yang pernah didapat. Menukar waktu main tidak menurunkan level.</span></section>
   <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Hiasan Jimon</h2><span class="jrow" style="gap:6px">${worn ? '<button class="jchip" data-kwear="lepas">Lepas semua</button>' : ''}<button class="jchip" data-kwear="tidur" aria-pressed="${tidur}">${tidur ? 'Bangun' : 'Tidur'}</button></span></div>
-    <span class="jmut">Hiasan dari bagian berbeda bisa dipakai bersamaan. Di satu bagian, pilih satu saja.</span>${acc}
+    <span class="jmut">Pilih bagian, lalu pilih hiasannya. Tiap bagian bisa dipakai bersamaan.</span>${accTabs}${acc}
     <span class="jmut">Hiasan yang dipakai ikut terlihat di Beranda dan saat ngobrol dengan Jimon.</span></section>
   <section class="jcard" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Rak lencanaku</h2><span class="jmut">${got.size} dari ${BADGES_K.length}</span></div>
     <div class="jgrid4">${BADGES_K.map(([k, n, m, ic]) => { const g = got.has(k); return `<div style="text-align:center;opacity:${g ? 1 : .4};filter:${g ? 'none' : 'grayscale(1)'}"><span style="position:relative;display:inline-block;width:56px;height:70px"><img src="${jimg('anak/medali_' + m + '.webp')}" alt="" width="56" height="70" loading="lazy"><img src="${jimg('ikon/' + ic + '.webp')}" alt="" style="position:absolute;left:13px;top:11px;width:30px;height:30px;border-radius:50%" loading="lazy"></span><small style="display:block;font-size:.7rem;line-height:1.2">${n}</small></div>`; }).join('')}</div></section>
@@ -315,3 +317,5 @@ document.addEventListener('change', e => {
   else if (t.dataset.onama !== undefined) setOrtu({ nama:t.checked });
 });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#ortu')) OUNLOCK = false; });
+
+document.addEventListener('click', e => { const t = e.target.closest('[data-kacctab]'); if (t && document.body.dataset.view === 'saya') { KACC = Number(t.dataset.kacctab) || 0; renderKamar(); } });
