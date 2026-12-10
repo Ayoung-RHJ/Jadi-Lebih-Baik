@@ -75,13 +75,13 @@ function jimonizePlayer() {
     const sub = $('#plSay'); if (sub && !opt.quiet && text && !/^\d+$/.test(text)) sub.textContent = text;
     if (opt.quiet || !text || /^(Switch sides|Ganti sisi)/.test(text)) return;
     const st = S.steps[S.i] || {}, n = S._jv = (S._jv || 0) + 1;
-    if (S._fin || st.k === 'finish') return jvoiceSeq(['c_selesai', 'c_bintang']);
-    if (S.i === 0 && n === 1) return jvoiceSeq(['c_mulai', 'c_pemanasan']);
+    if (S._fin || st.k === 'finish') return jvoiceSeq(['c_selesai', jpick(['c_bintang', 'j_bintang', 'j_gerak_selesai'])]);
+    if (S.i === 0 && n === 1) return jvoiceSeq([jpick(['c_mulai', 'j_gerak_mulai']), 'c_pemanasan']);
     if (st.k === 'rest' || st.k === 'brest') return jvoice(n === 1 ? jpick(['c_minum', 'c_istirahat']) : 'c_lanjut');
     if (st.k === 'round') return jvoice(n === 1 ? 'c_tinju' : jpick(['c_semangat', 'c_ayo', 'c_kuat']));
     if (st.blk === 'warm') return jvoice(n === 1 ? jpick(['c_ayo', 'c_bagus', 'c_pelan']) : 'c_setengah');
     if (st.blk === 'cool') return jvoice(n === 1 ? (st.i === 0 ? 'c_pendinginan' : 'c_pelan') : 'c_bagus');
-    if (st.blk === 'play') return jvoice(n === 1 ? jpick(['c_ayo', 'c_semangat', 'c_bagus']) : 'c_setengah');
+    if (st.blk === 'play') return jvoice(n === 1 ? jpick(['c_ayo', 'c_semangat', 'c_bagus', 'j_gerak_bagus']) : 'c_setengah');
     return jvoice(jpick(['c_ayo', 'c_bagus']));
   }; }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pl="pause"]'); if (!b || !jkidSes()) return;

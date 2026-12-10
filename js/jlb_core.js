@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb73';
+const JLB_VER='jlb74';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -235,6 +235,8 @@ setInterval(() => {
   const r = Math.random(), seq = r < .5 ? [['blink', 150]] : r < .62 ? [['blink', 130], ['base', 160], ['blink', 130]] : r < .88 ? [['tl', 320], ['base', 140], ['tr', 320], ['base', 140], ['tl', 300]] : [['ear', 240]];
   JRQ = seq.map(x => x.slice()); JRQ[0][1] = now + JRQ[0][1]; JRNEXT = now + 2200 + Math.random() * 3200; jrigSet(JRQ[0][0]);
 }, 110);
+/* jlb74: a clip that plays once a day per key (kids only, sound on); true when it was the first time today */
+function jday(key) { if (!isKidP() || !jsoundOn()) return false; let m = store.get('jvd', {}) || {}; if (m.d !== todayK()) m = { d:todayK(), k:{} }; if (m.k[key]) return false; m.k[key] = 1; store.set('jvd', m); return true; }
 function jvoiceSeq(ids) { const list = ids.slice(); const nx = () => { const id = list.shift(); if (id) jvoice(id, () => setTimeout(nx, 250)); }; nx(); }
 function jhush() { if (JAU) { JAU.onended = null; JAU.pause(); JAU = null; } }
 const jpick = a => a[Math.floor(Math.random() * a.length)];

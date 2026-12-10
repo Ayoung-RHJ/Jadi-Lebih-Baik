@@ -125,10 +125,11 @@ function jbGreet(view) {
   if (!['taman', 'amal', 'belajar', 'saya', 'peti'].includes(view)) return;
   const gap = S.last ? Math.round((kOf(tk) - kOf(S.last)) / 864e5) : 0, now = new Date(), sl = slotNow(now), dow = now.getDay(), J = jget('jimon', {}) || {};
   let id, then = null;
-  if (gap >= 2) id = 'v_sapa_kangen';
+  if (!S.last && gap === 0 && !J.badgeSeen) id = 'j_selamat_datang';
+  else if (gap >= 2) id = jpick(['v_sapa_kangen', 'j_kangen']);
   else if (J.piyama && jTidur(J) && ['malam', 'subuh', 'pagi'].includes(sl) && now.getHours() >= 4) {
     jset('jimon', Object.assign({}, J, { tidur:false, piyama:'' })); id = 'v_malam_pagi';
-    if (sl === 'subuh' || now.getHours() < 6) then = () => jbSay('v_malam_bangun', { pose:'meregang' });
+    if (sl === 'subuh' || now.getHours() < 6) then = () => jbSay('v_malam_bangun', { pose:'meregang', then: () => jbSay('j_doa_bangun') });
   }
   else if (dow === 5 && !['maghrib', 'isya'].includes(sl)) id = 'v_sapa_jumat';
   else if ([0, 6].includes(dow) && ['pagi', 'siang', 'subuh'].includes(sl)) id = 'v_sapa_libur';
@@ -146,9 +147,12 @@ function jbuddyReact(ev, delay = 0) {
     const tk = todayK(), first = jbS().masya !== tk;
     if ((ev === 'misi' || ev === 'kisah') && first) { jbPut(x => { x.masya = tk; }); return jbSay('v_puji_masya', { name:true, pose:'lompat', poseMs:2600 }); }
     if (ev === 'misi') { const d = dayOf(tk), l = typeof kidMisList === 'function' ? kidMisList() : [], n = l.filter(m => (d.m || {})[m]).length;
+      if (l.length && n === l.length && jday('msemua')) return jbSay(new Date().getHours() >= 18 ? 'j_misi_akhir' : 'j_misi_semua', { pose:'sorak', poseMs:2400, then: new Date().getHours() >= 18 ? () => jbSay('j_sampai_besok') : null });
+      if (n === 1 && jday('msatu')) return jbSay('j_misi_satu', { pose:'lompat', poseMs:2000 });
       return jbSay(l.length && n === l.length ? 'v_puji_rekor' : jpick(['v_puji_misi', 'v_puji_misi', 'v_pendek_horee', 'v_puji_bangga']), { pose: l.length && n === l.length ? 'sorak' : 'lompat', poseMs:2000, text:l.length && n === l.length ? 'Semua misi hari ini selesai! Wah, ini rekor baru!' : '' }); }
+    if (ev === 'lentera') { const lit = PR.filter(p => (dayOf(tk).s || {})[p] && dayOf(tk).s[p].f).length; if (lit >= 5 && jday('lpenuh')) return jbSay('j_lentera_penuh', { pose:'sorak', poseMs:2600 }); if (jday('lnyala')) return jbSay('j_lentera_nyala', { pose:'bawa_lentera', poseMs:2600 }); }
     if (ev === 'lentera') return jbSay('v_puji_lentera', { pose:'bawa_lentera', poseMs:2600 });
-    if (ev === 'kisah') return jbSay('v_puji_bangga', { pose:'lompat' });
+    if (ev === 'kisah') return jbSay(jday('kisahsel') ? 'j_kisah_selesai' : 'v_puji_bangga', { pose:'lompat' });
   }, delay);
 }
 

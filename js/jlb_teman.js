@@ -127,7 +127,7 @@ function gameIntro(g) {
 }
 function gameEnd(g, title, sub, img) {
   const S = jimonState();
-  JG.phase = 'end';
+  JG.phase = 'end'; setTimeout(() => { if (JG && JG.phase === 'end' && document.body.dataset.view === 'main') jvoice(S.left ? 'j_main_selesai' : 'j_main_habis', S.left ? null : () => jvoice('j_besok_lagi')); }, 2300);
   gameShell(g, `<section class="jcard" style="align-items:center;text-align:center;background:var(--jkidcard)"><img src="${img || JPOSE('lompat')}" alt="Jimon gembira" class="ka-hop" style="height:150px;width:auto"><h2>${title}</h2><span class="jmut">${sub}</span>
     <span class="jmut">Hati Senang Jimon naik. Sisa ${S.left} kali main hari ini.</span>${S.left ? jbtn('Main lagi', 'data-jgstart', 'block') : ''}<a class="jb ghost block" href="#main">Pilih permainan lain</a></section>`);
 }
@@ -146,7 +146,7 @@ function gameStart(g) {
   if (g.id === 'cari') cariRound();
   if (g.id === 'suara') { JG.list = jshuf(Object.keys(JSUARA)).slice(0, 5); suaraRound(); }
   if (g.id === 'adab') { JG.cards = jshuf(JADAB.map((_, i) => i)); JG.seq = []; JG.chk = false; }
-  jvoice('c_mulai');
+  jvoice(jpick(['c_mulai', 'j_main_ayo']));
   renderGame(g);
 }
 
@@ -287,7 +287,7 @@ function renderSurat() {
   if (!suratOpen()) { $('#v-surat').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#saya')}<h1>Surat dari Jimon</h1></div><section class="jcard" style="background:var(--jkidcard)"><p>Jimon menulis surat setiap hari <b>Jumat</b>. Tunggu suratnya ya!</p></section></div>`; return; }
   caveat();
   const D = suratData(), wk = suratWeek(), J = jget('jimon', {}) || {}, got = (J.stk || {})[wk], st = stickerOf(wk), album = [...new Set(Object.values(J.stk || {}))];
-  if (SURAT_V !== wk + todayK()) { SURAT_V = wk + todayK(); jvoice('j_jumat'); }
+  if (SURAT_V !== wk + todayK()) { SURAT_V = wk + todayK(); jvoice(new Date().getDay() === 5 ? 'j_jumat' : 'j_surat_datang'); }
   $('#v-surat').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#saya')}<h1>Surat dari Jimon</h1></div>
     <section class="jletter" aria-label="Surat dari Jimon"><i class="tape" aria-hidden="true"></i><img class="pen" src="${JPOSE('menulis')}" alt="Jimon menulis surat">
       <span class="dt">Jumat, ${D.fri.getDate()} ${BULAN[D.fri.getMonth()]}</span><span class="to">Untuk ${esc(PROF.name)} sahabatku,</span>
@@ -352,7 +352,7 @@ document.addEventListener('click', e => {
   const ds = t.dataset, g = JG && JGAMES.find(x => x.id === JG.id);
   if (ds.jglock) { e.preventDefault(); jtoast('Yang ini terbuka di Level ' + ds.jglock + '. Ayo kumpulkan XP dari misi!'); jvoice('meong_2'); return; }
   if (ds.kfeed !== undefined) { const S = jimonState(); if (!S.fish) { KSAY = 'Ikannya habis. Selesaikan misi untuk dapat ikan lagi ya!'; return renderKamar(); }
-    jimonMood('makan'); KEAT = true; KSAY = 'Nyam nyam…'; jvoice('meong_1'); renderKamar();
+    jimonMood('makan'); KEAT = true; KSAY = 'Nyam nyam…'; jvoice(jday('terima') ? 'j_terima_kasih' : 'meong_1'); renderKamar();
     setTimeout(() => { KEAT = false; KSAY = jimonState().full >= 90 ? 'Nyam! Perutku kenyang sekali. Terima kasih!' : 'Nyam nyam… enak! Terima kasih!'; jvoice('dengkur');
       if (document.body.dataset.view === 'saya') renderKamar(true); setTimeout(() => { KSAY = ''; }, 4000); }, 1800); return; }
   if (ds.stab !== undefined) { ALB_TAB = ds.stab; return renderSurat(); }

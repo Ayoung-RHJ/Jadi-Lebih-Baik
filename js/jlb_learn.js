@@ -362,7 +362,7 @@ function finishStep(it) {
   if (!e.done) { l2put(k, x => { x.done = 1; x.xp = 5; x.d = tk; }); LS.gain = 5; }
   else if (!(e.rp || {})[tk]) { l2put(k, x => { x.rp = Object.assign({}, x.rp || {}); x.rp[tk] = 5; }); LS.gain = 5; }
   else LS.gain = 0;
-  LS.phase = 'done'; kidAutoMis('belajar'); jvoice('b_langkah'); bell && ding(); paintItem(it);
+  LS.phase = 'done'; kidAutoMis('belajar'); jvoice('b_langkah', () => { if (jday('blsel')) jvoice('j_belajar_selesai'); }); bell && ding(); paintItem(it);
 }
 function finishExam(it) {
   const tk = todayK(), k = it.kind === 'exam' ? 'e:u' + (it.u + 1) : 'b:' + (it.isl + 1), p = Math.round(LS.ok / LS.qs.length * 100), mum = p >= 90, perfect = LS.ok === LS.qs.length;
@@ -372,7 +372,7 @@ function finishExam(it) {
     if (mum && !x.mum) { x.mum = 1; x.md = tk; x.xp = (x.xp || 0) + base; gain += base; }
     if (perfect && !x.perfect) { x.perfect = 1; x.xp = (x.xp || 0) + bonus; gain += bonus; } });
   LS.gain = gain; LS.phase = 'done'; kidAutoMis('belajar');
-  jvoice(!mum ? 'b_ulang' : perfect ? 'b_mumtaz' : 'b_lulus', mum && wasLast && !before.mum && it.isl < 4 ? () => jvoice('b_tunggu') : null);
+  jvoice(!mum ? 'b_ulang' : perfect ? 'b_mumtaz' : 'b_lulus', mum && wasLast && !before.mum && it.isl < 4 ? () => jvoice('b_tunggu') : perfect ? () => jvoice('j_nilai_sempurna') : null);
   bell && ding(); paintItem(it);
 }
 
@@ -400,9 +400,9 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-lsay],[data-lay],[data-lnext],[data-lopt],[data-lqn],[data-lcard],[data-lreset],[data-lcheck],[data-pzc],[data-pzdot],[data-pzcheck],[data-rspin],[data-ropt]');
   if (!t || t.disabled) return;
   const ds = t.dataset, it = LS && itemById(LS.id), l = it && it.l;
-  if (ds.rspin !== undefined) { const ci = Math.floor(Math.random() * 6); RD.rot = 1440 - (30 + ci * 60); RD.cat = RCAT[ci]; renderRoda();
+  if (ds.rspin !== undefined) { jvoice('j_roda_putar'); const ci = Math.floor(Math.random() * 6); RD.rot = 1440 - (30 + ci * 60); RD.cat = RCAT[ci]; renderRoda();
     setTimeout(() => { const pool = Object.keys(QB).filter(k => QB[k][5] === RD.cat), c = pool[Math.floor(Math.random() * pool.length)]; RD.q = qOpts(QB[c][0], QB[c][1], QB[c][2], QB[c][3]); renderRoda(); }, 3300); return; }
-  if (ds.ropt) { RD.pick = ds.ropt; const R = jget('roda', {}); R[todayK()] = { ok:ds.ropt === RD.q.r ? 1 : 0, at:Date.now() }; jset('roda', R); jvoice(ds.ropt === RD.q.r ? jpick(['b_benar1', 'b_benar2', 'b_benar3']) : 'b_hampir2'); if (typeof checkLevelUp === 'function') checkLevelUp(); return renderRoda(); }
+  if (ds.ropt) { RD.pick = ds.ropt; const R = jget('roda', {}); R[todayK()] = { ok:ds.ropt === RD.q.r ? 1 : 0, at:Date.now() }; jset('roda', R); jvoice(ds.ropt === RD.q.r ? jpick(['j_roda_benar', 'b_benar1', 'b_benar2', 'b_benar3']) : jpick(['j_roda_hampir', 'b_hampir2'])); if (typeof checkLevelUp === 'function') checkLevelUp(); return renderRoda(); }
   if (!it) return;
   if (ds.lsay !== undefined) { const k = l.d.split(',')[LS.page]; if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(KS[k][1]); u.lang = 'id-ID'; u.rate = .95; speechSynthesis.speak(u); } return; }
   if (ds.lay !== undefined) { LS.ay = !LS.ay; return paintItem(it); }

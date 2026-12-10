@@ -88,6 +88,7 @@ function renderKidHome() {
   if (!jget('jimon', {}).since) jset('jimon', Object.assign({}, jget('jimon', {}), { since:todayK() }));
   const now = new Date(), tk = todayK(), d = dayOf(tk), P = prayerNow(now), J = jget('jimon', {}), dirt = jimonDirt(), pt = petiState();
   const lit = PR.filter(p => d.s && d.s[p] && d.s[p].f).length;
+  setTimeout(() => kidBerandaVoice(P), 1200);
   const lan = PR.map((p, i) => { const on = d.s && d.s[p] && d.s[p].f, lock = P.cur >= 0 && i > P.cur, cur = i === (P.cur < 0 ? 4 : P.cur);
     return `<button data-klan="${p}" class="${on ? 'lit' : ''} ${lock ? 'lock' : ''}" ${lock ? 'disabled' : ''} aria-pressed="${!!on}" aria-label="Lentera ${PRN[p]} ${on ? 'menyala' : lock ? 'belum waktunya' : 'belum menyala'}">
       <img src="${jimg('anak/lantern_' + (on ? 'lit' : cur ? 'wait' : 'off') + '.webp')}" alt="" width="44" height="58">${PRN[p]}<small class="jmut">${hm(P.t[p])}</small></button>`; }).join('');
@@ -135,6 +136,15 @@ function renderMisi() {
 
 /* ---------------- Kamar Jimon (Saya anak) ---------------- */
 let OWNT = 'sore';
+/* jlb74: Beranda anak: prayer time has come, Ramadan is near or on (each once a day, never over the first greeting) */
+function kidBerandaVoice(P) {
+  jpreload(['j_misi_satu', 'j_misi_semua', 'j_lentera_nyala', 'j_lentera_penuh', 'j_waktu_sholat']);
+  if (document.body.dataset.view !== 'taman' || !jsoundOn() || (typeof jbS === 'function' && jbS().greet !== todayK())) return;
+  const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), h = hijri(now);
+  if (h.m === 9) { if (jday('puasatemani')) return jvoice('j_puasa_temani'); }
+  else { let near = false; for (let i = 1; i <= 10; i++) { const x = hijri(jAdd(now, i)); if (x.m === 9 && x.d === 1) { near = true; break; } } if (near && jday('ramdekat')) return jvoice('j_ramadan_dekat'); }
+  if (P && P.cur >= 0 && m - P.t[PR[P.cur]] <= 25 && jday('sholat' + P.cur)) jvoice('j_waktu_sholat');
+}
 let KACC = 0, KPET = 0, KBATH = false, KPOP = null, KVOICE = '';
 function renderKamar(fed) {
   if (!jget('jimon', {}).since) jset('jimon', Object.assign({}, jget('jimon', {}), { since:todayK() }));
@@ -177,6 +187,7 @@ const petiOpen = (d = new Date()) => [5, 6, 0].includes(d.getDay());
 let KPK = 60;   // pilihan menit sebelum dikirim
 function renderPeti() {
   if (new Date().getDay() === 5 && KVOICE !== 'jumat' + todayK()) { KVOICE = 'jumat' + todayK(); jvoice('j_jumat'); }
+  else if (jday('peti')) jvoice(petiOpen() ? 'j_peti_buka' : 'j_toples');
   const S = petiState(), open = petiOpen(), pend = Object.entries(S.reqs).filter(([, r]) => r && r.st === 'req'), dow = new Date().getDay();
   const can = Math.min(S.bal, S.left), opts = [30, 60, 120].filter(m => m <= can).concat([10, 20, 90].filter(m => m <= can && ![30, 60, 120].includes(m))).sort((a, b) => a - b);
   if (!opts.includes(KPK)) KPK = opts.includes(60) ? 60 : opts[0] || 0;
@@ -293,15 +304,15 @@ document.addEventListener('click', async e => {
   if (ds.kmis) { if (MISSIONS[ds.kmis] && MISSIONS[ds.kmis].auto && (dayOf(tk).m || {})[ds.kmis]) return;
     dayPut(tk, d => { d.m = Object.assign({}, d.m || {}); if (d.m[ds.kmis]) delete d.m[ds.kmis]; else d.m[ds.kmis] = 1; });
     if (ds.kmis === 'puasa' && typeof setFast === 'function') setFast(tk, (dayOf(tk).m || {}).puasa ? 'half' : '');
-    if ((dayOf(tk).m || {})[ds.kmis]) { jtoast('Misi selesai! +5 XP'); checkLevelUp(); if (typeof jbuddyReact === 'function') jbuddyReact('misi', 150); } return renderMisi(); }
-  if (ds.kpet !== undefined) { if (jimonDirt() || KBATH || jTidur(jget('jimon', {}))) return; KPET++; if (KPET % 2) { jvoice(KPET % 6 === 5 ? 'tertawa' : 'dengkur'); if (typeof jimonMood === 'function') jimonMood('elus'); } renderKamar(); clearTimeout(window._kp); window._kp = setTimeout(() => { if (KPET % 2) { KPET++; if (document.body.dataset.view === 'saya') renderKamar(); } }, 1700); return; }
+    if ((dayOf(tk).m || {})[ds.kmis]) { jtoast('Misi selesai! +5 XP'); checkLevelUp(); const MV = { puasa:'j_puasa', rapikan:'j_rapikan', dzikir_pagi:'j_bismillah', hafalan:'j_bismillah' }; if (MV[ds.kmis] && jday('mv' + ds.kmis)) setTimeout(() => jbSay(MV[ds.kmis], { pose:'lompat' }), 150); else if (typeof jbuddyReact === 'function') jbuddyReact('misi', 150); } return renderMisi(); }
+  if (ds.kpet !== undefined) { if (jimonDirt() || KBATH || jTidur(jget('jimon', {}))) return; KPET++; if (KPET % 2) { jvoice(KPET % 6 === 5 ? 'tertawa' : KPET % 10 === 9 ? 'j_sayang' : 'dengkur'); if (typeof jimonMood === 'function') jimonMood('elus'); } renderKamar(); clearTimeout(window._kp); window._kp = setTimeout(() => { if (KPET % 2) { KPET++; if (document.body.dataset.view === 'saya') renderKamar(); } }, 1700); return; }
   if (ds.kbath !== undefined) { KBATH = true; jvoice('t_keran'); renderKamar(); setTimeout(() => { KBATH = false; jset('jimon', Object.assign({}, jget('jimon', {}), { bath:tk })); if (typeof jimonMood === 'function') jimonMood('mandi'); jtoast('Wah, wangi! Terima kasih sudah merawatku.'); jvoice('j_mandi'); if (document.body.dataset.view === 'saya') renderKamar(); }, 1800); return; }
   if (ds.kwear) { const J = jget('jimon', {}), W = jWear(J.wear), k = ds.kwear; let tidur = jTidur(J);
     if (k === 'tidur') tidur = !tidur; else if (k === 'lepas') Object.keys(W).forEach(x => delete W[x]);
-    else if (JACC[k]) { const sl = JACC[k].slot; if (W[sl] === k) delete W[sl]; else { W[sl] = k; tidur = false; jvoice('j_hiasan'); } }
+    else if (JACC[k]) { const sl = JACC[k].slot; if (W[sl] === k) delete W[sl]; else { W[sl] = k; tidur = false; jvoice(jpick(['j_hiasan', 'j_hiasan_ok'])); } }
     jset('jimon', Object.assign({}, J, { wear:W, tidur })); KPOP = null; return renderKamar(); }
   if (ds.kpop !== undefined && (e.target === t || t.tagName === 'BUTTON')) { KPOP = null; return renderKamar(); }
-  if (ds.kpeti) { if (!petiOpen()) { jtoast('Peti terbuka Jumat, Sabtu, dan Minggu.'); return; } const S0 = petiState(), m = Number(ds.kpeti); if (m > Math.min(S0.bal, S0.left)) { jtoast('XP atau sisa batas pekan belum cukup.'); return renderPeti(); } const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:m, st:'req', at:Date.now(), b0:S0.bal }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); return renderPeti(); }
+  if (ds.kpeti) { if (!petiOpen()) { jtoast('Peti terbuka Jumat, Sabtu, dan Minggu.'); return; } const S0 = petiState(), m = Number(ds.kpeti); if (m > Math.min(S0.bal, S0.left)) { jtoast('XP atau sisa batas pekan belum cukup.'); return renderPeti(); } const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:m, st:'req', at:Date.now(), b0:S0.bal }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); jvoice('j_peti_tukar'); return renderPeti(); }
   if (ds.oopen !== undefined) { const pin = ($('#oPin').value || '').trim(), O = ortu(); if (!/^\d{4}$/.test(pin)) { $('#oErr').textContent = 'PIN harus 4 angka.'; return; }
     const h = await ortuHash(pin); if (!O.pin) { setOrtu({ pin:h }); OUNLOCK = true; } else if (h === O.pin) OUNLOCK = true; else { $('#oErr').textContent = 'PIN salah.'; return; } return renderOrtu(); }
   if (ds.olock !== undefined) { OUNLOCK = false; return renderOrtu(); }
