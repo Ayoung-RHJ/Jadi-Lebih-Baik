@@ -85,6 +85,91 @@ function pillarActivity(id, days = 7) {
 }
 const isWoman = () => (profOf(CUR).sex || PROF.sex) === 'female';
 
+/* ---------------- jlb64: hero Beranda (jam sholat, tanggal, Ramadhan, kiblat) + halaman Kiblat ---------------- */
+const JMONF = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const jDur = m => { const h = Math.floor(m / 60), n = m % 60; return h ? h + ' jam' + (n ? ' ' + n + ' menit' : '') : Math.max(n, 1) + ' menit'; };
+const jDot = m => hm(((m % 1440) + 1440) % 1440).replace(':', '.');
+const KB_DIR = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+const IC_PIN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const IC_COMPASS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
+function nextRamadanDays(now) { for (let i = 1; i < 400; i++) { const h = hijri(jAdd(now, i)); if (h.m === 9 && h.d === 1) return i; } return null; }
+function heroState(now) {
+  const city = setting('city', 'Jakarta'), P = prayerNow(now), t = P.t, m = now.getHours() * 60 + now.getMinutes();
+  let cur, start, end, nxt;
+  if (P.cur >= 0) { cur = PR[P.cur]; start = t[cur]; if (P.next) { nxt = P.next; end = t[nxt]; } else { nxt = 'subuh'; end = prayerTimes(jAdd(now, 1), city).subuh + 1440; } }
+  else { cur = 'isya'; start = prayerTimes(jAdd(now, -1), city).isya - 1440; nxt = 'subuh'; end = t.subuh; }
+  return { cur, nxt, start, end, left:Math.max(end - m, 1), frac:Math.min(1, Math.max(0, (m - start) / Math.max(end - start, 1))) };
+}
+function heroInner(now) {
+  const S = heroState(now), L = jLoc(), hj = hijri(now), sky = skyNow(now);
+  const rd = hj.m === 9 ? null : nextRamadanDays(now);
+  const pill = hj.m === 9 ? `Hari ke-${hj.d} Ramadhan 🌙` : rd ? `${rd} hari menuju Ramadhan` : '';
+  return `<img class="bg" src="${jimg('langit/sky_' + sky + '.webp')}" alt="" fetchpriority="high" decoding="async"><div class="shade"></div>
+    <div class="jtop"><img src="${jimg('brand/emblem.webp')}" alt="JLB" width="40" height="40" style="border-radius:50%"><span class="jpill" style="margin-left:auto">${xpTotal()} XP</span></div>
+    <h1 class="hg">Assalamu’alaikum, ${esc(PROF.name)}</h1>
+    <span class="hd">${dayName(now.getDay())}, ${now.getDate()} ${JMONF[now.getMonth()]} ${now.getFullYear()} · ${hijriTxt(hj)}</span>
+    ${pill ? `<span class="hp">${pill}</span>` : ''}
+    <div class="hrow"><div class="hnow"><span>Waktu ${PRN[S.cur]} hari ini</span><b>${jDot(S.start)}</b></div>
+      <a class="hk" href="#kiblat">${IC_COMPASS}Kiblat ${Math.round(qiblaDeg(L.lat, L.lng))}° ›</a></div>
+    <div class="hnext"><span>Menuju ${PRN[S.nxt]} · ${jDur(S.left)} lagi</span><div class="hbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(S.frac * 100)}"><i style="width:${Math.round(S.frac * 100)}%"></i></div></div>
+    <div class="hloc"><span class="hl">${IC_PIN}${esc(L.name)}${L.gps ? ' · GPS' : ' (kota pilihan)'}</span>
+      ${L.gps ? '<button type="button" class="hgo on" data-geo aria-label="Perbarui lokasi">lokasi aktif ✓</button>' : '<button type="button" class="hgo" data-geo>Aktifkan lokasi</button>'}</div>`;
+}
+setInterval(() => { const el = $('#heroB'); if (el && !document.hidden && document.body.dataset.view === 'taman') el.innerHTML = heroInner(new Date()); }, 30000);
+document.addEventListener('visibilitychange', () => { const el = $('#heroB'); if (el && !document.hidden && document.body.dataset.view === 'taman') el.innerHTML = heroInner(new Date()); });
+
+let KB = null;
+function kbStop() { if (!KB) return; removeEventListener(KB.ev, KB.fn, true); KB = null; }
+addEventListener('hashchange', kbStop);
+function kbTicks() {
+  let o = '';
+  for (let a = 0; a < 360; a += 5) { const big = a % 30 === 0, mid = a % 15 === 0, len = big ? 14 : mid ? 10 : 6, r = a * Math.PI / 180, s = Math.sin(r), c = Math.cos(r);
+    o += `<line x1="${(127 + 125 * s).toFixed(1)}" y1="${(127 - 125 * c).toFixed(1)}" x2="${(127 + (125 - len) * s).toFixed(1)}" y2="${(127 - (125 - len) * c).toFixed(1)}" stroke="${big ? 'var(--jink)' : mid ? 'var(--jmut)' : 'var(--jline)'}" stroke-width="${big ? 2 : 1.2}" stroke-linecap="round"/>`; }
+  return `<svg class="kb-t" aria-hidden="true" viewBox="0 0 254 254">${o}</svg>`;
+}
+function renderKiblat() {
+  const L = jLoc(), q = qiblaDeg(L.lat, L.lng), km = Math.round(kmBetween(L.lat, L.lng, KAABA[0], KAABA[1])), dir = KB_DIR[Math.round(q / 45) % 8];
+  $('#v-kiblat').innerHTML = `<div class="jw"><div class="jrow" style="padding-top:8px;gap:8px">${back('#taman')}<h1 style="margin:0">Arah Kiblat</h1></div>
+  <section class="jcard" style="align-items:center;text-align:center">
+    <div class="kb-w"><i class="kb-top" aria-hidden="true"></i><div class="kb" id="kbDial">${kbTicks()}
+      <span class="kb-l" style="top:24px;left:50%;transform:translateX(-50%);color:#C0392B">U</span><span class="kb-l" style="bottom:24px;left:50%;transform:translateX(-50%)">S</span><span class="kb-l" style="left:26px;top:50%;transform:translateY(-50%)">B</span><span class="kb-l" style="right:26px;top:50%;transform:translateY(-50%)">T</span>
+      <i class="kb-n" style="transform:rotate(${q}deg)"></i><i class="kb-k" style="transform:rotate(${q}deg) translateY(-118px) rotate(${-q}deg)"><u></u></i><i class="kb-c"></i></div></div>
+    <b style="font-size:1.35rem">Kiblat ${Math.round(q)}° dari utara</b>
+    <span class="jmut">${dir} · ${km.toLocaleString('id-ID')} km ke Ka’bah</span>
+    <span class="jmut" id="kbSt" aria-live="polite" style="min-height:1.2em"></span>
+    <button type="button" class="jb" data-kbs>Aktifkan kompas</button>
+    <span class="jmut">${IC_PIN} ${esc(L.name)} · ${L.gps ? 'lokasi GPS aktif' : 'lokasi bawaan, aktifkan lokasi agar arah tepat'}</span>
+    ${L.gps ? '' : '<button type="button" class="jb ghost" data-geo style="min-height:44px">Aktifkan lokasi</button>'}</section>
+  <section class="jcard" style="background:#FFF8E1;color:#5C4400"><b>Tips</b><span>Letakkan ponsel mendatar, jauhkan dari logam dan magnet. Jika jarum tidak stabil, gerakkan ponsel membentuk angka 8 untuk kalibrasi.</span></section></div>`;
+}
+function kbStatus(t) { const el = $('#kbSt'); if (el) el.textContent = t; }
+function kbStart() {
+  const btn = $('[data-kbs]');
+  if (KB) { kbStop(); const d = $('#kbDial'); if (d) d.style.transform = ''; if (btn) btn.textContent = 'Aktifkan kompas'; return kbStatus(''); }
+  const go = () => {
+    const ev = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', L = jLoc(), q = qiblaDeg(L.lat, L.lng);
+    KB = { ev, h:null, acc:0, on:false, fn:null };
+    KB.fn = e => {
+      const h = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : (e.absolute || e.type === 'deviceorientationabsolute') && e.alpha != null ? (360 - e.alpha) % 360 : null;
+      if (h == null || !KB) return;
+      if (KB.h == null) { KB.h = h; KB.acc = h; } else { const d = ((h - KB.h + 540) % 360) - 180; KB.h = (KB.h + d + 360) % 360; KB.acc += d * 0.3; }
+      const dial = $('#kbDial'); if (dial) dial.style.transform = `rotate(${(-KB.acc).toFixed(1)}deg)`;
+      const off = Math.abs(((KB.h - q + 540) % 360) - 180), ok = off <= 4;
+      if (dial) dial.classList.toggle('ok', ok);
+      if (ok && !KB.on && navigator.vibrate) navigator.vibrate(25);
+      KB.on = ok; kbStatus(ok ? 'Tepat menghadap kiblat' : 'Putar badan sampai ikon Ka’bah berada di atas');
+    };
+    addEventListener(ev, KB.fn, true);
+    if (btn) btn.textContent = 'Matikan kompas';
+    kbStatus('Menunggu sensor…');
+    setTimeout(() => { if (KB && KB.h == null) { kbStatus('Sensor kompas tidak terbaca di perangkat ini. Arah tetap bisa dibaca dari sudut.'); } }, 2500);
+  };
+  const DO = window.DeviceOrientationEvent;
+  if (DO && typeof DO.requestPermission === 'function') DO.requestPermission().then(r => r === 'granted' ? go() : kbStatus('Izin sensor ditolak. Arah tetap bisa dibaca dari sudut.')).catch(() => kbStatus('Sensor tidak bisa dibuka.'));
+  else go();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-kbs]')) kbStart(); });
+
 /* ---------------- Taman ---------------- */
 let AMOPEN = null;
 function renderTaman() {
@@ -104,11 +189,7 @@ function renderTaman() {
   const hb = myHabits(), J = jalanState(), st = STOPS[J.stop], p40 = jget('40', null);
   const fri = now.getDay() === 5;
   $('#v-taman').innerHTML = `<div class="jw">
-  <section class="jhero" style="min-height:300px"><img class="bg" src="${jimg('langit/sky_' + sky + '.webp')}" alt="" fetchpriority="high" decoding="async"><div class="shade"></div>
-    <div class="jtop"><img src="${jimg('brand/emblem.webp')}" alt="JLB" width="40" height="40" style="border-radius:50%"><span class="jpill" style="margin-left:auto">${xpTotal()} XP</span></div>
-    <span style="font-size:.85rem;opacity:.9">${dayName(now.getDay())}, ${niceDate(now)} · ${hijriTxt(hijri(now))}</span>
-    <h1>Assalamu’alaikum, ${esc(PROF.name)}</h1>
-    <span style="opacity:.9">${P.next ? 'Berikutnya ' + PRN[P.next] + ' ' + hm(P.t[P.next]) : 'Waktu Isya, istirahat yang cukup ya'} · ${esc(setting('city', 'Jakarta'))}</span></section>
+  <section id="heroB" class="jhero hb" style="min-height:300px">${heroInner(now)}</section>
   ${petiInbox()}
   ${fastCard(d)}
   ${berandaTop(d, now, hb)}
@@ -590,7 +671,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('change', e => {
   const t = e.target.closest('[data-jset]'); if (!t) return;
-  setSetting(t.dataset.jset, t.type === 'checkbox' ? t.checked : t.value); jtoast('Tersimpan');
+  setSetting(t.dataset.jset, t.type === 'checkbox' ? t.checked : t.value); if (t.dataset.jset === 'city') setSetting('geo', null); jtoast('Tersimpan');
 });
 
 /* ---------- Peti Jumat requests from the children, approved from a parent's own profile ---------- */

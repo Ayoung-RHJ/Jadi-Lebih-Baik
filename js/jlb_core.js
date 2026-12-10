@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb63';
+const JLB_VER = 'jlb65';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -52,7 +52,7 @@ const CITIES = { Jakarta:[-6.2, 106.82, 7], Bandung:[-6.91, 107.61, 7], Surabaya
   Makassar:[-5.15, 119.43, 8], Balikpapan:[-1.27, 116.83, 8], Banjarmasin:[-3.32, 114.59, 8], Manado:[1.47, 124.84, 8], Mataram:[-8.58, 116.12, 8],
   Ambon:[-3.7, 128.17, 9], Jayapura:[-2.53, 140.72, 9], 'Banda Aceh':[5.55, 95.32, 7], Padang:[-0.95, 100.35, 7], Malang:[-7.98, 112.63, 7] };
 function prayerTimes(date, city) {
-  const [lat, lng, tz] = CITIES[city] || CITIES.Jakarta;
+  const [lat, lng, tz] = geoLoc() || CITIES[city] || CITIES.Jakarta;
   const rad = Math.PI / 180, d = (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2000, 0, 1)) / 864e5 + 0.5;
   const g = (357.529 + 0.98560028 * d) * rad, q = 280.459 + 0.98564736 * d, L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
   const e = (23.439 - 0.00000036 * d) * rad, RA = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / rad / 15;
@@ -65,6 +65,31 @@ function prayerTimes(date, city) {
   return out;   // minutes after midnight
 }
 const hm = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+
+/* jlb64: lokasi GPS (disimpan di perangkat, dibulatkan ±1 km), arah kiblat */
+function geoLoc() { const g = setting('geo', null); return g && isFinite(g.lat) && isFinite(g.lng) ? [g.lat, g.lng, isFinite(g.tz) ? g.tz : 7] : null; }
+const KAABA = [21.4225, 39.8262];
+function kmBetween(a, b, c, d) { const r = Math.PI / 180, h = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); }
+function qiblaDeg(lat, lng) { const r = Math.PI / 180, f1 = lat * r, f2 = KAABA[0] * r, dl = (KAABA[1] - lng) * r;
+  return (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / r + 360) % 360; }
+function jLoc() {
+  const g = geoLoc();
+  if (g) { let best = null, bd = 80; Object.keys(CITIES).forEach(c => { const k = kmBetween(g[0], g[1], CITIES[c][0], CITIES[c][1]); if (k < bd) { bd = k; best = c; } });
+    return { lat:g[0], lng:g[1], gps:true, name:best || 'Lokasi saya' }; }
+  const city = setting('city', 'Jakarta'), c = CITIES[city] || CITIES.Jakarta;
+  return { lat:c[0], lng:c[1], gps:false, name:city };
+}
+function jGeo() {
+  if (!navigator.geolocation) return jtoast('Perangkat ini belum mendukung lokasi. Memakai kota pilihan.');
+  jtoast('Mencari lokasi…');
+  navigator.geolocation.getCurrentPosition(p => {
+    setSetting('geo', { lat:+p.coords.latitude.toFixed(2), lng:+p.coords.longitude.toFixed(2), tz:Math.round(-new Date().getTimezoneOffset() / 60), at:Date.now() });
+    jtoast('Lokasi aktif. Waktu sholat mengikuti lokasimu'); route();
+  }, e => jtoast(e && e.code === 1 ? 'Izin lokasi ditolak. Memakai kota pilihan.' : 'Lokasi belum ditemukan. Memakai kota pilihan.'),
+  { enableHighAccuracy:false, timeout:12000, maximumAge:600000 });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-geo]')) jGeo(); });
+
 function prayerNow(date = new Date()) {
   const t = prayerTimes(date, setting('city', 'Jakarta')), m = date.getHours() * 60 + date.getMinutes();
   let cur = -1; PR.forEach((p, i) => { if (m >= t[p]) cur = i; });
@@ -295,7 +320,7 @@ function jlbTabs() {
   if (isKidP()) return [['taman', 'Beranda', 'home'], ['amal', 'Misi', 'star'], ['home', 'Gerak', 'glove'], ['belajar', 'Belajar', 'book'], ['saya', 'Saya', 'me']];
   return [['taman', tt('Garden','Taman'), 'home'], ['amal', 'Amal', 'check'], ['home', tt('Training','Latihan'), 'glove'], ['belajar', tt('Learn','Belajar'), 'book'], ['rekap', 'Rekap', 'progress'], ['saya', tt('Me','Saya'), 'me']];
 }
-const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', titik:'taman', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman', tadabbur:'belajar' };
+const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', titik:'taman', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman', tadabbur:'belajar', kiblat:'taman' };
 Object.assign(RENDER, {
   taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(['adult'], 'taman', () => renderTaman()),
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
@@ -317,6 +342,7 @@ Object.assign(RENDER, {
   surat:() => jlazy(['kids', 'teman'], 'surat', () => renderSurat()),
   jimon:() => jlazy(['kids', 'jimon', 'jimonpus'], 'jimon', () => renderJimonChat()),
   belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar()),
+  kiblat:() => isKidP() ? (location.hash = '#taman') : jlazy(['adult'], 'kiblat', () => renderKiblat()),
   tadabbur:() => isKidP() ? (location.hash = '#taman') : jlazy(['tadabburdata', 'tadabbur'], 'tadabbur', () => renderTadabbur()),
   tentang:() => jlazy(['tentang'], 'tentang', () => renderTentang()),
   donasi:() => jlazy(['tentang'], 'donasi', () => renderDonasi())
