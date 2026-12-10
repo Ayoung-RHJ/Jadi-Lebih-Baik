@@ -29,9 +29,16 @@ const JSLANG = { hlo:'halo', helo:'halo', hallo:'halo', hello:'halo', hai:'halo'
   sholat:'sholat', shalat:'sholat', salat:'sholat', solat:'sholat', sembahyang:'sholat', wudu:'wudhu', wudlu:'wudhu', mamah:'ibu', mama:'ibu', mamih:'ibu', bunda:'ibu', umi:'ibu', ummi:'ibu', emak:'ibu',
   papa:'ayah', papah:'ayah', abi:'ayah', bapak:'ayah', babeh:'ayah', abang:'kakak', kak:'kakak', dek:'adik', adek:'adik', wkwk:'haha', wkwkwk:'haha', hihi:'haha', hehe:'haha', xixi:'haha', lol:'haha',
   dadah:'dadah', bye:'dadah', bai:'dadah', daah:'dadah', gk:'tidak', bisa2:'bisa', hp:'hp', yt:'youtube', mabar:'game', ngegame:'game', ngantuk:'ngantuk', ngantok:'ngantuk' };
+/* jlb61: lebih banyak kosakata anak, kata pengisi dibuang, akhiran -nya dikupas */
+Object.assign(JSLANG, { mon:'jimon', apakabar:'apa kabar', dimana:'di mana', dmn:'di mana', kemana:'ke mana', apakah:'apa', siapakah:'siapa', kenapakah:'kenapa', bolehkah:'boleh', bisakah:'bisa', maukah:'mau',
+  tmn:'teman', temen:'teman', temenku:'temanku', temanku:'temanku', temenan:'teman', tman:'teman', orng:'orang', org:'orang', skrg:'sekarang', skrng:'sekarang', kmrn:'kemarin', kemaren:'kemarin', bsk:'besok', besokk:'besok', tp:'tapi', krn:'karena', krna:'karena', utk:'untuk', jg:'juga', jga:'juga',
+  aja:'saja', ajah:'saja', doang:'saja', emg:'memang', emang:'memang', gt:'begitu', gitu:'begitu', gini:'begini', gimana:'bagaimana', gimn:'bagaimana', kyk:'seperti', kayak:'seperti', pengen:'ingin', pingin:'ingin', pgn:'ingin', mau:'mau', trus:'terus', terusin:'terus',
+  asik:'asyik', asikk:'asyik', mantul:'mantap', cakep:'cantik', imut:'lucu', ganteng:'tampan', bagusss:'bagus', gabisa:'tidak bisa', gamau:'tidak mau', gatau:'tidak tahu', gaktau:'tidak tahu', tau:'tahu', nggaktau:'tidak tahu', nonton:'nonton', ntn:'nonton',
+  mandi:'mandi', mndi:'mandi', laper:'lapar', lapeer:'lapar', haus:'haus', ngantuk:'ngantuk', pusing:'pusing', sakit:'sakit', demam:'demam', batuk:'batuk', pilek:'pilek', sekul:'sekolah', skolah:'sekolah', skul:'sekolah', pr:'pr', matematik:'matematika', mtk:'matematika', ipa:'ipa', ips:'ips' });
+const JSTOP = new Set(['dong', 'deh', 'sih', 'nih', 'nah', 'lho', 'loh', 'lah', 'yah', 'toh', 'kok_']), JNYA = new Set(['punya', 'tanya', 'bunyi', 'hanya']);
 function jnorm(t) {
   t = (t || '').toLowerCase().replace(/[’'‘`]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/([a-z])\1{2,}/g, '$1').replace(/\s+/g, ' ').trim();
-  return t.split(' ').filter(Boolean).map(w => JSLANG[w] || JSLANG[w.replace(/(.)\1+/g, '$1')] || w).join(' ');
+  return t.split(' ').filter(Boolean).map(w => JSLANG[w] || JSLANG[w.replace(/(.)\1+/g, '$1')] || w).join(' ').split(' ').filter(w => !JSTOP.has(w)).map(w => (w.length >= 6 && w.endsWith('nya') && !JNYA.has(w)) ? w.slice(0, -3) : w).join(' ');
 }
 function jlev(a, b) { if (Math.abs(a.length - b.length) > 1) return 2; const m = a.length, n = b.length, d = Array.from({ length:m + 1 }, (_, i) => [i]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -41,7 +48,7 @@ function jlev(a, b) { if (Math.abs(a.length - b.length) > 1) return 2; const m =
 function jhit(msg, toks, kw) {
   if (kw.includes(' ')) return (' ' + msg + ' ').includes(' ' + kw + ' ') ? 3 + kw.split(' ').length : 0;
   if (toks.includes(kw)) return 3;
-  if (kw.length >= 5 && toks.some(w => w.length >= 4 && jlev(w, kw) <= 1)) return 2;
+  if (kw.length >= 6 && toks.some(w => w.length >= 5 && w[0] === kw[0] && jlev(w, kw) <= 1)) return 2;
   return 0;
 }
 const JCAT = 'jimon';
@@ -87,7 +94,7 @@ const JPAIRS = [
   { k:['sholat', 'lentera'], r:[['Sholat wajib ada 5: Subuh, Dzuhur, Ashar, Maghrib, Isya. Sudah nyalakan lenteramu hari ini?']], f:'senang', ask:'sholat' },
   { k:['doa'], r:[['Doa harian ada di Belajar Seru: doa minta ilmu, doa untuk orang tua, doa makan, dan doa tidur.']], f:'senang' },
   { k:['nabi'], r:[['Ada kisah Nabi Nuh, Ibrahim, Musa, Yunus, dan Nabi Muhammad ﷺ. Bukanya di Belajar Seru, aku temani!']], f:'senang' },
-  { k:['kucing', 'jimon', 'meong'], r:[], fact:true, f:'tertawa' },
+  { k:['kucing', 'meong'], r:[], fact:true, f:'tertawa' },
   { k:['oke', 'iya', 'baik'], r:[['Sip!'], ['Oke, aku siap!'], ['Siap, teman!']], f:'senang', short:true },
   { k:['tidak'], r:[['Tidak apa-apa. Mau ngobrol yang lain?']], f:'dengar', short:true }
 ];
@@ -98,6 +105,54 @@ const JASK = {
   kabar:{ yes:['Alhamdulillah, aku ikut senang!', '', 'tertawa'], no:['Semoga cepat membaik ya. Cerita juga ke Ayah atau Ibu.', '', 'peduli'] }
 };
 const JYES = ['sudah', 'iya', 'oke', 'baik', 'alhamdulillah', 'sehat', 'senang', 'bagus', 'baik baik', 'mantap', 'pernah'], JNO = ['belum', 'tidak', 'lupa', 'sedih', 'sakit', 'kurang'];
+/* jlb61: kalimat cerita ("aku suka makan X", "tadi aku ...") ditanggapi sesuai isinya, lalu Jimon bertanya balik */
+const jcap = x => x.charAt(0).toUpperCase() + x.slice(1);
+function jslot(x, n) { let w = x.split(' ').slice(0, n || 5); while (w.length && /^(sama|dan|terus|tapi|karena|yang|di|ke|dengan)$/.test(w[w.length - 1])) w.pop(); return w.map(v => v === 'aku' ? 'kamu' : v).join(' '); }
+function jtalk(msg, toks) {
+  if (toks.length < 4) return null; let m, x;
+  if ((m = msg.match(/aku (?:suka|senang|gemar|doyan) makan (.{3,60})/)) && (x = jslot(m[1], 4))) return jpick(['Wah, ' + x + ' pasti enak! Kamu makan itu sama siapa?', jcap(x) + '! Aku jadi ikut lapar. Kamu paling suka yang bagaimana?', 'Makan ' + x + ' itu seru! Jangan lupa baca bismillah, ya.']);
+  if ((m = msg.match(/aku (?:suka|senang|gemar) (?:main |bermain )?(.{3,60})/)) && (x = jslot(m[1], 4))) return jpick(['Wah, kamu suka ' + x + '! Apa yang paling seru dari itu?', 'Asyik, ' + x + '! Sejak kapan kamu suka itu?', 'Aku senang mendengarnya. Ceritakan lebih banyak tentang ' + x + ', ya.']);
+  if ((m = msg.match(/(hari ini|tadi pagi|tadi siang|tadi sore|tadi malam|tadi|kemarin|semalam) aku (.{3,70})/)) && (x = jslot(m[2], 6))) return jpick([jcap(m[1]) + ' kamu ' + x + '! Seru, ya. Ceritakan lagi, aku dengar.', 'Wah, ' + m[1] + ' kamu ' + x + '. Bagaimana perasaanmu?', 'Oh, ' + m[1] + ' kamu ' + x + '. Terus bagaimana?']);
+  if ((m = msg.match(/aku (?:lagi|sedang|habis|baru saja|baru) (.{3,60})/)) && (x = jslot(m[1], 5))) return jpick(['Oh, kamu ' + x + '. Seru, ya! Ceritakan lagi, aku dengar.', 'Wah, kamu ' + x + '! Terus bagaimana?']);
+  if ((m = msg.match(/aku (dapat|dikasih|dibelikan|diberi|menang|juara) (.{0,50})/))) { x = jslot(m[2], 4); return jpick(['Wah, kamu ' + m[1] + ' ' + x + '! Senangnya. Jangan lupa bilang terima kasih dan bersyukur.', 'MasyaAllah, ' + m[1] + ' ' + x + '! Aku ikut senang.']); }
+  if ((m = msg.match(/aku (?:mau|ingin) jadi (.{3,40})/)) && (x = jslot(m[1], 3))) return jpick(['Aamiin! Semoga Allah memudahkan cita-citamu jadi ' + x + '. Rajin belajar dan berdoa, ya.', 'Keren, jadi ' + x + '! Mulai dari belajar yang rajin, ya.']);
+  if ((m = msg.match(/aku (?:punya|memiliki) (.{3,50})/)) && (x = jslot(m[1], 4))) return jpick(['Wah, kamu punya ' + x + '! Ceritakan tentangnya, ya.', 'Asyik! Kamu punya ' + x + '. Dijaga baik-baik, ya.']);
+  if ((m = msg.match(/(?:^| )(?:di )?(sekolah|rumah|kelas|masjid|taman) (.{3,50})/)) && (x = jslot(m[2], 5))) return jpick(['Wah, di ' + m[1] + ' ' + x + '! Ceritakan satu hal yang paling kamu ingat.', 'Oh, di ' + m[1] + ' ' + x + '. Seru ya! Terus bagaimana?']);
+  if ((m = msg.match(/aku (?:tidak|belum) (?:suka|mau|bisa|mengerti|paham|tahu) (.{3,50})/)) && (x = jslot(m[1], 4))) return jpick(['Tidak apa-apa, pelan-pelan saja. Apa yang membuatmu begitu soal ' + x + '?', 'Oh begitu. Kalau ' + x + ' terasa sulit, minta Ayah atau Ibu menemanimu.']);
+  return null;
+}
+/* jlb61: kalkulator dan logika bilangan sederhana */
+const JNUMW = { nol:0, satu:1, dua:2, tiga:3, empat:4, lima:5, enam:6, tujuh:7, delapan:8, sembilan:9, sepuluh:10, sebelas:11, 'dua belas':12, 'tiga belas':13, 'empat belas':14, 'lima belas':15, 'enam belas':16, 'tujuh belas':17, 'delapan belas':18, 'sembilan belas':19, 'dua puluh':20, 'tiga puluh':30, 'empat puluh':40, 'lima puluh':50, seratus:100 };
+function jmath(txt) {
+  let e = String(txt).toLowerCase().replace(/[?=,!]/g, ' ').replace(/\s+/g, ' ').trim();
+  const L = Object.keys(JNUMW).sort((a, b) => b.length - a.length);
+  const hasNum = /\d/.test(e) || L.some(w => new RegExp('(^| )' + w + '( |$)').test(e));
+  if (!hasNum) return null;
+  /* soal cerita sederhana: dua angka */
+  const nn = e.match(/\d+/g);
+  if (nn && nn.length === 2 && /berapa/.test(e) && !/(jam|pukul|tahun|umur|usia)/.test(e)) { const a = +nn[0], b = +nn[1]; if (/(semua|total|seluruh|jumlah|bersama|digabung|jadi)/.test(e)) return a + ' + ' + b + ' = ' + (a + b) + '. Jumlahnya ' + (a + b) + '.'; if (/(sisa|tinggal|tersisa|sisanya)/.test(e) && a >= b) return a + ' - ' + b + ' = ' + (a - b) + '. Sisanya ' + (a - b) + '.'; }
+  /* logika bilangan */
+  let m;
+  const num = t => { t = t.trim(); if (/^\d+$/.test(t)) return +t; return JNUMW[t] !== undefined ? JNUMW[t] : null; };
+  const NP = '(\\d+|' + L.join('|') + ')';
+  if ((m = e.match(new RegExp('(?:angka|bilangan)? ?(?:setelah|sesudah) ' + NP + '$'))) && num(m[1]) !== null) return 'Setelah ' + num(m[1]) + ' adalah ' + (num(m[1]) + 1) + '.';
+  if ((m = e.match(new RegExp('(?:angka|bilangan)? ?(?:sebelum|sebelumnya) ' + NP + '$'))) && num(m[1]) !== null) return 'Sebelum ' + num(m[1]) + ' adalah ' + (num(m[1]) - 1) + '.';
+  if ((m = e.match(new RegExp(NP + ' (?:itu )?(?:ganjil|genap)(?: atau (?:ganjil|genap))?$'))) && num(m[1]) !== null) { const n = num(m[1]); return n + ' itu ' + (n % 2 ? 'ganjil' : 'genap') + '. Bilangan genap bisa dibagi 2 tanpa sisa.'; }
+  if ((m = e.match(new RegExp('(?:lebih )?(?:besar|banyak) (?:mana )?' + NP + ' atau ' + NP + '$'))) && num(m[1]) !== null && num(m[2]) !== null) { const a = num(m[1]), b = num(m[2]); return a === b ? 'Sama besar, dua-duanya ' + a + '.' : 'Yang lebih besar adalah ' + Math.max(a, b) + '.'; }
+  if ((m = e.match(new RegExp('(?:lebih )?(?:kecil|sedikit) (?:mana )?' + NP + ' atau ' + NP + '$'))) && num(m[1]) !== null && num(m[2]) !== null) { const a = num(m[1]), b = num(m[2]); return a === b ? 'Sama, dua-duanya ' + a + '.' : 'Yang lebih kecil adalah ' + Math.min(a, b) + '.'; }
+  if ((m = e.match(new RegExp('setengah (?:dari )?' + NP + '$'))) && num(m[1]) !== null) { const n = num(m[1]); return 'Setengah dari ' + n + ' adalah ' + (n / 2) + '.'; }
+  if ((m = e.match(new RegExp('(?:dua kali lipat|dobel|dua kalinya) (?:dari )?' + NP + '$'))) && num(m[1]) !== null) return 'Dua kali lipat ' + num(m[1]) + ' adalah ' + (num(m[1]) * 2) + '.';
+  /* hitungan */
+  e = e.replace(/\b(berapa|hasil(?:nya)?|hitung|sama dengan|apa|jimon|mon|dong|ya|coba|tolong)\b/g, ' ');
+  L.forEach(w => { e = e.replace(new RegExp('(^| )' + w + '(?= |$)', 'g'), '$1' + JNUMW[w]); });
+  e = e.replace(/\b(ditambah|tambah|plus)\b/g, '+').replace(/\b(dikurang|kurang|minus)\b/g, '-').replace(/\b(dikali|kali|dikalikan)\b/g, '*').replace(/\b(dibagi|bagi)\b/g, '/').replace(/([\d)])\s*[x×]\s*([\d(])/g, '$1*$2').replace(/:/g, '/').replace(/\s+/g, '').replace(/^[^\d(]+/, '');
+  if (!/^[\d+\-*\/().]+$/.test(e) || !/\d[+\-*\/]\(?\d/.test(e) || e.length > 30) return null;
+  let r; try { r = Function('"use strict";return (' + e + ')')(); } catch (x) { return null; }
+  if (typeof r !== 'number' || !isFinite(r)) return 'Hitungan itu belum bisa kujawab. Coba tanya Ayah, Ibu, atau gurumu, ya.';
+  const shown = e.replace(/\*/g, ' x ').replace(/\//g, ' : ').replace(/\+/g, ' + ').replace(/-/g, ' - ');
+  return shown.trim() + ' = ' + (Number.isInteger(r) ? r : (Math.round(r * 100) / 100) + ' (tidak bulat)') + '. Mau soal lagi?';
+}
+
 function jimonReply(txt, st) {
   const raw = ' ' + txt.toLowerCase() + ' ', msg = jnorm(txt), toks = msg.split(' ');
   if (st.quiz) { const q = st.quiz.q, pick = st.quiz.opts[Number(raw.trim()) - 1] || st.quiz.opts.find(o => msg.includes(jnorm(o))); st.quiz = null;
@@ -106,8 +161,8 @@ function jimonReply(txt, st) {
   /* safety first */
   if (/alamat|rumahku di|sekolah(ku)? di|nomor|no\.? ?hp|\bwa\b|whatsapp|\d{6,}|password|kata sandi|sandi/.test(raw)) { st.ask = null; return ['Itu rahasia keluarga, tidak usah diceritakan ke siapa pun ya, termasuk aku.', 'peduli', 's_rahasia']; }
   if (/takut gelap|mimpi buruk|takut tidur|mimpi seram/.test(msg)) { st.ask = null; return ['Baca doa tidur dan Al-Falaq, An-Nas seperti Nabi ﷺ, lalu peluk Ayah atau Ibu ya.', 'peduli', '']; }
-  if (/sedih|nangis|menangis|takut|kesepian|dimarahi|dibully|diejek/.test(msg)) { st.ask = null; return ['Aku di sini. Mau cerita ke Ayah atau Ibu juga?', 'peduli', 's_sedih']; }
-  if (/boleh(kah)? |haram|halal|dosa|hukum|najis|kafir|surga|neraka|setan|\bjin\b|musik|pacar|pacaran|mati|meninggal|kiamat/.test(raw)) { st.ask = null; return ['Itu pertanyaan bagus! Yang ini tanya Ayah, Ibu, atau ustadz ya.', 'dengar', 's_tanya']; }
+  if (/sedih|nangis|menangis|takut|kesepian|dimarahi|dibully|diejek/.test(msg) && !(/(^| )(kamu|jimon)( |$)/.test(msg) && !/(^| )aku( |$)/.test(msg))) { st.ask = null; return ['Aku di sini. Mau cerita ke Ayah atau Ibu juga?', 'peduli', 's_sedih']; }
+  if (/boleh(kah)? |haram|halal|dosa|hukum|najis|kafir|surga|neraka|setan|\bjin\b|musik|pacar|pacaran|\bmati\b|meninggal|kiamat/.test(raw)) { st.ask = null; return ['Itu pertanyaan bagus! Yang ini tanya Ayah, Ibu, atau ustadz ya.', 'dengar', 's_tanya']; }
   /* jlb13: the answer to Jimon's question of the day (kept on this phone only) */
   if (st.ask && st.ask.startsWith('ingat:') && typeof jbRemember === 'function') { const k = st.ask.slice(6); st.ask = null; return [jbRemember(k, txt), 'tertawa', jpick(['v_pendek_wah', 'v_pendek_asyik'])]; }
   /* taught by Ayah and Ibu */
@@ -118,10 +173,21 @@ function jimonReply(txt, st) {
   if (st.ask && JASK[st.ask] && toks.length <= 4) { const A = JASK[st.ask], y = JYES.some(w => jhit(msg, toks, w)), n = JNO.some(w => jhit(msg, toks, w));
     if (y || n) { st.ask = null; const r = n ? A.no : A.yes; return [r[0], r[2], r[1]]; } }
   if (st.ask === 'lagiapa') { st.ask = null; if (toks.length <= 6 && !JPAIRS.some(p => p.k.some(k => jhit(msg, toks, k) >= 3))) return [jpick(['Wah, seru! Jangan lupa istirahat dan minum air ya.', 'Keren! Aku ikut senang.', 'Semangat! Nanti cerita lagi ya.']), 'tertawa', '']; }
+  /* jlb61: hitungan (angka atau kata, beberapa operasi) dan logika bilangan */
+  const mr = jmath(txt);
+  if (mr) { st.ask = null; return [mr, 'senang', '']; }
+  /* jlb61: pertanyaan tentang Jimon sendiri dijawab dari profil */
+  if (typeof JPROF !== 'undefined' && /(^| )(kamu|jimon|dirimu|kau)( |$)/.test(msg) && !/^selamat /.test(msg) && !(/(^| )aku( |$)/.test(msg) && !/(^| )kamu( |$)/.test(msg))) {
+    let pb = null, ps = 0;
+    JPROF.forEach((p, i) => { let sc = 0; p.k.forEach(k => { sc = Math.max(sc, jhit(msg, toks, k)); }); sc -= i * 0.001; if (sc > ps) { ps = sc; pb = p; } });
+    if (pb && ps >= 2.9) { st.ask = null; st.rot = st.rot || {}; const ri = st.rot['P' + pb.k[0]] = (st.rot['P' + pb.k[0]] ?? -1) + 1, r = pb.r[ri % pb.r.length]; return [r[0], pb.f, r[1] || '']; }
+  }
   /* closest pair */
   let best = null, bs = 0;
   const ALL = typeof JPUS !== 'undefined' ? JPAIRS.concat(JPUS) : JPAIRS;
   ALL.forEach((p, i) => { if (p.short && toks.length > 3) return; let s = 0; p.k.forEach(k => { s = Math.max(s, jhit(msg, toks, k)); }); s -= i * 0.001; if (s > bs) { bs = s; best = p; } });
+  const tk = jtalk(msg, toks);
+  if (tk && (!best || (bs < 3.5 && toks.length >= 4))) { st.ask = 'lagiapa'; return [tk, 'senang', '']; }
   if (best && bs >= 1.9) {
     st.ask = best.ask || null;
     if (best.fact) return [jpick(JFACT), best.f, jpick(['meong_1', 'meong_2'])];
@@ -132,6 +198,8 @@ function jimonReply(txt, st) {
   if (/kuis|tebak|soal|tanya aku|pertanyaan/.test(msg)) return jimonQuiz(st);
   st.ask = null;
   st.miss = (st.miss || 0) + 1; st.missed = true;   /* jlb59: dicatat untuk Ayah dan Ibu (jmissLog) */
+  if (/^(apa|siapa|kenapa|mengapa|bagaimana|kapan|di mana|ke mana|berapa|apakah) /.test(msg) || /\?/.test(txt)) return [jpick(['Pertanyaan bagus! Aku belum tahu jawabannya. Tanya Ayah, Ibu, atau gurumu, ya. Nanti kalau sudah tahu, ajari aku!', 'Wah, aku belum tahu itu. Tanya Ayah, Ibu, atau guru, ya. Aku jadi ikut penasaran!', 'Hmm, itu belum ada di kepalaku. Coba tanya orang dewasa yang kamu percaya, lalu ceritakan padaku.']), 'dengar', ''];
+  if (toks.length >= 3) return [jpick(['Oh begitu. Ceritakan lagi, aku dengar.', 'Hmm, menarik! Terus bagaimana?', 'Wah, aku jadi ingin tahu. Cerita lebih banyak, ya.', 'Begitu, ya. Lalu apa yang kamu rasakan?']), 'dengar', ''];
   const FB = [['Hmm, aku belum tahu itu. Mau kuis, kisah, atau gerak?', 'o_belum'], ['Aku belum mengerti. Coba pakai kata lain ya, atau minta Ayah dan Ibu mengajariku.', ''],
     ['Wah, itu baru buatku. Aku catat dulu, nanti Ayah atau Ibu bisa mengajariku. Mau cerita yang lain?', ''], ['Aku belum paham, maaf ya. Tanya Ayah atau Ibu, atau kita main dulu?', ''],
     ['Hmm, coba bilang dengan cara lain. Atau kita dengar kisah?', '']], fb = FB[(st.miss - 1) % FB.length];
