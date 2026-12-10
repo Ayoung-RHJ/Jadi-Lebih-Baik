@@ -11,13 +11,13 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb60';
+const VER = 'jlb61';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v4';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb60', 'css/jlb.css?v=jlb60',
-  'js/core.js?v=jlb60', 'js/sync.js?v=jlb60', 'js/figures.js?v=jlb60', 'js/data.js?v=jlb60', 'js/engine.js?v=jlb60',
-  'js/calendar.js?v=jlb60', 'js/dalil_data.js?v=jlb60', 'js/journal.js?v=jlb60', 'js/ui.js?v=jlb60', 'js/player.js?v=jlb60',
-  'js/handwrap.js?v=jlb60', 'js/workouts.js?v=jlb60', 'js/jlb_core.js?v=jlb60', 'js/jlb_gerak.js?v=jlb60', 'js/boot.js?v=jlb60',
+  'css/app.css?v=jlb61', 'css/jlb.css?v=jlb61',
+  'js/core.js?v=jlb61', 'js/sync.js?v=jlb61', 'js/figures.js?v=jlb61', 'js/data.js?v=jlb61', 'js/engine.js?v=jlb61',
+  'js/calendar.js?v=jlb61', 'js/dalil_data.js?v=jlb61', 'js/journal.js?v=jlb61', 'js/ui.js?v=jlb61', 'js/player.js?v=jlb61',
+  'js/handwrap.js?v=jlb61', 'js/workouts.js?v=jlb61', 'js/jlb_core.js?v=jlb61', 'js/jlb_gerak.js?v=jlb61', 'js/boot.js?v=jlb61',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
