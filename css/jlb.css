@@ -439,7 +439,7 @@ body.jaudio .jqari{display:block}
 .jletter u{text-decoration-color:#F2B705;text-decoration-thickness:3px}
 .jletter .sign{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:4px;text-align:right;font-size:24px}
 .jletter .paw{height:70px;width:auto;transform:rotate(-14deg);animation:kapop .5s ease-out .9s both}
-.jb.jwa{background:#1FA855;color:#fff}
+.jb.jwshare{background:#1FA855;color:#fff}
 .jsoon{background:linear-gradient(135deg,#0F1D3D,#2A1F5C);color:#fff}.jsoon .jmut,.jsoon h2{color:#E6EBF5}
 @media (prefers-reduced-motion:reduce){.ka-hop>img,img.ka-hop,.ka-rise,.ka-star,.jm-eat,.jzz,.jlvup i,.jg-tail,.jg-pops span,.jletter,.jletter .paw,.pop,.ka-opts button.ok{animation:none}}
 
@@ -901,3 +901,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .kb-k u{display:block;width:100%;height:5px;background:#F2B705;margin-top:-6px}
 .kb.ok{box-shadow:0 0 0 4px rgba(11,107,87,.35),0 2px 12px rgba(15,29,61,.1)}
 @media (prefers-reduced-motion:reduce){.kb{transition:none}}
+/* jlb66: chip emas terbaca di mode gelap; ubin pintasan tidak boleh gepeng */
+:root[data-theme="dark"] .jpill.gold{color:#5A3B00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jpill.gold{color:#5A3B00}}
+.hs .hsc{min-height:132px}
