@@ -95,13 +95,13 @@ function renderKidHome() {
   ${typeof rasaCard === 'function' ? rasaCard() : ''}
   <section class="jcard" id="jlantSec" style="background:var(--jkidcard)"><div class="jrow sp"><h2>Lentera sholat</h2><span class="jpill">${lit} dari 5</span></div><div class="jlant">${lan}</div>
     <span class="jmut">Nyalakan lentera setelah sholat. Setiap lentera +10 XP.</span></section>
-  <div class="jgrid2">
-    <a class="jcard" href="#amal" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('rapikan')}<b>Misi hari ini</b><span class="jmut">${(() => { const l = kidMisList(); return l.filter(m => (d.m || {})[m]).length + ' dari ' + l.length; })()} selesai</span></a>
-    <a class="jcard" href="#belajar" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ilmu')}<b>Belajar Seru</b><span class="jmut">Lanjutkan petualangan</span></a>
-    <a class="jcard" href="#home" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ninja')}<b>Gerak bersama Jimon</b><span class="jmut">+10 XP tiap sesi</span></a>
-    <a class="jcard" href="#jimon" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('telepon')}<b>Ngobrol dengan Jimon</b><span class="jmut">Jimon menunggumu</span></a>
-    <a class="jcard" href="#belajar/kisah" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('cerita_anak', '', 'baca')}<b>Kisah Akhlak</b><span class="jmut">${(() => { const A = jget('learn2', {}) || {}; return Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length; })()} dari 10 kisah</span></a>
-    <a class="jcard" href="#main" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><img class="jic" src="${jimg('jimon/barang/b_bola_benang.webp')}" alt="" width="44" height="44"><b>Main bersama Jimon</b><span class="jmut">${typeof jimonState === 'function' ? jimonState().left + ' kali lagi hari ini' : '3 kali sehari'}</span></a></div>
+  <div class="jgrid3">
+    <a class="jcard" href="#amal" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('rapikan')}<b>Misi</b><span class="jmut">${(() => { const l = kidMisList(); return l.filter(m => (d.m || {})[m]).length + '/' + l.length; })()} selesai</span></a>
+    <a class="jcard" href="#belajar" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ilmu')}<b>Belajar</b><span class="jmut">Seru</span></a>
+    <a class="jcard" href="#home" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('ninja')}<b>Gerak</b><span class="jmut">+10 XP</span></a>
+    <a class="jcard" href="#jimon" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('telepon')}<b>Ngobrol</b><span class="jmut">Dengan Jimon</span></a>
+    <a class="jcard" href="#belajar/kisah" style="text-decoration:none;color:inherit;background:var(--jkidcard)">${jicon('cerita_anak', '', 'baca')}<b>Kisah</b><span class="jmut">${(() => { const A = jget('learn2', {}) || {}; return Object.keys(A).filter(k => k.startsWith('ka:') && A[k].done).length; })()}/10 kisah</span></a>
+    <a class="jcard" href="#main" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><img class="jic" src="${jimg('jimon/barang/b_bola_benang.webp')}" alt="" width="44" height="44"><b>Main</b><span class="jmut">${typeof jimonState === 'function' ? jimonState().left + ' kali lagi' : '3 kali'}</span></a></div>
   <a class="jcard" href="#peti" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center;background:var(--jkidcard)"><img src="${jimg('anak/star_jar.webp')}" alt="" width="70" height="70"><span><h2>Toples bintang: ${pt.bal} XP</h2><span class="jmut">${fri ? 'Hari ini Jumat! Peti Jumat terbuka.' : 'Tukar jadi waktu main di Peti Jumat'}</span></span></a>
   </div>`;
 }
