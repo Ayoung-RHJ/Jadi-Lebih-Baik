@@ -95,7 +95,7 @@ function renderKidHome() {
   const fri = now.getDay() === 5;
   const surat = typeof suratOpen === 'function' && suratOpen() && (fri || ([6, 0].includes(now.getDay()) && suratSticker()));
   $('#v-taman').innerHTML = `<div class="jw jkidw">
-  <section class="jhero" style="min-height:330px;justify-content:flex-start"><img class="bg" src="${jimg('langit/sky_' + skyNow(now) + '.webp')}" alt="" fetchpriority="high">
+  <section class="jhero" style="min-height:330px;justify-content:flex-start"><img class="bg kid" src="${jimg('langit/kid_' + skyNow(now) + '.webp')}" alt="" fetchpriority="high">
     <div class="jrow" style="justify-content:space-between"><span class="jpill">${pt.bal} XP</span><span class="jpill">Level ${levelOf(xpTotal()).l}</span></div>
     <h1 style="margin-top:10px">Halo, ${esc(PROF.name)}!</h1><span style="opacity:.9">${hijriTxt(hijri(now))}</span>
     <a href="#saya" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%)" aria-label="Ke kamar Jimon">${dirt ? `<img src="${jimg('jimon/keadaan/j_debu.webp')}" alt="Jimon berdebu" width="170" height="165">` : jimonHTML({ face, wear:jWear(J.wear), w:160, blink:true, cls:'jbreathe' })}</a>
