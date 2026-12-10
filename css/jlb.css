@@ -910,8 +910,8 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jacct .jchip{flex:none;min-height:44px}
 .jacct .jchip[aria-selected="true"]{background:var(--jb);border-color:var(--jb);color:#fff}
 .jacc{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* jlb68: pintasan anak 3x2 kotak */
-.jgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.jgrid3>.jcard{aspect-ratio:1/1;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:104px}
-.jgrid3>.jcard b{font-size:.95rem;line-height:1.1}.jgrid3>.jcard .jmut{font-size:.72rem;line-height:1.15}
-.jgrid3>.jcard .jic,.jgrid3>.jcard img{width:44px;height:44px}
+/* jlb68: pintasan anak, 6 ikon sebaris */
+.jgrid3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.jgrid3>.jcard{padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;min-height:76px;border-radius:16px}
+.jgrid3>.jcard b{font-size:.68rem;line-height:1.1;overflow-wrap:anywhere}.jgrid3>.jcard .jmut{display:none}
+.jgrid3>.jcard .jic,.jgrid3>.jcard img{width:40px;height:40px}
