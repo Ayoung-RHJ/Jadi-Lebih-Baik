@@ -905,3 +905,8 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 :root[data-theme="dark"] .jpill.gold{color:#5A3B00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jpill.gold{color:#5A3B00}}
 .hs .hsc{min-height:132px}
+/* jlb67: Hiasan Jimon per tab */
+.jacct{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px 0}.jacct::-webkit-scrollbar{display:none}
+.jacct .jchip{flex:none;min-height:44px}
+.jacct .jchip[aria-selected="true"]{background:var(--jb);border-color:var(--jb);color:#fff}
+.jacc{grid-template-columns:repeat(3,minmax(0,1fr))}
