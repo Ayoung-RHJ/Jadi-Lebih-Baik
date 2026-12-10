@@ -138,11 +138,10 @@ function bekalHadith(now) {
   return pool[(h + BK.n) % pool.length];
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-bkmore]')) { BK.n++; renderTaman(); } });
-/* Tadabbur Alam (jlb55): blok di bawah Catatan cepat; hitungan dari perangkat ini (tdCount di jlb_core.js) */
+/* Tadabbur Alam (jlb55, ilustrasi jlb57): blok di bawah Catatan cepat; hitungan dari perangkat ini (tdCount di jlb_core.js) */
 function tdBeranda() {
   const n = tdCount(), pct = Math.round(n / TD_N * 100);
-  return `<a class="tdb" href="#tadabbur" aria-label="Tadabbur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><svg class="tdb-i" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#9FB3E8" stroke-width="1.6" fill="none"><path d="M24 24 10 12M24 24 38 10M24 24 40 34M24 24 14 40"/></g><g fill="#F2B705"><circle cx="24" cy="24" r="5"/></g><g fill="#7C9CFF"><circle cx="10" cy="12" r="3.2"/><circle cx="38" cy="10" r="3.2"/><circle cx="40" cy="34" r="3.2"/><circle cx="14" cy="40" r="3.2"/></g></svg>
-    <span class="tdb-t"><b>Tadabbur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
+  return `<a class="tdb" href="#tadabbur" aria-label="Tadabbur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><span class="tdb-t"><b>Tadabbur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
 }
 function berandaTop(d, now, hb) {
   const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
