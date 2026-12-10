@@ -60,9 +60,11 @@ function tdStage() {
     labels += lab(r[1].toUpperCase(), x, y + dd / 2 + 4, lv === 1 ? 12 : 11, 800, col, on(i) ? 1 : 0.3); });
   let doneN = 0;
   G.cores.forEach(c => { const col = TD.B[c.r][2], x = sx(c.x), y = sy(c.y), dn = !!(D[c.id] && D[c.id].ok), dd = 8 + z * 8; if (dn) doneN++;
+    { const ns = Math.round(60 + 70 * z); nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-topik.webp" style="left:${(x - ns / 2).toFixed(0)}px;top:${(y - ns / 2).toFixed(0)}px;width:${ns}px;height:${ns}px;opacity:${on(c.r) ? (sel === c.id ? 1 : 0.85) : 0.12}" loading="lazy" decoding="async">`; }
     nodes += btn(x, y, 44, dd, dn ? '#F2B705' : col, dn ? '0 0 14px 5px rgba(242,183,5,.6)' : `0 0 8px 2px ${col}88`, sel === c.id ? '2px solid #FFFFFF' : '2px solid transparent', on(c.r) ? 1 : 0.2, lv === 1 ? 'none' : 'auto', c.title + (dn ? ', sudah kurenungi' : ''), `data-core="${c.id}"`);
     if (lv >= 2 || sel === c.id) labels += lab(c.sh, x, y + dd / 2 + 4, 11, 700, '#E6ECFF', on(c.r) ? 1 : 0.3); });
   if (lv === 3 && op) { const p = N[op]; p.kids.forEach(kid => { const k = N[kid], x = sx(k.x), y = sy(k.y), col = TD.B[k.r][2]; dOr += L(p, k); if (sel === kid) dHi += L(p, k);
+    nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-kecil.webp" style="left:${(x - 24).toFixed(0)}px;top:${(y - 24).toFixed(0)}px;width:48px;height:48px;opacity:${sel === kid ? 1 : 0.8}" loading="lazy" decoding="async">`;
     nodes += btn(x, y, 32, 11, k.type === 'P' ? col : '#FFFFFF', `0 0 6px 1px ${col}99`, sel === kid ? '2px solid #F2B705' : '2px solid transparent', 1, 'auto', (k.type === 'P' ? 'Ayat paralel: ' : 'Ayat kauniyah: ') + k.title, `data-sat="${kid}"`);
     if (sel === kid) labels += lab(k.title.length > 18 ? k.title.slice(0, 17) + '…' : k.title, x, y + 12, 11, 700, '#FFE08A', 1); }); }
   /* kartu */
