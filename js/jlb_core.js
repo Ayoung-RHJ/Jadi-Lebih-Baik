@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER = 'jlb62';
+const JLB_VER = 'jlb63';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -349,15 +349,11 @@ function jlbMerge(k, local, remote) {
 
 /* ---------- Ayat audio ----------
    Streams verse-by-verse recordings from everyayah.com (free for non-commercial use, reciter credited).
-   To host the files yourself instead, upload img/jlb/audio/SSSAAA.mp3 plus img/jlb/audio/qari.json
-   ({"name":..., "sumber":...}); that file then takes over. The device voice never reads the Quran. */
+   The device voice never reads the Quran. */
 let QARI = { name:'Syaikh Mishary Rashid Alafasy', sumber:'everyayah.com', base:'https://everyayah.com/data/Alafasy_128kbps/' }, JPLAY = null;
 function qariOn(q) { QARI = q; document.body.classList.add('jaudio');
   document.documentElement.style.setProperty('--qari', JSON.stringify('Tilawah: ' + q.name + (q.sumber ? ' · ' + q.sumber : ''))); }
 qariOn(QARI);
-fetch(JIMG + 'audio/qari.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(q => {
-  if (q && q.name) qariOn(Object.assign({ base:JIMG + 'audio/' }, q));
-});
 function listenBtn(a) { return a && a.s ? `<button type="button" class="jb ghost jlisten" data-listen="${a.s}:${a.a}:${a.b || a.a}" aria-pressed="false">Dengarkan</button><span class="jsrc jqari"></span>` : ''; }
 const pad3 = n => String(n).padStart(3, '0');
 function stopListen() { if (!JPLAY) return; JPLAY.au.pause(); JPLAY.btn.setAttribute('aria-pressed', 'false'); JPLAY.btn.textContent = 'Dengarkan'; JPLAY = null; }

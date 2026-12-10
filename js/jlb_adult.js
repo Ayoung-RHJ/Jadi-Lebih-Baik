@@ -98,7 +98,7 @@ function renderTaman() {
     return `<button data-jam="${i}" class="sk ${s.f ? 'done' : ''} ${lock ? 'lock' : ''}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 72%),url(${jimg('sholat/langit_' + p + '.webp')})" aria-current="${i === open}" ${lock ? 'disabled' : ''} aria-label="${PRN[p]} ${hm(P.t[p])}, ${done} dari ${parts.length}">${PRN[p]}<small>${hm(P.t[p])}</small><small>${d.h ? 'berhalangan' : done + '/' + parts.length}</small></button>`;
   }).join('');
   const op = PR[open], s = (d.s || {})[op] || {};
-  const chip = (k, t) => `<button class="jchip" data-amk="${op}:${k}" aria-pressed="${!!s[k]}">${k === 'f' ? `<img src="${jimg('sholat/ikon_fardhu.webp')}" alt="" width="36" height="36" onerror="this.remove()">` : k === 'j' ? `<img src="${jimg('sholat/ikon_berjamaah.webp')}" alt="" width="54" height="34" onerror="this.remove()">` : ''}${t}</button>`;
+  const chip = (k, t) => `<button class="jchip" data-amk="${op}:${k}" aria-pressed="${!!s[k]}">${t}</button>`;
   const sheet = d.h ? `<p class="jmut">Hari ini ditandai berhalangan. Tidak dihitung kurang, dan hanya kamu yang melihatnya.</p>`
     : `<div class="jtick">${rw && RAWATIB[op].includes('q') ? chip('q', 'Qabliyah') : ''}${chip('f', 'Fardhu')}${chip('j', 'Berjamaah')}${rw && RAWATIB[op].includes('b') ? chip('b', 'Ba’diyah') : ''}</div>`;
   const hb = myHabits(), J = jalanState(), st = STOPS[J.stop], p40 = jget('40', null);
