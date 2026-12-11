@@ -7,7 +7,7 @@ const TD_STEPS = [0.32, 0.62, 1.2], TD_LV = ['Jauh', 'Sedang', 'Dekat'];
 const TD_TABS = [['ayat', 'Ayat*'], ['tafsir', 'Tafsir*'], ['sains', 'Sains*'], ['praktik', 'Praktik*'], ['sumber', 'Sumber']];
 const TD_KINDS = ['Ayat atau terjemah', 'Tafsir', 'Sains', 'Lainnya'];
 const TD_AIR = [['Menguap', 'Panas Matahari mengubah air laut dan permukaan bumi menjadi uap air yang naik ke atmosfer.'], ['Awan', 'Uap naik, mendingin, lalu mengembun di sekitar partikel kecil dan membentuk awan.'], ['Hujan', 'Tetes air di awan membesar sampai terlalu berat, lalu jatuh sebagai hujan.'], ['Mengalir', 'Air meresap ke tanah dan mengalir lewat sungai kembali ke laut. Daur pun berulang.']];
-let TDM = { z: 0.32, px: 0, py: 0, sel: 'H-01', fl: -1, trail: ['H-01'] }, TDT = null, TDG = null, TDDRAG = null, TDMOVED = false;
+let TDM = { hide: false, z: 0.32, px: 0, py: 0, sel: 'H-01', fl: -1, trail: ['H-01'] }, TDT = null, TDG = null, TDDRAG = null, TDMOVED = false;
 
 function tdGraph() {
   if (TDG) return TDG;
@@ -84,12 +84,12 @@ function tdStage() {
       <button class="tdbtn" data-go="${sn.parent}">← ${esc(p.title)}</button>`; }
   const trail = TDM.trail.map(id => { const q = N[id]; return q.kind === 'hub' ? TD.B[q.r][1] : (q.kind === 'core' ? q.sh : q.title.slice(0, 14)); }).join(' › ');
   st.innerHTML = `${glows}<svg class="tdsvg" aria-hidden="true" width="${W}" height="600" viewBox="0 0 ${W} 600"><path d="${dIn}" fill="none" stroke="#3A4F8F" stroke-width="1" opacity=".7"/><path d="${dOr}" fill="none" stroke="#6C80B8" stroke-width="1" opacity=".8"/><path d="${dCr}" fill="none" stroke="#9FB3E8" stroke-width="1.4" stroke-dasharray="4 5"/><path d="${dHi}" fill="none" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/></svg>${pills}${nodes}${labels}
-    <div class="tdhint"><span>Geser untuk menjelajah · +/− untuk zoom · ketuk dua kali pada node inti untuk membuka orbit ayatnya</span><b>Jejak: ${esc(trail)}</b></div><div class="tdcard">${card}</div>`;
+    <div class="tdhint"><span>Geser untuk menjelajah · +/− untuk zoom · ketuk dua kali pada node inti untuk membuka orbit ayatnya</span><b>Jejak: ${esc(trail)}</b></div>${TDM.hide && sn.kind === 'core' ? `<div class="tdcard tdmini"><img class="tdthumb" src="img/tadabbur/topik-${sel}.webp" alt="" onerror="this.style.visibility='hidden'"><b class="tdt">${esc(sn.sh)}</b><a class="tdbtn go" href="#tadabbur/${sel}">Buka topik</a><button class="tdup" data-act="showcard" aria-label="Tampilkan kartu topik">⌃</button></div>` : `<div class="tdcard">${sn.kind === 'core' ? '<button class="tdhide" data-act="hidecard" aria-label="Sembunyikan kartu topik">Sembunyikan ⌄</button>' : ''}${card}</div>`}`;
 }
 function tdPick(id, z2) {
   const n = tdGraph().nodes[id]; if (!n) return;
   let z = z2 || TDM.z; if (!z2 && z < 0.5 && n.kind !== 'hub') z = 0.62;
-  TDM = Object.assign(TDM, { sel: id, z, px: (700 - n.x) * z, py: (650 - n.y) * z, trail: TDM.trail.filter(t => t !== id).concat([id]).slice(-4) });
+  TDM = Object.assign(TDM, { hide: false, sel: id, z, px: (700 - n.x) * z, py: (650 - n.y) * z, trail: TDM.trail.filter(t => t !== id).concat([id]).slice(-4) });
   tdMap();
 }
 function tdZoom(dir) {
@@ -167,12 +167,32 @@ function tdSend() {
   const body = new URLSearchParams({ 'form-name': 'koreksi-topik', 'bot-field': '', topik: T.id + ' · ' + d.n, jenis: TD_KINDS[T.rk], koreksi: txt }).toString();
   fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(r => { if (!r.ok) throw 0; T.sent = true; T.rtext = ''; tdTopic(T.id); }).catch(() => jtoast('Belum terkirim. Cek koneksi lalu coba lagi.'));
 }
+let TD_FROMTOPIC = false;
 function renderTadabbur() {
   if (isKidP()) { location.hash = '#taman'; return; }
   const a = ROUTE_ARG;
-  if (a && TD.T[a]) return tdTopic(a);
+  if (a && TD.T[a]) { TD_FROMTOPIC = true; return tdTopic(a); }
   TDT = null; tdMap();
+  if (!TD_FROMTOPIC && !store.get('tafakur_hide', 0)) tfkOpen();
+  TD_FROMTOPIC = false;
 }
+/* jlb77: pop-up sambutan Tafakur Alam (bingkai sama dengan sambutan pertama aplikasi) */
+function tfkOpen() {
+  let m = document.getElementById('tfk');
+  if (!m) { m = document.createElement('div'); m.id = 'tfk'; m.className = 'welcome tfk'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'tfkT'); document.body.appendChild(m); }
+  m.innerHTML = `<div class="welcome-card"><div class="wc-top tfk-top" style="background-image:linear-gradient(rgba(11,27,68,.55),rgba(11,27,68,.72)),url(img/tadabbur/kartu-tadabbur.webp)"><button class="tfk-x" data-tfk="x">Tutup</button><img src="img/jlb/brand/emblem.webp" alt="JLB" width="96" height="95"></div>
+    <div class="wc-body"><h2 id="tfkT">Selamat datang di Tafakur Alam!</h2>
+    <p>Ruang untuk merenungi ciptaan Allah. Amati alam, baca ayat yang terkait, lalu tulis satu renungan. Peta Jaringan Ayat menghubungkan antar-topik: geser, zoom, dan ketuk untuk menjelajah.</p>
+    <div class="tfk-steps"><span>1 · Amati</span><span>2 · Renungkan</span><span>3 · Catat</span></div>
+    <div class="tfk-ayat"><span class="tfk-k">AYAT PEMBUKA</span><div class="tfk-ar" lang="ar" dir="rtl">ٱلَّذِینَ یَذۡكُرُونَ ٱللَّهَ قِیَـٰمࣰا وَقُعُودࣰا وَعَلَىٰ جُنُوبِهِمۡ <mark>وَیَتَفَكَّرُونَ</mark> فِی خَلۡقِ ٱلسَّمَـٰوَ ٰ⁠تِ وَٱلۡأَرۡضِ رَبَّنَا مَا خَلَقۡتَ هَـٰذَا بَـٰطِلࣰا سُبۡحَـٰنَكَ فَقِنَا عَذَابَ ٱلنَّارِ</div>
+    <p class="tfk-tj">(Yaitu) orang-orang yang mengingat Allah sambil berdiri, duduk atau berbaring, dan mereka <mark>bertafakkur</mark> memikirkan penciptaan langit dan bumi (seraya berkata), “Ya Tuhan kami, tidaklah Engkau menciptakan semua ini sia-sia; Mahasuci Engkau, lindungilah kami dari azab neraka.”</p><span class="tfk-q">QS Ali 'Imran: 191</span></div>
+    <button class="btn primary block" data-tfk="go" id="tfkGo">Mulai bertafakur</button>
+    <label class="tfk-no"><input type="checkbox" id="tfkNo"> Jangan tampilkan lagi</label></div></div>`;
+  m.hidden = false; document.body.classList.add('wlock'); setTimeout(() => { const b = document.getElementById('tfkGo'); if (b) b.focus({ preventScroll:true }); }, 50);
+}
+function tfkClose() { const m = document.getElementById('tfk'), c = document.getElementById('tfkNo'); if (c && c.checked) store.set('tafakur_hide', 1); if (m) m.hidden = true; document.body.classList.remove('wlock'); }
+document.addEventListener('click', e => { const t = e.target.closest('[data-tfk]'); if (t) return tfkClose(); if (e.target.id === 'tfk') tfkClose(); });
+document.addEventListener('keydown', e => { const m = document.getElementById('tfk'); if (e.key === 'Escape' && m && !m.hidden) tfkClose(); });
 
 /* ---------------- Interaksi ---------------- */
 document.addEventListener('click', e => {
@@ -186,6 +206,8 @@ document.addEventListener('click', e => {
   if ((b = q('[data-go]'))) return tdPick(b.dataset.go, 0);
   if ((b = q('[data-zm]'))) return tdZoom(+b.dataset.zm);
   if ((b = q('[data-fl]'))) { TDM.fl = +b.dataset.fl; if (TDM.fl < 0) { TDM = Object.assign(TDM, { z:TD_STEPS[0], px:0, py:0 }); return tdMap(); } return tdPick('h' + TDM.fl, TD_STEPS[1]); }   /* jlb74: the chip also flies the map to that field */
+  if (q('[data-act="hidecard"]')) { TDM.hide = true; return tdMap(); }
+  if (q('[data-act="showcard"]')) { TDM.hide = false; return tdMap(); }
   if (q('[data-act="orbit"]')) return tdPick(TDM.sel, 1.2);
   if (q('[data-act="zoomhub"]')) return tdPick(TDM.sel, 0.62);
   if (!TDT) return;
@@ -208,3 +230,12 @@ document.addEventListener('input', e => {
 document.addEventListener('pointerdown', e => { const st = e.target.closest('#tdStage'); if (!st || e.target.closest('.tdcard')) return; TDDRAG = { x: e.clientX, y: e.clientY, px: TDM.px, py: TDM.py }; TDMOVED = false; });
 document.addEventListener('pointermove', e => { const g = TDDRAG; if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (Math.abs(dx) + Math.abs(dy) > 6) TDMOVED = true; if (TDMOVED) { TDM.px = g.px + dx; TDM.py = g.py + dy; tdStage(); } });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { TDDRAG = null; }));
+
+/* jlb77: geser kartu ke bawah untuk menyembunyikan, ke atas untuk membuka */
+(function () { let y0 = null;
+  document.addEventListener('touchstart', e => { const c = e.target.closest('.tdcard'); y0 = c ? e.touches[0].clientY : null; }, { passive:true });
+  document.addEventListener('touchend', e => { if (y0 == null) return; const c = e.target.closest && e.target.closest('.tdcard'), dy = e.changedTouches[0].clientY - y0; y0 = null;
+    if (!c || document.body.dataset.view !== 'tadabbur') return;
+    if (c.classList.contains('tdmini') && dy < -30) { TDM.hide = false; tdMap(); }
+    else if (!c.classList.contains('tdmini') && dy > 60 && c.scrollTop <= 0 && c.querySelector('[data-act="hidecard"]')) { TDM.hide = true; tdMap(); } }, { passive:true });
+})();

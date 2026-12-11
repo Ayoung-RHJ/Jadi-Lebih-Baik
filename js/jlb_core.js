@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER='jlb76';
+const JLB_VER='jlb77';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -345,6 +345,7 @@ Object.assign(RENDER, {
   jimon:() => jlazy(['kids', 'jimon', 'jimonpus'], 'jimon', () => renderJimonChat()),
   belajar:() => jlazy(['soal', 'learn'], 'belajar', () => renderBelajar()),
   kiblat:() => isKidP() ? (location.hash = '#taman') : jlazy(['adult'], 'kiblat', () => renderKiblat()),
+  tafakur:() => { location.replace('#tadabbur'); },
   tadabbur:() => isKidP() ? (location.hash = '#taman') : jlazy(['tadabburdata', 'tadabbur'], 'tadabbur', () => renderTadabbur()),
   tentang:() => jlazy(['tentang'], 'tentang', () => renderTentang()),
   donasi:() => jlazy(['tentang'], 'donasi', () => renderDonasi())

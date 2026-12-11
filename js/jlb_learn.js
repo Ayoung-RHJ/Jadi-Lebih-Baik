@@ -198,7 +198,7 @@ const JDOOR = { cerita_anak: 'pintu_kisah', ilmu: 'pintu_jalur', roda: 'pintu_ro
 /* Kartu Tadabbur Alam (jlb55) di menu Belajar dewasa: gambar sendiri, progres dari perangkat ini */
 function tdCard() {
   const n = tdCount(), pct = Math.round(n / TD_N * 100);
-  return `<a class="jcard" href="#tadabbur" style="text-decoration:none;color:inherit;gap:6px;overflow:hidden"><img class="jdoor" src="img/tadabbur/kartu-tadabbur.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><b>Tadabbur Alam</b><span class="jmut">Renungi ayat lewat alam. Hanya untuk dewasa.</span><div class="jbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="jmut">${n} dari ${TD_N} menyala</span></a>`;
+  return `<a class="jcard" href="#tadabbur" style="text-decoration:none;color:inherit;gap:6px;overflow:hidden"><img class="jdoor" src="img/tadabbur/kartu-tadabbur.webp" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"><b>Tafakur Alam</b><span class="jmut">Renungi ayat lewat alam. Hanya untuk dewasa.</span><div class="jbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><span class="jmut">${n} dari ${TD_N} menyala</span></a>`;
 }
 function renderHubAdult() {
   LS = null;

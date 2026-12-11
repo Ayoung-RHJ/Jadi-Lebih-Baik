@@ -222,7 +222,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-bkmore]'))
 /* Tadabbur Alam (jlb55, ilustrasi jlb57): blok di bawah Catatan cepat; hitungan dari perangkat ini (tdCount di jlb_core.js) */
 function tdBeranda() {
   const n = tdCount(), pct = Math.round(n / TD_N * 100);
-  return `<a class="tdb" href="#tadabbur" aria-label="Tadabbur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><span class="tdb-t"><b>Tadabbur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
+  return `<a class="tdb" href="#tadabbur" aria-label="Tafakur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><span class="tdb-t"><b>Tafakur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
 }
 function berandaTop(d, now, hb) {
   const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
