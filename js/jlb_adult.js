@@ -197,8 +197,8 @@ function renderTaman() {
     <div class="jam" role="group">${strip}</div><div class="jrow sp"><b>${PRN[op]}</b><span class="jmut">${hm(P.t[op])}</span></div>${sheet}</section>
   ${berandaSlider()}
   <section class="jcard" aria-label="Taman"><div class="jrow sp"><h2>Tamanku</h2><span class="jmut">7 hari terakhir</span></div>
-    <div style="position:relative;border-radius:18px;overflow:hidden;padding-top:8px;background:linear-gradient(180deg,#CFE6FF,#EAF5D8 70%)"><div class="jplants">${Object.keys(PILLAR).map(k => { const n = stageOf(act[k]);
-      return `<div><img src="${jimg('taman/plant_' + PILLAR[k].plant + '_' + n + '.webp')}" alt="Tanaman ${PILLAR[k].n} tahap ${n}" loading="lazy" decoding="async" width="120" height="180"><span style="background:${PILLAR[k].c}">${PILLAR[k].n}</span></div>`; }).join('')}</div><div style="height:16px;background:#B98B54"></div></div></section>
+    <div style="position:relative;border-radius:18px;overflow:hidden;padding:28px 6px 8px;background:#EAF5D8 url(${jimg('taman/taman_bg.webp')}) center bottom/cover"><div class="jplants">${Object.keys(PILLAR).map(k => { const n = stageOf(act[k]);
+      return `<div><img src="${jimg('taman/plant_' + PILLAR[k].plant + '_' + n + '.webp')}" alt="Tanaman ${PILLAR[k].n} tahap ${n}" loading="lazy" decoding="async" width="120" height="180"><span style="background:${PILLAR[k].c}">${PILLAR[k].n}</span></div>`; }).join('')}</div></div></section>
   <section class="jcard" aria-label="Amal hari ini"><div class="jrow sp"><h2>Amal hari ini</h2><a href="#amal" class="jmut">Semua</a></div>
     ${(() => { const sn = slotNow(now), i0 = SLOT_I[sn], rot = hb.slice().sort((a, b) => ((SLOT_I[HABITS[a].t] - i0 + 7) % 7) - ((SLOT_I[HABITS[b].t] - i0 + 7) % 7)).slice(0, 5);
       return `<span class="jmut">Sekarang: <b>${SLOTS[i0][1]}</b></span>` + rot.map(h => habBtn(h, d, HABITS[h].t === sn)).join(''); })()}</section>
@@ -219,10 +219,22 @@ function bekalHadith(now) {
   return pool[(h + BK.n) % pool.length];
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-bkmore]')) { BK.n++; renderTaman(); } });
+/* jlb78: pengingat Jalur Tafakur di Beranda dewasa (hanya di dalam app). 3 hari tanpa tahap: ajakan lembut; 7 hari: lanjutkan atau hentikan. */
+function jlBeranda() {
+  const s = jget('jalur', {}) || {}, P = s.p || {};
+  if (s.act && P[s.act]) { const p = P[s.act], i = Math.min((p.i || 0) + 1, p.n || 1), days = Math.floor((Date.now() - (p.last || Date.now())) / 864e5);
+    const go = `<a class="jlb-btn" href="#tadabbur/jalur-${s.act}/${i}">${days >= 7 ? 'Lanjutkan' : 'Lanjut'}</a>`;
+    const h = days >= 7 ? 'Lanjutkan jalur ini?' : (days >= 3 ? 'Tahap ' + i + ' menunggumu' : esc(p.nm || 'Jalur Tafakur'));
+    const t = days >= 7 ? 'Progresmu tetap tersimpan. ' + esc(p.nm || '') : (days >= 3 ? '5 menit cukup untuk satu langkah lagi.' : (i >= (p.n || 1) ? 'Tinggal Penutup iman' : 'Tahap ' + i + ' dari ' + (p.n || '?')));
+    return `<section class="jlb" aria-label="Jalur Tafakur"><span class="jlb-k">TAFAKUR ALAM · JALUR</span><b>${h}</b><span class="jlb-t">${t}</span><div class="jlb-r">${go}${days >= 7 ? '<button class="jlb-btn ghost" data-jlbstop>Hentikan</button>' : ''}</div></section>`; }
+  if (s.fin && Date.now() - s.fin.at < 3 * 864e5) return `<section class="jlb" aria-label="Jalur Tafakur"><span class="jlb-k">TAFAKUR ALAM · JALUR</span><b>Jalur selesai. Alhamdulillah.</b><span class="jlb-t">Mau lanjut ke jalur berikutnya?</span><div class="jlb-r"><a class="jlb-btn" href="#tadabbur/jalur">Lihat jalur</a></div></section>`;
+  return '';
+}
+document.addEventListener('click', e => { if (!e.target.closest('[data-jlbstop]')) return; const s = jget('jalur', {}) || {}; s.act = null; jset('jalur', s); jtoast('Jalur dihentikan. Progresmu tetap tersimpan.'); if (typeof renderTaman === 'function') renderTaman(); });
 /* Tadabbur Alam (jlb55, ilustrasi jlb57): blok di bawah Catatan cepat; hitungan dari perangkat ini (tdCount di jlb_core.js) */
 function tdBeranda() {
   const n = tdCount(), pct = Math.round(n / TD_N * 100);
-  return `<a class="tdb" href="#tadabbur" aria-label="Tafakur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><span class="tdb-t"><b>Tafakur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
+  return jlBeranda() + `<a class="tdb" href="#tadabbur" aria-label="Tafakur Alam: ${n} dari ${TD_N} topik sudah kurenungi"><span class="tdb-t"><b>Tafakur Alam</b><span>Renungi ayat lewat alam · ${n} dari ${TD_N} topik</span><i class="tdb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><u style="width:${pct}%"></u></i></span><span class="tdb-go" aria-hidden="true">›</span></a>`;
 }
 function berandaTop(d, now, hb) {
   const sn = slotNow(now), rot = hb.filter(h => HABITS[h].t === sn && !((d.a || {})[h])), h0 = rot[0] || hb.find(h => !((d.a || {})[h])), H = h0 ? HABITS[h0] : null;
@@ -577,10 +589,9 @@ function render40() {
     cells += `<span class="${st === 'on' ? 'on' : st === 's' || st === 'h' ? 'part' : st === 'now' ? 'now' : ''}" title="Hari ${i + 1} · ${niceDate(dd)} · ${hijriTxt(hijri(dd))}">${dd.getDate()}<small>${hijri(dd).d}</small></span>`; }
   const wk = weekKey(), shieldUsed = Object.keys(P.shield || {}).some(k => weekKey(kOf(k)) === wk);
   const missYest = F.out[dkey(jAdd(new Date(), -1))] === 'miss';
-  el.innerHTML = `<div class="jw"><section class="jhero" style="min-height:360px;justify-content:flex-end"><img class="bg" src="${jimg('langit/sky_dzuhur.webp')}" alt="" style="object-position:50% 70%">
-    <div style="position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,#8B5A2B,#B98B54)"></div>
+  el.innerHTML = `<div class="jw"><section class="jhero lite" style="min-height:360px;justify-content:flex-end"><img class="bg" src="${jimg('taman/pohon_iman_bg.webp')}" alt="" style="object-position:50% 100%">
     <div class="jtop">${back('#saya')}<b style="margin:auto">Pohon Iman · 40 Hari</b></div>
-    <img src="${jimg('taman/pohon_iman_' + stage + '.webp')}" alt="Pohon iman tahap ${stage} dari 4" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:300px;width:auto">
+    <img src="${jimg('taman/pohon_iman_' + stage + '.webp')}" alt="Pohon iman tahap ${stage} dari 4" style="position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);height:300px;width:auto">
     <div style="position:relative"><b style="font-size:1.8rem">Hari ${day}</b> <span>dari 40 · ${F.n} hari penuh</span></div></section>
     ${P.done ? `<section class="jcard" style="background:#0F1D3D;color:#fff"><h2>MasyaAllah, pohonmu berbuah!</h2><p>Niatmu: “${esc(P.niat || '')}”</p>${jbtn('Mulai 40 hari baru', 'data-p40new', 'gold')}</section>` : ''}
     <section class="jcard"><div class="jrow sp"><h2>Siram hari ini</h2><span class="jpill">${P.items.filter(h => (d.a || {})[h]).length} dari ${P.items.length}</span></div>${P.items.map(h => habBtn(h, d)).join('')}</section>
