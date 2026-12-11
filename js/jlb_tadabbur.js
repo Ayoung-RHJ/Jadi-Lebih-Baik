@@ -101,17 +101,12 @@ function tdZoom(dir) {
 /* ---------------- Gambar kode: skema yang berangka atau berlabel ---------------- */
 function tdFig(id) {
   if (id === 'H-01') { const s = TDT.step || 1, o = k => s === k ? 1 : 0.25;
-    return `<svg role="img" aria-label="Skema daur air: laut, uap, awan, hujan, sungai" viewBox="0 0 358 190" class="tdfig"><rect width="358" height="190" fill="#CFE8FF"/><circle cx="306" cy="36" r="19" fill="#F2B705"/><polygon points="226,152 288,66 358,152 358,190 226,190" fill="#6B8F71"/><polygon points="288,66 273,90 283,86 290,94 298,85 304,88" fill="#F4F7FB"/><rect y="150" width="358" height="40" fill="#2F7FD1"/><path d="M0 158 C30 150 50 166 80 158 C110 150 130 166 160 158 C190 150 210 166 240 158 L240 190 L0 190 Z" fill="#4B97E6"/>
-      <g opacity="${o(1)}" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"><path d="M36 148 C26 130 46 122 36 100"/><path d="M84 148 C74 130 94 122 84 104"/><path d="M132 148 C122 130 142 122 132 106"/></g>
-      <g opacity="${o(2)}"><ellipse cx="150" cy="66" rx="44" ry="19" fill="#F4F7FB"/><ellipse cx="118" cy="74" rx="30" ry="14" fill="#E5ECF6"/><ellipse cx="186" cy="74" rx="30" ry="14" fill="#E5ECF6"/></g>
-      <g opacity="${o(3)}" stroke="#1D5FB8" stroke-width="3" stroke-linecap="round"><path d="M122 94 L118 118"/><path d="M138 96 L134 124"/><path d="M154 94 L150 120"/><path d="M170 96 L166 126"/><path d="M186 94 L182 118"/></g>
-      <g opacity="${o(4)}" fill="none" stroke="#2F7FD1" stroke-width="6" stroke-linecap="round"><path d="M276 112 C268 132 246 140 232 150"/></g>
-      <g font-family="Saira, sans-serif" font-size="10" font-weight="700" fill="#0F1D3D"><text x="8" y="14">SKEMA DAUR AIR</text><text x="26" y="96" opacity="${o(1)}">Evaporasi</text><text x="104" y="40" opacity="${o(2)}">Kondensasi</text><text x="204" y="112" opacity="${o(3)}">Presipitasi</text><text x="226" y="178" opacity="${o(4)}" fill="#FFFFFF">Aliran</text></g></svg>
-      <div class="tdfb"><div class="tdsteps">${TD_AIR.map((t, i) => `<button data-tdstep="${i + 1}" aria-pressed="${s === i + 1}">${i + 1}. ${t[0]}</button>`).join('')}</div><div class="tdstx"><b>${TD_AIR[s - 1][0]}</b><p>${TD_AIR[s - 1][1]}</p><span>Skema ringkas; rujukan: NASA GPM, Water Cycle.</span></div></div>`; }
+    return `<img src="img/tadabbur/topik-H-01-${s}.webp" alt="Daur air, langkah ${s}: ${TD_AIR[s - 1][0]}" width="1280" height="720" decoding="async" class="tdpic">
+      <div class="tdfb"><div class="tdsteps">${TD_AIR.map((t, i) => `<button data-tdstep="${i + 1}" aria-pressed="${s === i + 1}">${i + 1}. ${t[0]}</button>`).join('')}</div><div class="tdstx"><b>${TD_AIR[s - 1][0]}</b><p>${TD_AIR[s - 1][1]}</p><span>Ilustrasi ringkas; rujukan: NASA GPM, Water Cycle.</span></div></div>`; }
   if (id === 'G-03') { const R = 6371, rs = [['Kerak', 6371, '#8A6A45', '5–70 km, padat'], ['Mantel', 6336, '#C9843A', 'sampai ±2.890 km, padat tetapi mengalir sangat lambat'], ['Inti luar', 3481, '#F2B705', '±2.890–5.150 km, cair'], ['Inti dalam', 1220, '#FFF2B8', 'dari ±5.150 km ke pusat, padat (jari-jari ±1.220 km)']];
-    return `<div class="tdfb tdlay"><svg role="img" aria-label="Skema lapisan Bumi dengan jari-jari sesuai skala" viewBox="0 0 200 200" class="tdfig sq">${rs.map(r => `<circle cx="100" cy="100" r="${(r[1] / R * 92).toFixed(1)}" fill="${r[2]}"/>`).join('')}<circle cx="100" cy="100" r="92" fill="none" stroke="#0F1D3D" stroke-width="1" opacity=".4"/></svg><ul class="tdlg">${rs.map(r => `<li><i style="background:${r[2]}"></i><b>${r[0]}</b> ${r[3]}</li>`).join('')}<li class="tdnote">Skala jari-jari sesuai angka di atas; ketebalan kerak digambar tipis.</li></ul></div>`; }
-  if (id === 'K-01') { const pts = [[18, 8], [30, 20], [44, 24], [58, 40], [72, 44], [86, 62], [100, 64], [116, 84], [130, 86], [146, 106], [160, 108], [176, 126]];
-    return `<div class="tdfb"><svg role="img" aria-label="Skema hubungan jarak dan kecepatan menjauh galaksi" viewBox="0 0 220 150" class="tdfig"><rect width="220" height="150" fill="#10204A"/><path d="M28 124 H206 M28 124 V10" stroke="#9FB3E8" stroke-width="1.5" fill="none"/><path d="M28 124 L200 20" stroke="#F2B705" stroke-width="1.6" stroke-dasharray="4 4"/>${pts.map(p => `<circle cx="${28 + p[0]}" cy="${124 - p[1] * 0.84 - 4}" r="3.2" fill="#7C9CFF"/>`).join('')}<text x="206" y="138" text-anchor="end" font-size="9" fill="#E6ECFF" font-family="Saira,sans-serif">jarak galaksi →</text><text x="34" y="18" font-size="9" fill="#E6ECFF" font-family="Saira,sans-serif">↑ kecepatan menjauh</text></svg><span class="tdnote2">Skema untuk membayangkan: makin jauh, makin cepat menjauh. Bukan data hasil ukur.</span></div>`; }
+    return `<div class="tdfb tdlay"><img src="img/tadabbur/topik-G-03-1.webp" alt="Irisan Bumi: kerak, mantel, inti luar, inti dalam" width="1280" height="720" decoding="async" class="tdpic"><ul class="tdlg">${rs.map(r => `<li><i style="background:${r[2]}"></i><b>${r[0]}</b> ${r[3]}</li>`).join('')}<li class="tdnote">Ilustrasi irisan Bumi; angka di atas adalah rujukan ukuran, gambar tidak persis berskala.</li></ul></div>`; }
+  if (id === 'K-01') { const s = Math.min(TDT.step || 1, 3), KJ = [['Dekat', 'Galaksi yang dekat tampak besar dan jelas.'], ['Sedang', 'Makin jauh, galaksi tampak lebih kecil dan sedikit lebih merah.'], ['Jauh', 'Galaksi yang sangat jauh kecil, redup, dan paling cepat menjauh dari kita.']];
+    return `<img src="img/tadabbur/topik-K-01-${s}.webp" alt="Galaksi pada jarak ${KJ[s - 1][0].toLowerCase()}" width="1280" height="720" decoding="async" class="tdpic"><div class="tdfb"><div class="tdsteps" style="grid-template-columns:repeat(3,minmax(0,1fr))">${KJ.map((t, i) => `<button data-tdstep="${i + 1}" aria-pressed="${s === i + 1}">${t[0]}</button>`).join('')}</div><div class="tdstx"><b>${KJ[s - 1][0]}</b><p>${KJ[s - 1][1]}</p><span>Ilustrasi untuk membayangkan: makin jauh, makin cepat menjauh. Bukan data hasil ukur.</span></div></div>`; }
   return '';
 }
 
@@ -153,7 +148,7 @@ function tdTopic(id) {
   const col = TD.B[d.b][2], fig = tdFig(id);
   el.innerHTML = `<div class="td tdtopic"><div class="tdh light"><a class="tdback" href="#tadabbur" aria-label="Kembali ke Jaringan Ayat">${I('chev', 'flip')}</a><b>${esc(TD.B[d.b][1])}</b><span class="tdref">${esc(d.ref)}</span></div>
     <div class="tdttl"><h1>${esc(d.n)}</h1><p>${esc(d.q)}</p></div>
-    <section class="tdhero">${fig || `<img src="img/tadabbur/topik-${id}.webp" alt="Ilustrasi: ${esc(d.n)}" width="1280" height="720" decoding="async" onerror="this.style.display='none'">`}<span class="tdil">${fig ? 'Skema' : 'Ilustrasi'}</span></section>
+    <section class="tdhero">${fig || `<img src="img/tadabbur/topik-${id}.webp" alt="Ilustrasi: ${esc(d.n)}" width="1280" height="720" decoding="async" onerror="this.style.display='none'">`}<span class="tdil">Ilustrasi</span></section>
     <div class="tdtabs" role="tablist">${TD_TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${T.tab === k}" aria-pressed="${T.tab === k}">${n}</button>`).join('')}</div>
     <div id="tdBody">${tdTab(d, T.tab)}</div>
     <section class="tdsec dark ren"><div class="tdrh"><b>Renungi*</b><span>langkah ${T.r} dari 3</span></div>
@@ -190,7 +185,7 @@ document.addEventListener('click', e => {
   if ((b = q('[data-sat]'))) { TDM.sel = b.dataset.sat; TDM.trail = TDM.trail.filter(x => x !== TDM.sel).concat([TDM.sel]).slice(-4); return tdMap(); }
   if ((b = q('[data-go]'))) return tdPick(b.dataset.go, 0);
   if ((b = q('[data-zm]'))) return tdZoom(+b.dataset.zm);
-  if ((b = q('[data-fl]'))) { TDM.fl = +b.dataset.fl; return tdMap(); }
+  if ((b = q('[data-fl]'))) { TDM.fl = +b.dataset.fl; if (TDM.fl < 0) { TDM = Object.assign(TDM, { z:TD_STEPS[0], px:0, py:0 }); return tdMap(); } return tdPick('h' + TDM.fl, TD_STEPS[1]); }   /* jlb74: the chip also flies the map to that field */
   if (q('[data-act="orbit"]')) return tdPick(TDM.sel, 1.2);
   if (q('[data-act="zoomhub"]')) return tdPick(TDM.sel, 0.62);
   if (!TDT) return;
