@@ -926,3 +926,13 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jgrid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 4px}
 @media (max-width:360px){.jgrid6{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .jhero>img.bg.kid{object-position:50% 70%}
+
+/* jlb74: Tadabbur di HP. Chip peta satu baris (jlb58 membuatnya membungkus), peta pas di atas tab bawah, kartu bisa digulir */
+.tdmap .tdchips{flex-wrap:nowrap;gap:6px;padding:8px 12px 0;overflow-x:auto;scrollbar-width:none}
+.tdmap .tdchips::-webkit-scrollbar{display:none}
+.tdstage{height:clamp(380px,calc(100svh - 360px),600px)}
+.tdcard{max-height:62%;overflow-y:auto;overscroll-behavior:contain}
+.tdmap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* jlb76: gambar topik Tadabbur berurutan */
+.tdpic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
