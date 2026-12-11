@@ -966,3 +966,43 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tfk .btn.primary{box-shadow:0 0 0 4px #D6E2FF}
 .tfk-no{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px;font-weight:600}.tfk-no input{width:22px;height:22px}
 .tfk{display:flex}.tfk .welcome-card{margin:auto}.tfk[hidden]{display:none}
+/* jlb78: tab Peta / Jalur dan Jalur Tafakur */
+.tdtabs2{display:flex;gap:6px;padding:8px 12px 0}.tdtabs2 a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font:800 .9rem var(--jfont);text-decoration:none;background:#1B2A55;color:#C9D6F2}.tdtabs2 a[aria-selected="true"]{background:#2450D6;color:#fff}
+.tdjl{background:#0B1530;color:#fff;border-radius:0 0 22px 22px;margin:0 -12px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));min-height:70vh}
+.tdjl .tdh b{color:#fff}
+.jlintro{font-size:.85rem;line-height:1.45;color:#C9D6F2;padding:10px 16px 0;margin:0}
+.jllist{display:flex;flex-direction:column;gap:10px;padding:12px}
+.jlcard{display:flex;gap:10px;align-items:center;background:#fff;color:#0F1D3D;border:1.5px solid #C9D6F2;border-radius:16px;padding:10px;text-decoration:none;min-height:72px}
+.jlcard.act{border:2px solid #34D1BF;box-shadow:0 0 0 3px rgba(52,209,191,.25)}
+.jlcard img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:#1B2A55}
+.jlc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.jlc-t b{font-size:.95rem;line-height:1.2}.jlc-t>span{font-size:.78rem;color:#3B4A6B}
+.jlbar{display:flex;gap:3px;margin-top:2px}.jlbar i{flex:1;height:5px;border-radius:3px;background:#DDE5F5}.jlbar i.on{background:#0E7C66}
+.jltag{font-size:.7rem;font-weight:800;color:#3B4A6B;white-space:nowrap;align-self:flex-start}.jltag.on{background:#2450D6;color:#fff;border-radius:99px;padding:4px 8px}.jltag.ok{color:#0E7C66}
+.jlhero{margin:10px 12px 0;border-radius:18px;overflow:hidden;background:#0F1D3D;display:flex;flex-direction:column;gap:4px;padding:0 0 14px}
+.jlhero img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}.jlhero .tdk,.jlhero h1,.jlhero p{padding:0 14px}.jlhero .tdk{color:#9FB3E8;padding-top:10px}.jlhero h1{font-size:1.3rem;margin:0;line-height:1.2}.jlhero p{font-size:.88rem;line-height:1.45;color:#C9D6F2;margin:0}
+.jlsteps{display:flex;flex-direction:column;gap:6px;padding:12px}
+.jlrow{display:flex;gap:10px;align-items:center;min-height:52px;background:#13214A;border-radius:14px;padding:6px 12px;color:#fff;text-decoration:none}.jlrow.off{opacity:.55}
+.jlr-t{flex:1;display:flex;flex-direction:column;min-width:0}.jlr-t b{font-size:.9rem}.jlr-t span{font-size:.75rem;color:#9FB3E8}
+.jlst{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;background:#1B2A55;color:#C9D6F2}.jlst.ok{background:#0E7C66;color:#fff}.jlst.now{background:#2450D6;color:#fff}
+.jlact{display:flex;flex-direction:column;gap:8px;padding:0 12px}.jlact .tdnote2{color:#9FB3E8}.jlact .tdwarn a{color:#2450D6;font-weight:800}
+.tdbtn.big{min-height:52px;font-size:1rem}
+.jlstop{background:none;border:0;color:#FF9C9C;font:700 .85rem var(--jfont);min-height:44px}
+.jlconf{display:flex;flex-direction:column;gap:6px;background:#13214A;border-radius:14px;padding:10px}.jlconf span{font-size:.85rem;color:#C9D6F2}
+.jltop{margin:8px 12px 0;background:var(--jcard);border:1.5px solid var(--jline);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.jltop .tdk{color:var(--jb)}
+.jlh1{font-size:1.25rem;margin:0;line-height:1.2}
+.jlq{font-size:.92rem;line-height:1.45;margin:0;font-weight:700}
+.tdjlt textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--jline);border-radius:12px;padding:10px;font:1rem/1.45 var(--jfont);background:var(--jbg,#fff);color:var(--jink)}
+.jlpk{display:flex;gap:10px;align-items:flex-start}.jlpk i{font-style:normal;width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#E6EDFB;color:#2450D6;font-weight:800;font-size:.8rem}.jlpk p{margin:0;font-size:.88rem;line-height:1.45}
+.jlmaha p{font-size:1.05rem;line-height:1.55;margin:0;text-align:center}
+.jlsum{border-left:3px solid #7C9CFF;padding-left:10px;display:flex;flex-direction:column;gap:3px}.jlsum b{font-size:.82rem}.jlsum p{margin:0;font-size:.9rem;line-height:1.45}
+.jlmy{font-size:.8rem;color:#3B4A6B;background:#F3F7FF;border-radius:8px;padding:5px 8px;line-height:1.4}
+.jlah{font-size:.8rem;font-weight:800;color:#F2B705}
+.jlren{font-size:1rem;line-height:1.65;margin:0}
+.jldoa .tdtr{color:var(--jink);margin:0;font-size:.92rem;line-height:1.5;font-style:italic}
+.jlb{display:flex;flex-direction:column;gap:4px;background:linear-gradient(#0B1530,#1B2A55);color:#fff;border-radius:20px;padding:14px 16px;font-family:var(--jfont)}
+.jlb-k{font-size:.7rem;font-weight:800;letter-spacing:.05em;color:#9FB3E8}.jlb b{font-size:1.02rem}.jlb-t{font-size:.85rem;color:#C9D6F2}
+.jlb-r{display:flex;gap:8px;margin-top:6px}.jlb-btn{flex:1;min-height:44px;border-radius:12px;background:#2450D6;color:#fff;border:0;font:800 .9rem var(--jfont);display:flex;align-items:center;justify-content:center;text-decoration:none}.jlb-btn.ghost{background:transparent;border:1.5px solid #9FB3E8}
+.tdneu{transform-origin:50% 50%}
+
+/* taman refresh: hero Pohon Iman lebih terang */
+.jhero.lite::before{background:linear-gradient(180deg,rgba(15,29,61,.22),rgba(15,29,61,0))}
