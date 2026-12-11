@@ -936,3 +936,33 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 
 /* jlb76: gambar topik Tadabbur berurutan */
 .tdpic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+
+/* jlb77: tab kotak XP dan Ruang Orang Tua */
+.jtabs2{flex-wrap:nowrap;gap:6px;margin-bottom:8px}.jtabs2 .jchip{flex:1;min-height:44px;position:relative;justify-content:center}
+.jtabs2 .jchip[aria-selected="true"]{background:var(--jb);border-color:var(--jb);color:#fff}
+.jdot{position:absolute;right:8px;top:6px;width:9px;height:9px;border-radius:50%;background:#E5484D;border:1.5px solid #fff}
+.jstat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.jstat3>div{background:var(--jsoft);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.jstat3 b{font-size:1.25rem}.jstat3 span{font-size:.72rem;color:var(--jmut)}.jstat3 .warn{background:#FFF1D2}.jstat3 .warn span{color:#6B4A00}
+.jptr{background:var(--jsoft);border-radius:12px;padding:8px 10px}
+
+/* jlb77: kartu topik bisa disembunyikan */
+.tdhide{align-self:flex-end;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:#E7EEFF;color:#1E47C8;font-weight:700;font-size:.8rem}
+.tdmini{flex-direction:row;align-items:center;gap:10px;padding:8px 10px;max-height:none;overflow:visible}
+.tdmini .tdthumb{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.tdmini .tdt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdmini .tdbtn{width:auto;flex:none;min-height:40px;padding:0 14px}
+.tdup{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#E7EEFF;color:#1E47C8;font-size:1.2rem;font-weight:800}
+
+/* jlb77: pop-up Tafakur Alam */
+.tfk{z-index:95}.tfk[hidden]{display:none}
+.tfk-top{background-size:cover;background-position:center;padding-bottom:34px}
+.tfk-x{position:absolute;right:14px;top:14px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:700}
+.tfk-steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tfk-steps span{background:#E7EEFF;color:#1E47C8;border-radius:16px;padding:5px 11px;font-weight:700;font-size:.82rem}
+.tfk-ayat{background:#EEF3FF;border-left:5px solid #1E47C8;border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.tfk-k{font-size:.72rem;font-weight:800;color:#1E47C8;letter-spacing:.06em}
+.tfk-ar{font-size:1.45rem;line-height:2.1;text-align:right;margin:6px 0;color:#0F1D3D}
+.tfk-tj{margin:0 0 6px!important;font-weight:400!important;font-size:.92rem}.tfk-q{font-size:.8rem;color:#4A5A80;font-weight:700}
+.tfk mark{background:#D6E2FF;color:inherit;border-radius:4px;padding:0 3px}
+.tfk .btn.primary{box-shadow:0 0 0 4px #D6E2FF}
+.tfk-no{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px;font-weight:600}.tfk-no input{width:22px;height:22px}
+.tfk{display:flex}.tfk .welcome-card{margin:auto}.tfk[hidden]{display:none}
