@@ -169,6 +169,7 @@ function tdTopic(id) {
     <section class="tdhero">${fig || `<img src="img/tadabbur/topik-${id}.webp" alt="Ilustrasi: ${esc(d.n)}" width="1280" height="720" decoding="async" onerror="this.style.display='none'">`}<span class="tdil">Ilustrasi</span></section>
     <div class="tdtabs" role="tablist">${TD_TABS.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${T.tab === k}" aria-pressed="${T.tab === k}">${n}</button>`).join('')}</div>
     <div id="tdBody">${tdTab(d, T.tab)}</div>
+    ${typeof csSection === 'function' ? csSection(id) : ''}
     <section class="tdsec dark ren"><div class="tdrh"><b>Renungi*</b><span>langkah ${T.r} dari 3</span></div>
       ${T.r >= 1 ? `<div class="tdstep"><b>1 · Amati</b><p>${esc(d.r[0])}</p></div>` : ''}${T.r >= 2 ? `<div class="tdstep"><b>2 · Renungkan</b><p>${esc(d.r[1])}</p></div>` : ''}${T.r >= 3 ? `<div class="tdstep gold"><b>3 · Kembali kepada Allah</b><p>${esc(d.r[2])}</p></div>` : ''}
       ${T.r < 3 ? `<button class="tdbtn ghost" data-act="next">${T.r === 1 ? 'Lanjut: renungkan' : 'Lanjut: kembali kepada Allah'}</button>` : ''}</section>
@@ -178,6 +179,7 @@ function tdTopic(id) {
       ${T.rep && !T.sent ? `<div class="tdrf"><span>Topik ini masih dalam tinjauan ustadz. Koreksimu membantu kami memperbaikinya.</span><div class="tdkinds">${TD_KINDS.map((k, i) => `<button data-rk="${i}" aria-pressed="${T.rk === i}">${k}</button>`).join('')}</div><label for="tdKor" class="tdh3">APA YANG PERLU DIPERBAIKI?</label><textarea id="tdKor" rows="3" maxlength="1200" placeholder="Tulis bagian yang keliru dan saranmu">${esc(T.rtext)}</textarea><button class="tdbtn go" data-act="send">Kirim koreksi</button><span class="tdnote2">Yang dikirim hanya isi koreksi dan nama topik. Catatan pribadimu tetap di perangkat ini.</span></div>` : ''}
       ${T.rep && T.sent ? `<div class="tdthx"><b>Terima kasih.</b> Koreksimu sudah dikirim dan akan diperiksa sebelum isi topik diperbarui.</div>` : ''}</section></div>`;
   el.style.setProperty('--tdc', col);
+  if (typeof csFill === 'function') csFill();
 }
 function tdSend() {
   const T = TDT, d = TD.T[T.id], txt = ($('#tdKor') ? $('#tdKor').value : T.rtext).trim(); T.rtext = txt;
@@ -221,7 +223,7 @@ const JL_DOA = {"ar": "رَبَّنَا مَا خَلَقۡتَ هَٰذَا ب�
    Jalur merangkai topik menjadi perjalanan bertahap; tujuannya menambah iman dan mengagungkan Allah.
    Tahap selesai = paham (menulis "Yang kupahami"), bukan kuis, tanpa XP. Satu jalur aktif dalam satu waktu.
    Disimpan per profil: jget('jalur') = { act, p: { id: { i, done[], ans{}, sv{}, read{}, start, last, fin, refl, nm, n } }, fin }. */
-const JL_COVER = false; /* true setelah gambar jalur-1..7 dari Gem dipasang */
+const JL_COVER = true; /* true setelah gambar jalur-1..7 dari Gem dipasang */
 let JLRET = null;
 const jlState = () => { const s = jget('jalur', {}) || {}; s.p = s.p || {}; return s; };
 const jlSave = s => jset('jalur', s);
