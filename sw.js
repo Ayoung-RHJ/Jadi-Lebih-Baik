@@ -11,14 +11,14 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb81';
+const VER = 'jlb82';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v7';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb81', 'css/jlb.css?v=jlb81',
-  'js/core.js?v=jlb81', 'js/sync.js?v=jlb81', 'js/figures.js?v=jlb81', 'js/data.js?v=jlb81', 'js/engine.js?v=jlb81',
-  'js/calendar.js?v=jlb81', 'js/dalil_data.js?v=jlb81', 'js/journal.js?v=jlb81', 'js/ui.js?v=jlb81', 'js/player.js?v=jlb81',
-  'js/handwrap.js?v=jlb81', 'js/workouts.js?v=jlb81', 'js/jlb_core.js?v=jlb81', 'js/jlb_gerak.js?v=jlb81', 'js/boot.js?v=jlb81',
-  'js/jlb_adult.js?v=jlb81', 'js/jlb_buddy.js?v=jlb81', 'js/jlb_hafalan.js?v=jlb81', 'js/jlb_jimon.js?v=jlb81', 'js/jlb_jimonpus.js?v=jlb81', 'js/jlb_kids.js?v=jlb81', 'js/jlb_kisah.js?v=jlb81', 'js/jlb_kisah_nabi.js?v=jlb81', 'js/jlb_kisah_rasul.js?v=jlb81', 'js/jlb_kisahdata.js?v=jlb81', 'js/jlb_kotak.js?v=jlb81', 'js/jlb_learn.js?v=jlb81', 'js/jlb_main2.js?v=jlb81', 'js/jlb_rekap.js?v=jlb81', 'js/jlb_soal.js?v=jlb81', 'js/jlb_tadabbur.js?v=jlb81', 'js/jlb_coba.js?v=jlb81', 'js/jlb_tadabburdata.js?v=jlb81', 'js/jlb_teman.js?v=jlb81', 'js/jlb_tentang.js?v=jlb81', 'js/jlb_doa.json?v=jlb81', 'js/jlb_ayat.json?v=jlb81', 'js/jlb_juz30.json?v=jlb81',
+  'css/app.css?v=jlb82', 'css/jlb.css?v=jlb82',
+  'js/core.js?v=jlb82', 'js/sync.js?v=jlb82', 'js/figures.js?v=jlb82', 'js/data.js?v=jlb82', 'js/engine.js?v=jlb82',
+  'js/calendar.js?v=jlb82', 'js/dalil_data.js?v=jlb82', 'js/journal.js?v=jlb82', 'js/ui.js?v=jlb82', 'js/player.js?v=jlb82',
+  'js/handwrap.js?v=jlb82', 'js/workouts.js?v=jlb82', 'js/jlb_core.js?v=jlb82', 'js/jlb_gerak.js?v=jlb82', 'js/boot.js?v=jlb82',
+  'js/jlb_adult.js?v=jlb82', 'js/jlb_buddy.js?v=jlb82', 'js/jlb_hafalan.js?v=jlb82', 'js/jlb_jimon.js?v=jlb82', 'js/jlb_jimonpus.js?v=jlb82', 'js/jlb_kids.js?v=jlb82', 'js/jlb_kisah.js?v=jlb82', 'js/jlb_kisah_nabi.js?v=jlb82', 'js/jlb_kisah_rasul.js?v=jlb82', 'js/jlb_kisahdata.js?v=jlb82', 'js/jlb_kotak.js?v=jlb82', 'js/jlb_learn.js?v=jlb82', 'js/jlb_main2.js?v=jlb82', 'js/jlb_rekap.js?v=jlb82', 'js/jlb_soal.js?v=jlb82', 'js/jlb_tadabbur.js?v=jlb82', 'js/jlb_coba.js?v=jlb82', 'js/jlb_tadabburdata.js?v=jlb82', 'js/jlb_teman.js?v=jlb82', 'js/jlb_tentang.js?v=jlb82', 'js/jlb_doa.json?v=jlb82', 'js/jlb_ayat.json?v=jlb82', 'js/jlb_juz30.json?v=jlb82',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
@@ -37,8 +37,15 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin && !isFont(u)) return;
 
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(SHELL).then(x => x.put('index.html', c)); return res; })
-      .catch(() => caches.match('index.html')));
+    /* jlb82: network first, but on a slow signal the saved copy opens after 3.5 s instead of a long blank wait.
+       The network answer still refreshes the saved copy for next time. */
+    const net = fetch(r).then(res => { const c = res.clone(); caches.open(SHELL).then(x => x.put('index.html', c)); return res; });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(new Promise(done => {
+      let over = false; const fin = x => { if (!over && x) { over = true; done(x); } };
+      const t = setTimeout(() => caches.match('index.html').then(fin), 3500);
+      net.then(res => { clearTimeout(t); fin(res); }).catch(() => caches.match('index.html').then(c => { clearTimeout(t); if (c) fin(c); else if (!over) { over = true; done(Response.error()); } }));
+    }));
     return;
   }
   if (isFont(u) || /\.(webp|png|jpe?g|svg|gif|woff2?|mp3)$/i.test(u.pathname)) {
