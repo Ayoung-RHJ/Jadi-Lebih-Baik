@@ -1012,3 +1012,44 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tdlayer>*{position:absolute}
 .tdlayer button,.tdlayer a{pointer-events:auto}
 .tdsvg{overflow:visible}
+
+/* jlb81 · Coba sendiri (R2) */
+.tdsec.cs{border:2px solid #0E7C66;background:#F2FBF7}
+.cshd{display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cshd .tdh3{font-size:.85rem}
+.csan{font-size:.7rem;font-weight:800;background:#FFF4D6;color:#6B4A00;border-radius:99px;padding:3px 8px}
+.cswn{font-size:.9rem;color:#A35B00}
+.csok{font-weight:900;color:#0E7C66}
+.cschev{margin-left:auto;font-weight:800;font-size:1.1rem}
+.cssum{font-size:.85rem;color:var(--jmut)}
+.csrow{display:flex;gap:10px;align-items:flex-start}
+.cspn{position:relative;overflow:hidden;border:0;padding:0;border-radius:12px;background:#DDE7E3;cursor:zoom-in;flex:none}
+.cspn.c3{width:118px;aspect-ratio:27/16}
+.cspn img{position:absolute;max-width:none}
+.cspn img.csfb{left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover}
+.cspn i{position:absolute;left:4px;bottom:4px;font:800 10px var(--jfont);font-style:normal;background:#fff;color:#0F1D3D;border-radius:6px;padding:1px 6px}
+.cstx{font-size:.86rem;line-height:1.4;min-width:0}
+.cstx p,.cstx ol{margin:2px 0 0;font-size:.86rem}
+.cstx ol,.csol{padding-left:18px}
+.csg6{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.csg6 .cspn{aspect-ratio:27/32;width:100%}
+.csjb{background:#E6F6EF;color:#0B4F40;border-radius:12px;padding:8px 10px;font-size:.88rem;line-height:1.45}
+.csdots{display:flex;justify-content:space-between;gap:4px}
+.csdots span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;background:#E6EDFB;color:#8C9AB8}
+.csdots span.on{background:#0E7C66;color:#fff}
+.csbar{position:relative;height:28px;border-radius:99px;background:#E6EDFB;overflow:hidden}
+.csbar i{position:absolute;left:0;top:0;bottom:0;background:#0E7C66}
+.csbar span{position:relative;display:flex;height:100%;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:#0F1D3D}
+.tdsec.cs textarea{width:100%;box-sizing:border-box;border:1.5px solid #C9D6F2;border-radius:12px;padding:8px;font:inherit;background:#fff;color:#0F1D3D}
+.csadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cspick{width:48px;height:48px;border-radius:10px;background:#E6EDFB;color:#2450D6;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;flex:none}
+.csph{position:relative;width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none}
+.csph img{width:100%;height:100%;object-fit:cover}
+.csph button{position:absolute;right:0;top:0;width:20px;height:20px;border:0;border-radius:0 0 0 8px;background:rgba(15,29,61,.75);color:#fff;font-size:13px;line-height:1;padding:0}
+.csadd .tdnote2{flex:1;min-width:140px}
+.csgi{display:flex;flex-direction:column;gap:4px;padding:6px 0;border-top:1px solid var(--jline)}
+.csgi img{width:100%;max-height:220px;object-fit:cover;border-radius:10px}
+.csgi p{font-size:.85rem}
+.cslb{position:fixed;inset:0;z-index:90;background:rgba(5,10,25,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.cslb img{max-width:100%;max-height:82vh;border-radius:12px}
+.csg6{max-width:300px;margin:0 auto;width:100%}
