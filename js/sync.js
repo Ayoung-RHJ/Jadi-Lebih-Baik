@@ -26,6 +26,9 @@ function mergeVal(k, local, remote, remoteNewer) {
   if (/^p:[^:]+:puasa$/.test(k) && local && remote && typeof local === 'object' && typeof remote === 'object' && !Array.isArray(local)) {
     const m = Object.assign({}, local); Object.keys(remote).forEach(d => { if (!m[d] || (remote[d].at || 0) >= (m[d].at || 0)) m[d] = remote[d]; }); return m;
   }
+  if (/^p:[^:]+:jlb:cel$/.test(k) && local && remote && typeof local === 'object' && typeof remote === 'object') {   // jlb82: celebrations seen on any phone stay seen
+    return { seen: [...new Set([].concat(local.seen || [], remote.seen || []))] };
+  }
   if (!Array.isArray(local) || !Array.isArray(remote)) return undefined;
   if (/^p:[^:]+:logdel$/.test(k)) return [...new Set(local.concat(remote))].slice(-500);
   if (k === 'profiles') return byKey(local, remote, x => x.id, remoteNewer);
@@ -35,7 +38,10 @@ function mergeVal(k, local, remote, remoteNewer) {
   if (/^p:[^:]+:wlog$/.test(k)) return byKey(local, remote, x => x.d, remoteNewer).sort((x, y) => x.d < y.d ? -1 : 1).slice(-104);
   return undefined;
 }
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* jlb82: compare by content, not by key order. The same data written on two phones in a different key order
+   used to count as a change on every pull: the page was redrawn (and jumped to the top) every 2 minutes. */
+const stable = v => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v);
+const same = (a, b) => a === b || stable(a) === stable(b);
 
 /* ---- talking to Supabase ---- */
 async function rpc(fn, body) {
@@ -54,7 +60,7 @@ async function syncNow(full) {
     const dayOld = !F.full || Date.now() - F.full > 864e5;
     const since = full || dayOld || !F.since ? null : new Date(F.since - 7 * 864e5).toISOString();
     const rows = await rpc('fit_pull', { code:F.code, since });
-    let changed = false, maxT = F.since || 0; const remote = new Set();
+    let changed = false, maxT = F.since || 0; const remote = new Set(), CH = new Set();
     rows.forEach(r => {
       const k = String(r.k || '').slice(8), rt = Date.parse(r.t) || 0; remote.add(k);
       if (rt > maxT) maxT = rt;
@@ -63,19 +69,19 @@ async function syncNow(full) {
       if (has && same(local, r.v)) { if (rt > lt) MT[k] = rt; DIRTY.delete(k); return; }
       const m = has && r.v !== null ? mergeVal(k, local, r.v, rt >= lt) : undefined;
       if (m !== undefined) {
-        _rawSet(k, m); MT[k] = Math.max(lt, rt); changed = true;
+        _rawSet(k, m); MT[k] = Math.max(lt, rt); changed = true; CH.add(k);
         if (!same(m, r.v)) { MT[k] = Date.now(); DIRTY.add(k); } else DIRTY.delete(k);
         return;
       }
       if (lt > rt && has) return;                    // ours is newer; it goes up in the push
-      _rawSet(k, r.v === null ? null : r.v); MT[k] = rt; DIRTY.delete(k); changed = true;
+      _rawSet(k, r.v === null ? null : r.v); MT[k] = rt; DIRTY.delete(k); changed = true; CH.add(k);
     });
     // People deleted on any device stay deleted everywhere
     const del = new Set(store.get('pdel', [])), pl = store.get('profiles', []);
-    if (del.size && pl.some(p => del.has(p.id))) { store.set('profiles', pl.filter(p => !del.has(p.id))); changed = true; }
+    if (del.size && pl.some(p => del.has(p.id))) { store.set('profiles', pl.filter(p => !del.has(p.id))); changed = true; CH.add('profiles'); }
     // Deleted activities stay deleted after a merge
     store.get('profiles', []).forEach(p => { const gone = new Set(store.get('p:' + p.id + ':logdel', [])), lg = store.get('p:' + p.id + ':log', []);
-      if (gone.size && lg.some(e => gone.has(e.ts))) { store.set('p:' + p.id + ':log', lg.filter(e => !gone.has(e.ts))); changed = true; } });
+      if (gone.size && lg.some(e => gone.has(e.ts))) { store.set('p:' + p.id + ':log', lg.filter(e => !gone.has(e.ts))); changed = true; CH.add('p:' + p.id + ':log'); } });
     // First connection on this device: everything we have that the family doesn't goes up
     if (full) allLocalKeys().forEach(k => { if (syncable(k) && !remote.has(k)) { MT[k] = MT[k] || Date.now(); DIRTY.add(k); } });
     saveMeta();
@@ -89,22 +95,54 @@ async function syncNow(full) {
     saveMeta();
     famSet(Object.assign(famGet() || F, { since:maxT || Date.now(), at:Date.now(), full:full || dayOld ? Date.now() : F.full, err:'' }));
     SYNC_STATE = 'ok';
-    if (changed) afterRemoteChange();
+    if (changed) afterRemoteChange(CH);
   } catch (e) {
     const f = famGet(); if (f) famSet(Object.assign(f, { err:String(e.message || e) }));
     SYNC_STATE = navigator.onLine ? 'err' : 'offline';
   } finally { SYNC_BUSY = false; paintSync(); }
 }
-function afterRemoteChange() {
+/* jlb82: after a pull the open page is no longer redrawn from the top.
+   - changes that belong to other people (another phone in the family) do not touch this page,
+     except on the family/parent pages that show everyone;
+   - pages people read or work in (Tafakur, Belajar, Kisah, Hafalan, games, Latihan) pick up new data
+     on the next page change instead of being redrawn under the reader;
+   - the overview pages are redrawn quietly, at the same scroll position, and only when nobody is typing,
+     listening, or looking at a pop-up. Otherwise it waits for the next pull or page change. */
+const SYNC_LIVE = new Set(['taman', 'amal', 'rekap', 'keluarga', 'ortu', 'hijriah', 'detail', 'peti', 'riwayat', 'progress']);
+const SYNC_ALL = new Set(['keluarga', 'ortu']);
+let SYNC_PEND = false;
+function syncBusyUI() {
+  const a = document.activeElement;
+  if (a && (a.matches('input,textarea,select') || a.isContentEditable)) return true;
+  const vis = id => { const e = document.getElementById(id); return e && !e.hidden && e.innerHTML !== ''; };
+  if (vis('tfk') || vis('welcome') || (typeof CELON !== 'undefined' && CELON) || document.querySelector('.jsheet,#jbSheet,.cslb')) return true;
+  if ((typeof JAU !== 'undefined' && JAU && !JAU.paused && !JAU.ended) || (typeof JPLAY !== 'undefined' && JPLAY)) return true;
+  try { if (window.speechSynthesis && speechSynthesis.speaking) return true; } catch (e) {}
+  return false;
+}
+function softRoute() {
+  const y = window.scrollY; window.SOFT_RT = true; window.SOFT_AT = Date.now();
+  try { route(); } finally { window.SOFT_RT = false; }
+  window.scrollTo(0, y); requestAnimationFrame(() => { if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y); });
+  SYNC_PEND = false;
+}
+function afterRemoteChange(keys) {
   PROFILES = store.get('profiles', []);
-  if (CUR && !PROFILES.find(p => p.id === CUR)) { CUR = null; _rawSet('cur', null); }
+  const lost = CUR && !PROFILES.find(p => p.id === CUR);
+  if (lost) { CUR = null; _rawSet('cur', null); }
   PROF = CUR ? ps.get('profile', null) : null;
   if (typeof HIJ !== 'undefined') HIJ = store.get('hijri', HIJ);
   const busy = (typeof S !== 'undefined' && S) || (typeof WZ !== 'undefined' && WZ) || !$('#settings').hidden || !$('#builder').hidden;
   if (busy) return;
   if (!$('#picker').hidden) { renderPicker(); return; }
-  if (document.body.dataset.view === 'me' && document.activeElement && document.activeElement.matches('input')) { paintSync(); return; }
-  route();
+  if (lost) return route();                                  // this person was deleted on another phone
+  const v = document.body.dataset.view, list = keys ? [...keys] : null;
+  const mine = k => !/^p:/.test(k) || k.indexOf('p:' + CUR + ':') === 0;
+  const relevant = !list || SYNC_PEND || list.some(k => SYNC_ALL.has(v) || mine(k));
+  if (!relevant) { paintSync(); return; }
+  paintSync(); paintChrome();
+  if (!SYNC_LIVE.has(v) || syncBusyUI()) { SYNC_PEND = SYNC_LIVE.has(v); return; }
+  softRoute();
 }
 addEventListener('online', () => syncSoon(500));
 addEventListener('offline', () => { SYNC_STATE = 'offline'; paintSync(); });

@@ -195,7 +195,10 @@ function renderTadabbur() {
   if (a && TD.T[a]) { TD_FROMTOPIC = true; return tdTopic(a); }
   JLRET = null;
   TDT = null; tdMap();
-  if (!TD_FROMTOPIC && !store.get('tafakur_hide', 0)) tfkOpen();
+  /* jlb82: the welcome card shows at most once per app session, only when Tafakur is opened from another page,
+     never on a quiet refresh after sync */
+  let seen = false; try { seen = sessionStorage.getItem('jlb_tfk') === '1'; } catch (e) {}
+  if (!TD_FROMTOPIC && !window.SOFT_RT && !seen && !store.get('tafakur_hide', 0)) { try { sessionStorage.setItem('jlb_tfk', '1'); } catch (e) {} tfkOpen(); }
   TD_FROMTOPIC = false;
 }
 /* jlb77: pop-up sambutan Tafakur Alam (bingkai sama dengan sambutan pertama aplikasi) */

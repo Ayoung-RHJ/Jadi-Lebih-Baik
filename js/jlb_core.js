@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER='jlb81';
+const JLB_VER='jlb82';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -351,7 +351,7 @@ Object.assign(RENDER, {
   donasi:() => jlazy(['tentang'], 'donasi', () => renderDonasi())
 });
 /* Friday donation pop-up: the module only loads when the switch is on */
-{ const f = RENDER.taman; RENDER.taman = function () { f(); if (DONASI.aktif && !JMOD.tentang) jmod('tentang').then(() => { JMOD.tentang.done = true; donasiCek(); }).catch(() => {}); else if (DONASI.aktif) donasiCek(); }; }
+{ const f = RENDER.taman; RENDER.taman = function () { f(); if (window.SOFT_RT) return; /* jlb82: no pop-up on a quiet refresh after sync */ if (DONASI.aktif && !JMOD.tentang) jmod('tentang').then(() => { JMOD.tentang.done = true; donasiCek(); }).catch(() => {}); else if (DONASI.aktif) donasiCek(); }; }
 (function addViews() {
   const main = document.querySelector('main');
   Object.keys(RENDER).forEach(k => { if (!$('#v-' + k)) { const s = document.createElement('section'); s.id = 'v-' + k; s.className = 'view'; s.hidden = true; main.appendChild(s); } });
@@ -480,6 +480,12 @@ function celShow() {
 function celClose() { const el = document.getElementById('jCel'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } CELON = false; setTimeout(celShow, 250); }
 document.addEventListener('click', e => { if (e.target.closest('[data-celx]')) { const a = e.target.closest('a'); if (!a) e.preventDefault(); celClose(); } }, true);
 function celQuiet() { try { const cur = celNow(), st = jget('cel', null); if (!st) return; jset('cel', { seen: Array.from(new Set([...(st.seen || []), ...Object.keys(cur)])) }); } catch (e) {} }
+let CELDL = false;
+function celDoaLater(quiet) {
+  if (CELD || CELDL) return; CELDL = true;
+  const go = () => fetch('js/jlb_doa.json?v=' + JLB_VER).then(r => r.json()).then(j => { CELD = (j.q || []).concat(j.h || []); if (quiet) celQuiet(); }).catch(() => { CELDL = false; });
+  setTimeout(() => { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout:6000 }); else go(); }, 6000);
+}
 function celSweep() {
   if (CELBUSY) return; CELBUSY = true;
   const run = () => { try {
@@ -493,7 +499,10 @@ function celSweep() {
     celShow();
   } finally { CELBUSY = false; } };
   if (CELD) return run();
-  fetch('js/jlb_doa.json?v=' + JLB_VER).then(r => r.json()).then(j => { CELD = (j.q || []).concat(j.h || []); run(); }).catch(() => { CELD = []; run(); });
+  /* jlb82: the doa list (138 KB) is fetched once the phone is idle, not while the first page is drawing.
+     Until then the other celebrations still work. A list made before the doa arrived is topped up quietly,
+     so unlocked doa from earlier do not all pop up at once. */
+  const fresh = !jget('cel', null); run(); celDoaLater(fresh);
 }
 addEventListener('hashchange', () => setTimeout(celSweep, 700));
 setInterval(() => { if (!document.hidden) celSweep(); }, 3000);

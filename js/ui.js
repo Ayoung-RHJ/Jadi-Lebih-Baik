@@ -949,7 +949,7 @@ function route() {
   document.body.dataset.view = v;
   Object.keys(RENDER).forEach(k => { const el = $('#v-' + k); el.hidden = k !== v; if (k !== v) el.innerHTML = ''; });
   (PROF.pend && TRAIN_V.includes(v) ? () => renderGate(v) : RENDER[v])();
-  window.scrollTo(0, 0);
+  if (!window.SOFT_RT) { window.scrollTo(0, 0); if (typeof SYNC_PEND !== 'undefined') SYNC_PEND = false; }   // jlb82: a quiet refresh after sync keeps the reader's place
 }
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {

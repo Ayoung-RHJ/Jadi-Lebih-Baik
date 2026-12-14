@@ -257,7 +257,7 @@ function renderJalur() {
     ${!cur ? '<p class="note ok">MasyaAllah, semua pulau selesai!</p>' : curOpen ? `<a class="jb gold block" href="#belajar/${cur.id}">Lanjut: ${esc(cur.n)}</a>` : `<p class="note">${esc(islandState(cur.isl).why)}. Sambil menunggu, ulangi pelajaran yang sudah selesai (+5 XP sekali sehari) atau baca Kisah Akhlak.</p>`}
     <section class="jmap" style="--mw:1">${segs.map(s => `<img class="seg" src="${jimg('belajar/peta_' + s + '.webp')}" alt="" loading="${s < 3 ? 'eager' : 'lazy'}" decoding="async" width="670" height="1200">`).join('')}${stones}${marks}</section></div>`;
   fixMapScale();
-  const sn = $('#stoneNow'); if (sn) setTimeout(() => sn.scrollIntoView({ block:'center', behavior:'instant' in window ? 'instant' : 'auto' }), 60);
+  const sn = $('#stoneNow'); if (sn && !window.SOFT_RT) setTimeout(() => sn.scrollIntoView({ block:'center', behavior:'instant' in window ? 'instant' : 'auto' }), 60);
 }
 function fixMapScale() { const m = $('.jmap'); if (!m) return; m.style.setProperty('--mw', m.clientWidth / innerWidth); }
 addEventListener('resize', () => { if (document.body.dataset.view === 'belajar') fixMapScale(); });

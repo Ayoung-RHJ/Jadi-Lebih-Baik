@@ -46,8 +46,15 @@ let FOCUS_W = false;
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('corner3:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { if (v === null) localStorage.removeItem('corner3:' + k); else localStorage.setItem('corner3:' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { if (v === null) localStorage.removeItem('corner3:' + k); else localStorage.setItem('corner3:' + k, JSON.stringify(v)); } catch (e) { storeFull(e); } }
 };
+/* jlb82: when the phone's storage for this app is full, saving used to fail without a word. Say it once per session. */
+let STORE_WARNED = false;
+function storeFull(e) {
+  if (STORE_WARNED || !e || !/quota|exceeded|full/i.test((e.name || '') + ' ' + (e.message || ''))) return; STORE_WARNED = true;
+  const m = 'Memori JLB di HP ini penuh, catatan baru belum tersimpan. Kosongkan sedikit ruang di HP lalu coba lagi.';
+  setTimeout(() => { if (typeof jtoast === 'function') jtoast(m); else if (typeof toast === 'function') toast(m); }, 0);
+}
 let LANG = store.get('lang', 'id');
 const tt = (en, id) => LANG === 'id' ? id : en;
 const L = x => Array.isArray(x) ? (LANG === 'id' ? x[1] : x[0]) : x;
