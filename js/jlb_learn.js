@@ -219,12 +219,12 @@ function renderHub() {
   const tk = todayK(), A = L2(), P = pathItems(), done = P.filter(itemDone).length, cur = curItem(), curOpen = cur && islandState(cur.isl).open;
   const kdone = pre => Object.keys(A).filter(k => k.startsWith(pre) && A[k].done).length;
   const kisahToday = Object.keys(A).some(k => /^k[arn]:/.test(k) && (A[k].last === tk || A[k].d === tk));
-  const pelToday = !!((dayOf(tk).m || {}).belajar), rodaToday = !!(jget('roda', {}) || {})[tk];
+  const pelToday = !!((dayOf(tk).m || {}).belajar), rodaToday = rodaDay((jget('roda', {}) || {})[tk]).ok;
   const marks = [['Kisah', kisahToday], ['Pelajaran', pelToday], ['Putaran', rodaToday]]; const nxt = marks.findIndex(m => !m[1]);
   const doors = [
     ['Kisah', 'cerita_anak', 'baca', '#belajar/kisah', 'Akhlak ' + kdone('ka:') + ' dari 10 selesai', Math.round(kdone('ka:') / 10 * 100), true],
     ['Jalur Belajar', 'ilmu', '', '#belajar/jalur', done + ' dari ' + P.length + ' langkah', Math.round(done / Math.max(1, P.length) * 100), true],
-    ['Putaran Ilmu', 'roda', '', '#belajar/roda', rodaToday ? 'Sudah diputar hari ini' : 'Putar roda, jawab soalnya', rodaToday ? 100 : 0, true],
+    ['Putaran Ilmu', 'roda', '', '#belajar/roda', rodaToday ? rodaToday + ' benar hari ini · putar lagi' : 'Putar sepuasnya, jawab benar +5 XP', Math.min(100, rodaToday * 20), true],
     ['Hafalan Juz 30', 'tilawah', '', '#belajar/hafalan', hafDone() + ' dari 37 surat hafal', Math.round(hafDone() / 37 * 100), true]];
   $('#v-belajar').innerHTML = `<div class="jw jkidw"><div class="jrow sp" style="padding-top:8px"><h1>Belajar</h1><span class="jrow" style="gap:6px"><span class="jpill">${xpTotal()} XP</span>${jsoundBtn()}</span></div>
     <div class="jrow"><img src="${jimonFace('dengar')}" alt="Jimon" width="72" height="78"><span class="jmsg">Mau belajar apa hari ini? Pilih satu pintu, atau ikuti saranku.</span></div>
@@ -379,16 +379,22 @@ function finishExam(it) {
 /* ---------------- Roda Ilmu ---------------- */
 let RD = null;
 const RCAT = ['Doa', 'Sholat', 'Nabi', 'Sirah', 'Quran', 'Akhlak'];
+/* jlb79: putar sepuasnya, tanpa syarat misi; hanya jawaban benar dapat XP (+5).
+   Data per hari: {ok: jumlah benar, n: jumlah putaran}. Data lama {ok:0|1} tanpa n tetap dibaca. */
+const rodaDay = x => !x ? { ok:0, n:0 } : x.n === undefined ? { ok:x.ok ? 1 : 0, n:1 } : x;
+const RODA_MAX = 10; /* jlb80: XP roda paling banyak dari 10 jawaban benar per hari (50 XP); putaran tetap bebas */
 function renderRoda() {
-  const tk = todayK(), R = jget('roda', {}), done = R[tk];
-  const G = isKidP() && typeof kidMisGate === 'function' ? kidMisGate() : { ok:true }, allMisi = G.ok;
+  const tk = todayK(), T = rodaDay((jget('roda', {}) || {})[tk]);
   if (!RD) RD = { rot:0, cat:null, q:null, pick:null };
+  const win = RD.pick && RD.pick === RD.q.r;
   $('#v-belajar').innerHTML = `<div class="jw" style="background:#0F1D3D;color:#fff;margin-top:-12px;padding-top:12px;min-height:100vh">
-    <div class="jrow">${back('#belajar', 'Tutup')}<h1 style="color:#fff">Roda Ilmu</h1></div><p style="opacity:.8">1 putaran hari ini · benar +5 XP, mencoba +2 XP</p>
+    <div class="jrow">${back('#belajar', 'Tutup')}<h1 style="color:#fff">Roda Ilmu</h1></div><p style="opacity:.8">Putar sepuasnya · jawab benar +5 XP (sampai 10 benar sehari)</p>
+    <p class="jrow" style="gap:6px;margin:0"><span class="jpill">Hari ini ${T.ok} benar</span><span class="jpill" style="background:#FFF4D6;color:#6B4A00">+${Math.min(T.ok, RODA_MAX) * 5} XP${T.ok >= RODA_MAX ? ' (penuh)' : ''}</span></p>
     <div class="jpin"></div><div class="jwheel" style="transform:rotate(${RD.rot}deg)">${RCAT.map((c, i) => `<span style="transform:rotate(${30 + i * 60}deg) translateY(-105px)">${c}</span>`).join('')}</div>
-    ${done && !RD.q ? `<p class="note" style="color:#0F1D3D">Sudah diputar hari ini (${done.ok ? 'benar' : 'mencoba'}). Kembali besok ya!</p>` : !allMisi ? `<p class="note" style="color:#0F1D3D">Terbuka setelah ${G.need} misi hari ini selesai. Sekarang baru ${G.done}.</p>` : !RD.cat ? jbtn('PUTAR!', 'data-rspin', 'gold block') : ''}
+    ${!RD.cat ? jbtn('PUTAR!', 'data-rspin', 'gold block') : ''}
     ${RD.q ? `<div class="jcard" style="color:var(--jink)"><span class="jmut">Kategori: ${RD.cat}</span><h2>${esc(RD.q.q)}</h2><div class="jopt">${RD.q.opts.map(o => `<button data-ropt="${esc(o)}" class="${RD.pick === o ? (o === RD.q.r ? 'ok' : 'no') : RD.pick && o === RD.q.r ? 'ok' : ''}" ${RD.pick ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-      ${RD.pick ? `<b>${RD.pick === RD.q.r ? 'MasyaAllah, benar! +5 XP' : 'Terima kasih sudah mencoba! +2 XP'}</b>` : ''}</div>` : ''}</div>`;
+      ${RD.pick ? `<b>${win ? (T.ok > RODA_MAX ? 'MasyaAllah, benar! XP hari ini sudah penuh, besok bisa dapat lagi.' : 'MasyaAllah, benar! +5 XP') : 'Belum tepat. Jawabannya yang hijau. Ayo putar lagi!'}</b>` : ''}</div>` : ''}
+    ${RD.pick ? jbtn('PUTAR LAGI', 'data-ragain', 'gold block') : ''}</div>`;
 }
 
 
@@ -397,12 +403,13 @@ document.addEventListener('click', e => {
   const w = e.target.closest('[data-lwhy]');
   if (w) { e.preventDefault(); const i = Number(w.dataset.lwhy), st = islandState(i), cur = curItem();
     jtoast(!st.open ? 'Pulau ' + (i + 1) + ': ' + st.why : cur ? 'Selesaikan dulu: ' + cur.n : 'Terkunci'); if (!st.open && i > 0) jvoice('b_tunggu'); return; }
-  const t = e.target.closest('[data-lsay],[data-lay],[data-lnext],[data-lopt],[data-lqn],[data-lcard],[data-lreset],[data-lcheck],[data-pzc],[data-pzdot],[data-pzcheck],[data-rspin],[data-ropt]');
+  const t = e.target.closest('[data-lsay],[data-lay],[data-lnext],[data-lopt],[data-lqn],[data-lcard],[data-lreset],[data-lcheck],[data-pzc],[data-pzdot],[data-pzcheck],[data-rspin],[data-ropt],[data-ragain]');
   if (!t || t.disabled) return;
   const ds = t.dataset, it = LS && itemById(LS.id), l = it && it.l;
   if (ds.rspin !== undefined) { jvoice('j_roda_putar'); const ci = Math.floor(Math.random() * 6); RD.rot = 1440 - (30 + ci * 60); RD.cat = RCAT[ci]; renderRoda();
     setTimeout(() => { const pool = Object.keys(QB).filter(k => QB[k][5] === RD.cat), c = pool[Math.floor(Math.random() * pool.length)]; RD.q = qOpts(QB[c][0], QB[c][1], QB[c][2], QB[c][3]); renderRoda(); }, 3300); return; }
-  if (ds.ropt) { RD.pick = ds.ropt; const R = jget('roda', {}); R[todayK()] = { ok:ds.ropt === RD.q.r ? 1 : 0, at:Date.now() }; jset('roda', R); jvoice(ds.ropt === RD.q.r ? jpick(['j_roda_benar', 'b_benar1', 'b_benar2', 'b_benar3']) : jpick(['j_roda_hampir', 'b_hampir2'])); if (typeof checkLevelUp === 'function') checkLevelUp(); return renderRoda(); }
+  if (ds.ragain !== undefined) { RD = { rot:RD.rot % 360, cat:null, q:null, pick:null }; return renderRoda(); }
+  if (ds.ropt) { if (RD.pick) return; RD.pick = ds.ropt; const win = ds.ropt === RD.q.r, R = jget('roda', {}), p = rodaDay(R[todayK()]); R[todayK()] = { ok:p.ok + (win ? 1 : 0), n:p.n + 1, at:Date.now() }; jset('roda', R); jvoice(win ? jpick(['j_roda_benar', 'b_benar1', 'b_benar2', 'b_benar3']) : jpick(['j_roda_hampir', 'b_hampir2'])); if (typeof checkLevelUp === 'function') checkLevelUp(); return renderRoda(); }
   if (!it) return;
   if (ds.lsay !== undefined) { const k = l.d.split(',')[LS.page]; if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(KS[k][1]); u.lang = 'id-ID'; u.rate = .95; speechSynthesis.speak(u); } return; }
   if (ds.lay !== undefined) { LS.ay = !LS.ay; return paintItem(it); }

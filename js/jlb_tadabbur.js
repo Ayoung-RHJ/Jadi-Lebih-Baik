@@ -7,7 +7,7 @@ const TD_STEPS = [0.32, 0.62, 1.2], TD_LV = ['Jauh', 'Sedang', 'Dekat'];
 const TD_TABS = [['ayat', 'Ayat*'], ['tafsir', 'Tafsir*'], ['sains', 'Sains*'], ['praktik', 'Praktik*'], ['sumber', 'Sumber']];
 const TD_KINDS = ['Ayat atau terjemah', 'Tafsir', 'Sains', 'Lainnya'];
 const TD_AIR = [['Menguap', 'Panas Matahari mengubah air laut dan permukaan bumi menjadi uap air yang naik ke atmosfer.'], ['Awan', 'Uap naik, mendingin, lalu mengembun di sekitar partikel kecil dan membentuk awan.'], ['Hujan', 'Tetes air di awan membesar sampai terlalu berat, lalu jatuh sebagai hujan.'], ['Mengalir', 'Air meresap ke tanah dan mengalir lewat sungai kembali ke laut. Daur pun berulang.']];
-let TDM = { hide: false, z: 0.32, px: 0, py: 0, sel: 'H-01', fl: -1, trail: ['H-01'] }, TDT = null, TDG = null, TDDRAG = null, TDMOVED = false, TDPULSE = null;
+let TDM = { hide: false, z: 0.32, px: 0, py: 0, sel: 'H-01', fl: -1, trail: ['H-01'] }, TDT = null, TDG = null, TDDRAG = null, TDMOVED = false, TDPULSE = null, TDB = null; /* TDB: posisi geser saat lapisan peta terakhir digambar */
 
 /* jlb78: tata letak organik seperti jaringan sel saraf. Posisi tetap (acak berbiji per id), tanpa cincin/pusat. */
 const TD_HUB = [[430, 330], [1010, 380], [330, 900], [820, 1010], [1110, 760]];
@@ -70,17 +70,17 @@ function tdStage() {
   const btn = (x, y, hit, d, bg, glow, ring, opa, pe, aria, attrs) => `<button class="tdn" ${attrs} aria-label="${esc(aria)}" style="left:${(x - hit / 2).toFixed(0)}px;top:${(y - hit / 2).toFixed(0)}px;width:${hit}px;height:${hit}px;border:${ring};opacity:${opa};pointer-events:${pe}"><span style="width:${d}px;height:${d}px;background:${bg};box-shadow:${glow}"></span></button>`;
   const lab = (t, x, y, s, w, c, opa) => `<span class="tdlb" style="left:${(x - 55).toFixed(0)}px;top:${y.toFixed(0)}px;font-size:${s}px;font-weight:${w};color:${c};opacity:${opa}">${esc(t)}</span>`;
   TD.B.forEach((r, i) => { const h = N['h' + i], x = sx(h.x), y = sy(h.y), dd = 26 + z * 16, sz = Math.round((460 * z) | 0), col = r[2];
-    glows += `<div class="tdgl" aria-hidden="true" style="left:${(x - 230 * z).toFixed(0)}px;top:${(y - 230 * z).toFixed(0)}px;width:${sz}px;height:${sz}px;background:radial-gradient(circle,${col}40 0%,rgba(0,0,0,0) 70%)"><img src="img/tadabbur/nebula.webp" alt="" style="filter:${tdNebula[i]}" loading="lazy" decoding="async"></div>`;
-    nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-hub.webp" style="left:${(x - 62).toFixed(0)}px;top:${(y - 62).toFixed(0)}px;opacity:${on(i) ? 0.55 : 0.12}" loading="lazy" decoding="async">`;
+    glows += `<div class="tdgl" aria-hidden="true" style="left:${(x - 230 * z).toFixed(0)}px;top:${(y - 230 * z).toFixed(0)}px;width:${sz}px;height:${sz}px;background:radial-gradient(circle,${col}40 0%,rgba(0,0,0,0) 70%)"><img src="img/tadabbur/nebula.webp" alt="" style="filter:${tdNebula[i]}" decoding="async"></div>`;
+    nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-hub.webp" style="left:${(x - 62).toFixed(0)}px;top:${(y - 62).toFixed(0)}px;opacity:${on(i) ? 0.55 : 0.12}" decoding="async">`;
     nodes += btn(x, y, 44, dd, col, `0 0 20px 6px ${col}88`, sel === h.id ? '2px solid #FFFFFF' : '2px solid transparent', on(i) ? 1 : 0.25, 'auto', 'Bidang ' + r[1], `data-hub="${h.id}"`);
     labels += lab(r[1].toUpperCase(), x, y + dd / 2 + 4, lv === 1 ? 12 : 11, 800, col, on(i) ? 1 : 0.3); });
   let doneN = 0;
   G.cores.forEach(c => { const col = TD.B[c.r][2], x = sx(c.x), y = sy(c.y), dn = !!(D[c.id] && D[c.id].ok), dd = 8 + z * 8; if (dn) doneN++;
-    { const ns = Math.round((60 + 70 * z) * c.sc), src = TD_NV ? 'neuron-v' + (1 + (c.v - 1) % TD_NV) : 'neuron-topik', lit = dn || jt.indexOf(c.id) >= 0; nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/${src}.webp" style="left:${(x - ns / 2).toFixed(0)}px;top:${(y - ns / 2).toFixed(0)}px;width:${ns}px;height:${ns}px;transform:rotate(${TD_NV ? 0 : c.rot}deg);opacity:${on(c.r) ? (sel === c.id ? 1 : (lit ? 0.95 : 0.7)) : 0.12};filter:${lit ? 'brightness(1.35)' : 'none'}" loading="lazy" decoding="async">`; }
+    { const ns = Math.round((60 + 70 * z) * c.sc), src = TD_NV ? 'neuron-v' + (1 + (c.v - 1) % TD_NV) : 'neuron-topik', lit = dn || jt.indexOf(c.id) >= 0; nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/${src}.webp" style="left:${(x - ns / 2).toFixed(0)}px;top:${(y - ns / 2).toFixed(0)}px;width:${ns}px;height:${ns}px;transform:rotate(${TD_NV ? 0 : c.rot}deg);opacity:${on(c.r) ? (sel === c.id ? 1 : (lit ? 0.95 : 0.7)) : 0.12};filter:${lit ? 'brightness(1.35)' : 'none'}" decoding="async">`; }
     nodes += btn(x, y, 44, dd, dn ? '#F2B705' : col, dn ? '0 0 14px 5px rgba(242,183,5,.6)' : `0 0 8px 2px ${col}88`, sel === c.id ? '2px solid #FFFFFF' : '2px solid transparent', on(c.r) ? 1 : 0.2, lv === 1 ? 'none' : 'auto', c.title + (dn ? ', sudah kurenungi' : ''), `data-core="${c.id}"`);
     if (lv >= 2 || sel === c.id) labels += lab(c.sh, x, y + dd / 2 + 4, 11, 700, '#E6ECFF', on(c.r) ? 1 : 0.3); });
   if (lv === 3 && op) { const p = N[op]; p.kids.forEach(kid => { const k = N[kid], x = sx(k.x), y = sy(k.y), col = TD.B[k.r][2]; dOr += L(p, k); if (sel === kid) dHi += L(p, k);
-    nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-kecil.webp" style="left:${(x - 24).toFixed(0)}px;top:${(y - 24).toFixed(0)}px;width:48px;height:48px;opacity:${sel === kid ? 1 : 0.8}" loading="lazy" decoding="async">`;
+    nodes += `<img class="tdneu" aria-hidden="true" alt="" src="img/tadabbur/neuron-kecil.webp" style="left:${(x - 24).toFixed(0)}px;top:${(y - 24).toFixed(0)}px;width:48px;height:48px;opacity:${sel === kid ? 1 : 0.8}" decoding="async">`;
     nodes += btn(x, y, 32, 11, k.type === 'P' ? col : '#FFFFFF', `0 0 6px 1px ${col}99`, sel === kid ? '2px solid #F2B705' : '2px solid transparent', 1, 'auto', (k.type === 'P' ? 'Ayat paralel: ' : 'Ayat kauniyah: ') + k.title, `data-sat="${kid}"`);
     if (sel === kid) labels += lab(k.title.length > 18 ? k.title.slice(0, 17) + '…' : k.title, x, y + 12, 11, 700, '#FFE08A', 1); }); }
   /* kartu */
@@ -90,7 +90,7 @@ function tdStage() {
   } else if (sn.kind === 'core') {
     const nbs = []; TD.X.forEach(e => { if (e[0] === sel) nbs.push([e[1], e[2]]); else if (e[1] === sel) nbs.push([e[0], e[2]]); });
     const np = sn.kids.filter(k => N[k].type === 'P').length, nu = sn.kids.length - np, dn = !!(D[sel] && D[sel].ok);
-    card = `<div class="tdrow"><img class="tdthumb" src="img/tadabbur/topik-${sel}.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div class="tdcol"><span class="tdk" style="color:${TD.B[sn.r][2]}">${esc(TD.B[sn.r][1].toUpperCase())}</span><b class="tdt">${esc(sn.title)}</b><span class="tdm2">${esc(sn.ayat)}${dn ? ' · sudah kurenungi' : ''}</span></div></div>
+    card = `<div class="tdrow"><img class="tdthumb" src="img/tadabbur/topik-${sel}.webp" alt="" decoding="async" onerror="this.style.visibility='hidden'"><div class="tdcol"><span class="tdk" style="color:${TD.B[sn.r][2]}">${esc(TD.B[sn.r][1].toUpperCase())}</span><b class="tdt">${esc(sn.title)}</b><span class="tdm2">${esc(sn.ayat)}${dn ? ' · sudah kurenungi' : ''}</span></div></div>
       ${nbs.length ? `<div class="tdnb">${nbs.slice(0, 3).map(([id, why]) => `<button data-go="${id}"><b>→ ${esc(N[id].sh)}</b><span>${esc(why)}</span></button>`).join('')}</div>` : ''}
       ${sn.kids.length ? `<button class="tdbtn blue" data-act="orbit">Buka orbit ayat: ${np} paralel · ${nu} kauniyah</button>` : ''}
       <a class="tdbtn go" href="#tadabbur/${sel}">${dn ? 'Buka lagi' : 'Buka topik'}</a>`;
@@ -99,8 +99,9 @@ function tdStage() {
       <div class="tdar" lang="ar" dir="rtl">${esc(sn.ar)}</div><p class="tdtj">${esc(sn.tj)}</p><span class="tdok">Cocok mushaf · tafsir dalam tinjauan ustadz</span>
       <button class="tdbtn" data-go="${sn.parent}">← ${esc(p.title)}</button>`; }
   const trail = TDM.trail.map(id => { const q = N[id]; return q.kind === 'hub' ? TD.B[q.r][1] : (q.kind === 'core' ? q.sh : q.title.slice(0, 14)); }).join(' › ');
-  st.innerHTML = `${glows}<svg class="tdsvg" aria-hidden="true" width="${W}" height="600" viewBox="0 0 ${W} 600"><path d="${dIn}" fill="none" stroke="#3A4F8F" stroke-width="1" opacity=".7"/><path d="${dOr}" fill="none" stroke="#6C80B8" stroke-width="1" opacity=".8"/><path d="${dCr}" fill="none" stroke="#9FB3E8" stroke-width="1.4" stroke-dasharray="4 5"/><path d="${dJl}" fill="none" stroke="#34D1BF" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><path d="${dHi}" fill="none" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/>${pulse}</svg>${pills}${nodes}${labels}
+  st.innerHTML = `<div class="tdlayer">${glows}<svg class="tdsvg" aria-hidden="true" width="${W}" height="600" viewBox="0 0 ${W} 600"><path d="${dIn}" fill="none" stroke="#3A4F8F" stroke-width="1" opacity=".7"/><path d="${dOr}" fill="none" stroke="#6C80B8" stroke-width="1" opacity=".8"/><path d="${dCr}" fill="none" stroke="#9FB3E8" stroke-width="1.4" stroke-dasharray="4 5"/><path d="${dJl}" fill="none" stroke="#34D1BF" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><path d="${dHi}" fill="none" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/>${pulse}</svg>${pills}${nodes}${labels}</div>
     <div class="tdhint"><span>Geser untuk menjelajah · +/− untuk zoom · ketuk dua kali pada sel untuk membuka ayat pendampingnya</span><b>Jejak: ${esc(trail)}</b></div>${TDM.hide && sn.kind === 'core' ? `<div class="tdcard tdmini"><img class="tdthumb" src="img/tadabbur/topik-${sel}.webp" alt="" onerror="this.style.visibility='hidden'"><b class="tdt">${esc(sn.sh)}</b><a class="tdbtn go" href="#tadabbur/${sel}">Buka topik</a><button class="tdup" data-act="showcard" aria-label="Tampilkan kartu topik">⌃</button></div>` : `<div class="tdcard">${sn.kind === 'core' ? '<button class="tdhide" data-act="hidecard" aria-label="Sembunyikan kartu topik">Sembunyikan ⌄</button>' : ''}${card}</div>`}`;
+  TDB = { px: TDM.px, py: TDM.py };
 }
 function tdPick(id, z2) {
   const n = tdGraph().nodes[id]; if (!n) return;
@@ -354,7 +355,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'tdKor') TDT.rtext = e.target.value;
 });
 document.addEventListener('pointerdown', e => { const st = e.target.closest('#tdStage'); if (!st || e.target.closest('.tdcard')) return; TDDRAG = { x: e.clientX, y: e.clientY, px: TDM.px, py: TDM.py }; TDMOVED = false; });
-document.addEventListener('pointermove', e => { const g = TDDRAG; if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (Math.abs(dx) + Math.abs(dy) > 6) TDMOVED = true; if (TDMOVED) { TDM.px = g.px + dx; TDM.py = g.py + dy; tdStage(); } });
+document.addEventListener('pointermove', e => { const g = TDDRAG; if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (Math.abs(dx) + Math.abs(dy) > 6) TDMOVED = true; if (TDMOVED) { TDM.px = g.px + dx; TDM.py = g.py + dy; const ly = document.querySelector('#tdStage .tdlayer'); if (!ly || !TDB) return tdStage(); ly.style.transform = `translate3d(${TDM.px - TDB.px}px,${TDM.py - TDB.py}px,0)`; } }); /* jlb80: geser = pindahkan lapisan saja, tanpa menggambar ulang */
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { TDDRAG = null; }));
 
 /* jlb77: geser kartu ke bawah untuk menyembunyikan, ke atas untuk membuka */

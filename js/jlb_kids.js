@@ -41,7 +41,6 @@ const ortu = id => Object.assign({ cap:240, chat:true, missions:KDEF_MIS.slice()
 const kmDef = (id, O) => MISSIONS[id] || (() => { const x = ((O || ortu()).own || []).find(o => o.id === id); return x ? { n:x.n, ic:null, p:'own', t:x.t || 'sore', own:1 } : null; })();
 const kmIcon = (m, sz = 54) => m.ic ? `<img src="${jimg('ikon/' + m.ic + '.webp')}" alt="" width="${sz}" height="${sz}" loading="lazy"${m.fb ? ` onerror="this.onerror=null;this.src='${jimg('ikon/' + m.fb + '.webp')}'"` : ''}>` : `<img src="${jimg('anak/star_jar.webp')}" alt="" width="${sz}" height="${sz}" loading="lazy">`;
 const kidMisList = O => { O = O || ortu(); return kidMissionsToday(O.missions.filter(m => kmDef(m, O))); };
-/* Roda Ilmu opens when half of today's missions are done (at most 5 needed) */
 const kidMisGate = () => { const l = kidMisList(), d = dayOf(todayK()), done = l.filter(m => (d.m || {})[m]).length, need = Math.min(5, Math.ceil(l.length / 2)); return { ok:done >= need, done, need }; };
 const BADGES_K = [
   ['subuh7', 'Subuh 7 hari', 'emas', 'sholat'], ['lengkap7', 'Sholat lengkap 7 hari', 'emas', 'sunnah'], ['doabangun', 'Doa bangun 14 kali', 'perak', 'doa_bangun'],
@@ -63,7 +62,7 @@ function badgesGot(id) {
   return new Set([
     run(d => d.s && d.s.subuh && d.s.subuh.f) >= 7 && 'subuh7', run(d => PR.every(p => d.s && d.s[p] && d.s[p].f)) >= 7 && 'lengkap7',
     cnt('doa_bangun') >= 14 && 'doabangun', cnt('bantu') >= 20 && 'pembantu', cnt('baca') >= 10 && 'iqro', O.marks.fatihah && 'fatihah',
-    (O.marks.puasa || puasa) && 'puasa', Object.values(roda).filter(x => x && x.ok).length >= 10 && 'roda', (Object.keys(learn).some(k => /-6$/.test(k) && learn[k].done) || Object.keys(pget(id, 'jlb:learn2', {}) || {}).some(k => k.startsWith('e:') && pget(id, 'jlb:learn2', {})[k].mum)) && 'unit',
+    (O.marks.puasa || puasa) && 'puasa', Object.values(roda).reduce((a, x) => a + (!x ? 0 : x.n === undefined ? (x.ok ? 1 : 0) : (x.ok || 0)), 0) >= 10 && 'roda', (Object.keys(learn).some(k => /-6$/.test(k) && learn[k].done) || Object.keys(pget(id, 'jlb:learn2', {}) || {}).some(k => k.startsWith('e:') && pget(id, 'jlb:learn2', {})[k].mum)) && 'unit',
     log.length >= 10 && 'ninja', run(lit) >= 30 && 'bersih', O.marks.ramadan && 'ramadan',
     run(d => d.s && d.s.subuh && d.s.subuh.f) >= 14 && 'subuh14', run(d => d.s && d.s.subuh && d.s.subuh.f) >= 30 && 'subuh30', run(d => PR.every(p => d.s && d.s[p] && d.s[p].f)) >= 30 && 'lengkap30',
     Object.values(days).reduce((a, d) => a + Object.keys((d && d.m) || {}).filter(m => d.m[m]).length, 0) >= 50 && 'misi50',

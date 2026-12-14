@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER='jlb78';
+const JLB_VER='jlb80';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -119,7 +119,7 @@ function xpBreak(id) {
   });
   Object.values(learn).forEach(l => { if (l && l.done) r.belajar += l.xp || 10; });
   Object.values(pget(id, 'jlb:learn2', {}) || {}).forEach(l => { if (!l) return; r.belajar += l.xp || 0; Object.values(l.rp || {}).forEach(x => { r.belajar += x || 0; }); });
-  Object.values(roda).forEach(x => { if (x) r.roda += x.ok ? 5 : 2; });
+  Object.values(roda).forEach(x => { if (x) r.roda += x.n === undefined ? (x.ok ? 5 : 2) : Math.min(x.ok || 0, 10) * 5; }); /* data lama: benar 5, mencoba 2; jlb79: 5 per jawaban benar; jlb80: paling banyak 10 benar per hari */
   r.gerak = log.filter(e => e && e.kind !== 'act').length * 10 + log.filter(e => e && e.kind === 'act').length * 10;
   r.total = Object.keys(r).reduce((a, k) => a + r[k], 0);
   return r;
