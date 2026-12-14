@@ -771,7 +771,7 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tdchips{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
 .tdchip{flex-shrink:0;min-height:40px;border-radius:99px;border:1.5px solid #3A4F8F;background:#1B2A55;color:#fff;font-size:.78rem;font-weight:800;padding:0 12px;white-space:nowrap}
 .tdchip[aria-pressed=true]{background:#F2B705;border-color:#F2B705;color:#0B1530}
-.tdstage{position:relative;height:clamp(440px,calc(100svh - 300px),600px);margin-top:8px;overflow:hidden;touch-action:none;background:#0B1530 url(../img/tadabbur/bg-semesta.webp) center/cover;user-select:none;-webkit-user-select:none}
+.tdstage{position:relative;height:clamp(440px,calc(100svh - 300px),600px);margin-top:8px;overflow:hidden;touch-action:none;background:#0B1530 url(../img/tadabbur/bg-semesta-2.webp) center/cover;user-select:none;-webkit-user-select:none}
 .tdstage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(22,37,79,.55) 0%,rgba(11,21,48,.8) 75%);pointer-events:none}
 .tdstage>*{position:absolute}.tdsvg{left:0;top:0;pointer-events:none}
 .tdgl{border-radius:50%;pointer-events:none;overflow:hidden}.tdgl img{width:100%;height:100%;object-fit:cover;opacity:.8}
