@@ -298,7 +298,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-krf]
 let OUNLOCK = false;
 async function ortuHash(pin) { return pinHash('ortu:' + CUR, pin); }
 let OKID = 'semua';
-const ortuKids = () => { const all = (typeof PROFILES !== 'undefined' && PROFILES) || [], ks = all.filter(p => ((pget(p.id, 'jlb:set', {}) || {}).mode) === 'anak' || petiTeen(p.id)); /* jlb84: remaja ikut */ return ks.length ? ks : [{ id:CUR, name:((all.find(p => p.id === CUR) || {}).name) || 'Anak' }]; };
+const ortuKids = () => { const all = (typeof PROFILES !== 'undefined' && PROFILES) || [], ks = all.filter(p => kidMode(p.id) || petiTeen(p.id)); /* jlb86: anak (diatur manual maupun otomatis dari umur) + remaja */ return ks.length ? ks : [{ id:CUR, name:((all.find(p => p.id === CUR) || {}).name) || 'Anak' }]; };
 const ortuRows = ks => { const o = []; ks.forEach(k => Object.entries(pget(k.id, 'jlb:peti', {}) || {}).forEach(([key, r]) => { if (r && RST[r.st]) o.push({ id:k.id, name:k.name, k:key, r }); })); return o.sort((a, b) => b.r.at - a.r.at); };
 function renderOrtu() {
   const O = ortu(), S = petiState(kid0()), el = $('#v-ortu');

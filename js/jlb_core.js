@@ -3,7 +3,7 @@
    XP and levels, Jimon state, lazy modules, tabs and routes.
    All data lives in the same corner3:* storage and syncs like the rest.
    ========================================================= */
-const JLB_VER='jlb85';
+const JLB_VER='jlb86';
 /* jlb15: donation pop-up on Fridays. Keep aktif:false until the real QRIS and the PT name are filled in js/jlb_tentang.js (TENTANG_CFG). */
 const DONASI = { aktif:true };
 const JIMG = 'img/jlb/';
@@ -22,7 +22,7 @@ const jimg = p => JIMG + p;
 function arabicFont() { const l = document.getElementById('amiriFont'); if (l && l.media !== 'all') l.media = 'all'; }
 /* Kids view: by age unless a mode was chosen (13+ choose it themselves; under 13 only a parent, in Ruang Orang Tua) */
 const ageKid = id => ageGroup((pget(id || CUR, 'profile', {}) || {}).age) === 'kid';
-/* jlb85: remaja = tampilan Dewasa tapi umur di bawah 18. Ikut Peti dan Mode Libur seperti anak. */
+/* jlb86: remaja = tampilan Dewasa tapi umur di bawah 18. Ikut Peti dan Mode Libur seperti anak. */
 const petiTeen = id => { id = id || CUR; if (!id || kidMode(id)) return false; const a = Number((pget(id, 'profile', {}) || {}).age); return a > 0 && a < 18; };
 const petiMember = id => kidMode(id) || petiTeen(id);
 const kidMode = id => { const m = (pget(id || CUR, 'jlb:set', {}) || {}).mode; return m ? m === 'anak' : ageKid(id); };
@@ -138,11 +138,11 @@ function xpRange(id, from, to) {   // XP earned between two day keys (inclusive)
 function levelOf(xp) { let l = 1; LEVELS.forEach((t, i) => { if (xp >= t) l = i + 1; }); const next = LEVELS[l] || null; return { l, next, base:LEVELS[l - 1], pct:next ? Math.round((xp - LEVELS[l - 1]) / (next - LEVELS[l - 1]) * 100) : 100 }; }
 /* Peti Jumat: XP spent on play time (10 XP = 10 minutes) */
 const weekKey = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 2) % 7)); return dkey(x); };   // weeks start Saturday, chest opens Friday
-/* jlb85: Mode Libur. Ayah atau Ibu menyalakannya di Ruang Orang Tua untuk rentang tanggal tertentu (libur sekolah,
+/* jlb86: Mode Libur. Ayah atau Ibu menyalakannya di Ruang Orang Tua untuk rentang tanggal tertentu (libur sekolah,
    libur lain). Selama rentang itu peti buka setiap hari, dengan batas harian dan batas pekan sendiri.
    Setelah tanggal selesai lewat, peti kembali ke Jumat, Sabtu, Minggu dengan sendirinya. */
 const LIBUR_DEF = { on:false, from:'', to:'', day:120, week:840 };
-/* jlb85: Mode Libur punya kunci sendiri p:<anak>:jlb:libur (dengan waktu simpan), supaya tidak tertimpa saat pengaturan orang tua lain disinkron.
+/* jlb86: Mode Libur punya kunci sendiri p:<anak>:jlb:libur (dengan waktu simpan), supaya tidak tertimpa saat pengaturan orang tua lain disinkron.
    Data lama di jlb:ortu.libur tetap dibaca kalau kunci baru belum ada. */
 function liburOf(id) { id = id || CUR; return pget(id, 'jlb:libur', null) || (pget(id, 'jlb:ortu', {}) || {}).libur || null; }
 function liburOn(O, d = new Date()) {
@@ -339,7 +339,7 @@ function jlbTabs() {
 }
 const JTAB_OF = { plan:'home', workouts:'home', progress:'home', me:'saya', perjalanan:'saya', titik:'taman', p40:'saya', mujahadah:'saya', catatan:'taman', kotak:'taman', detail:'amal', peti:'taman', jimon:'saya', ortu:'saya', keluarga:'taman', hijriah:'rekap', ngobrol:'saya', main:'saya', surat:'taman', tentang:'saya', donasi:'saya', riwayat:'taman', tadabbur:'belajar', kiblat:'taman' };
 Object.assign(RENDER, {
-  taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(petiTeen() ? ['adult', 'kids'] : ['adult'], 'taman', () => renderTaman()),   // jlb85: remaja butuh kartu Peti
+  taman:() => isKidP() ? jlazy(['kids', 'teman'], 'taman', () => renderKidHome()) : jlazy(petiTeen() ? ['adult', 'kids'] : ['adult'], 'taman', () => renderTaman()),   // jlb86: remaja butuh kartu Peti
   amal:() => isKidP() ? jlazy(['kids'], 'amal', () => renderMisi()) : jlazy(['adult'], 'amal', () => renderAmal()),
   detail:() => jlazy(['adult'], 'detail', () => renderDetail()),
   saya:() => isKidP() ? jlazy(['kids', 'teman', 'jimon', 'jimonpus'], 'saya', () => renderKamar()) : jlazy(['adult'], 'saya', () => renderSaya()),
