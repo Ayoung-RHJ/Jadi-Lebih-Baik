@@ -1061,3 +1061,32 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .jsw input:checked::after{left:23px}
 #oLibur label{min-width:0}
 #oLibur input[type=date]{width:100%;min-width:0;box-sizing:border-box}
+/* jlb84: Musim 3 (Mochi Jimon) + pengingat istirahat */
+.mo-steps{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}.mo-steps span{font:800 .72rem var(--jfont);padding:4px 8px;border-radius:10px;background:#EEF2F8;color:#6B7A99}
+.mo-steps span.on{background:#E07AA0;color:#fff}.mo-steps span.ok{background:#DFF3E4;color:#1E7B45}
+.mo-tip{font:700 .95rem var(--jfont);text-align:center;margin:8px 0}
+.mo-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.mo-chip{display:flex;align-items:center;gap:6px;border:2px solid #DCE6F5;background:#fff;border-radius:14px;padding:6px 10px;font:800 .85rem var(--jfont);color:#0F1D3D}
+.mo-chip i{width:20px;height:20px;border-radius:10px;border:2px solid #45506A}.mo-chip.on{border-color:#E07AA0;background:#FFF0F5}
+.mo-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.mo-gal figure{position:relative;margin:0;text-align:center;background:#FFF6EC;border-radius:14px;padding:4px}.mo-gal figcaption{font:700 .7rem var(--jfont);line-height:1.2}
+.mo-del{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:11px;border:0;background:rgba(15,29,61,.55);color:#fff;font-weight:900;line-height:1}
+.jrest{position:fixed;inset:0;z-index:90;background:rgba(15,29,61,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.jrest-box{background:#fff;border-radius:24px;padding:18px;max-width:340px;width:100%;text-align:center}.jrest-box img{height:120px;width:auto}
+.jrest-box ul{text-align:left;margin:6px 0 12px;padding-left:4px;list-style:none;font:700 .95rem var(--jfont)}.jrest-box li{margin:6px 0}
+.kd-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.kd-chip{display:flex;flex-direction:column;align-items:center;gap:2px;width:31%;max-width:110px;border:2px solid #DCE6F5;background:#fff;border-radius:14px;padding:6px 4px;font:800 .78rem var(--jfont);color:#0F1D3D}
+.kd-chip img{width:54px;height:44px;object-fit:contain}.kd-chip span{font-size:1.9rem;line-height:44px}.kd-chip.on{border-color:#E07A2E;background:#FFF4E8}
+.kd-res{display:flex;align-items:flex-end;justify-content:center;gap:4px}.kd-res img{height:130px;width:auto;margin-left:-10px}
+/* jlb84: Mode Libur di Beranda anak */
+.jk-libur{flex-direction:row;align-items:center;gap:10px;text-decoration:none;color:#5A3A1A;background:linear-gradient(135deg,#FFE7B8,#FFC6A8)!important}
+.jk-libur>span{display:flex;flex-direction:column;gap:2px;font-size:.85rem}.jk-libur b{color:#7A3B00}.jk-libur>span>b:first-child{font-size:1.05rem}
+.jk-lbtn{align-self:flex-start;background:#fff;border-radius:12px;padding:4px 10px;font-weight:800;color:#A85705;margin-top:2px}
+.jupd{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:95;background:#0F1D3D;color:#fff;border:0;border-radius:16px;padding:10px 16px;font:800 .9rem var(--jfont,system-ui);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.jk-petilb{background-color:#BFE6F7;background-size:cover;background-position:center bottom}.jk-petilb h2{background:rgba(255,255,255,.85);border-radius:12px;padding:4px 10px}.jk-petilb .jmut{background:rgba(255,255,255,.85);border-radius:10px;padding:2px 8px;color:#0F1D3D}
+/* jlb84: Peti Remaja (tampilan Dewasa, di bawah 18 tahun) */
+.pnrow.pn3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpeti-hero{border-radius:22px;padding:16px;background:linear-gradient(160deg,#13204A,#2B3E7E);color:#fff;display:flex;flex-direction:column;gap:6px}
+.tpeti-hero>b{font-size:1.35rem}.tpeti-hero>span{font-size:.85rem;opacity:.9}.tpeti-k{font-size:.7rem!important;letter-spacing:.08em;opacity:.8!important}
+.tpeti-st{display:flex;gap:6px;margin-top:4px}.tpeti-st>div{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.tpeti-st b{font-size:1.1rem}.tpeti-st span{font-size:.68rem;opacity:.85}.tpeti-st.light>div{background:var(--jsoft,#F3F6FB)}
