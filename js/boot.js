@@ -32,4 +32,13 @@ else route();
 if (!store.get('welcomed_jlb', 0)) openWelcome();
 
 /* Offline + faster repeat visits (JLB) */
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+/* jlb84: versi baru langsung terlihat. sw.js memakai skipWaiting, jadi saat versi baru aktif muncul tombol "Versi baru siap" (sekali ketuk = muat ulang).
+   Pemeriksaan versi juga diulang saat app dibuka kembali, supaya HP anak tidak tertinggal versi lama. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => { document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || document.getElementById('jUpd')) return;
+    const b = document.createElement('button'); b.id = 'jUpd'; b.className = 'jupd'; b.textContent = '✨ Versi baru siap. Ketuk untuk memperbarui'; b.onclick = () => location.reload(); document.body.appendChild(b);
+  });
+});

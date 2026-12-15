@@ -3,13 +3,13 @@
    Surat Jumat dan stiker pekanan. Tanpa video: pose gambar + animasi CSS.
    Semua di jlb:jimon (per orang, ikut sinkron): full/hap + mat (waktu terakhir dihitung), fed, fishFrom,
    play { tanggal: kali }, kisah (tanggal), stk { pekan: stiker }.
-   Main bersama tidak memberi XP: hanya menaikkan hati Senang, maksimal 3 kali sehari.
+   Main bersama tidak memberi XP: hanya menaikkan hati Senang. jlb84: tanpa batas main, ada pengingat istirahat tiap 15 menit.
    ========================================================= */
 const JPOSE = p => jimg('jimon/pose/p_' + p + '.webp');
 const JBRG = b => jimg('jimon/barang/b_' + b + '.webp');
 const JSTK = ['bintang', 'buku', 'bulan', 'hati', 'jimon_jempol', 'lentera', 'masjid', 'tetes'];
 const JSTK_N = { bintang:'Bintang', buku:'Buku', bulan:'Bulan', hati:'Hati', jimon_jempol:'Jimon jempol', lentera:'Lentera', masjid:'Masjid', tetes:'Tetes air' };
-const JPLAY_MAX = 3;
+const JREST_MIN = 15;   // jlb84: tanpa jatah main; pengingat istirahat setiap 15 menit di Main bersama
 const jshuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const jclamp = v => Math.max(5, Math.min(100, Math.round(v)));
 
@@ -23,7 +23,7 @@ function jimonState() {
   const earned = Object.keys(days).filter(k => k >= from).reduce((a, k) => a + Object.keys(days[k].m || {}).filter(m => days[k].m[m]).length, 0);
   const fish = Math.max(0, 3 + earned - (J.fed || 0));
   const plays = (J.play || {})[tk] || 0;
-  return { J, full, hap, clean, dirt, fish, plays, left:Math.max(0, JPLAY_MAX - plays) };
+  return { J, full, hap, clean, dirt, fish, plays, left:Infinity };
 }
 function jimonSave(fn) {
   const S = jimonState(), J = Object.assign({}, S.J, { full:S.full, hap:S.hap, mat:Date.now() });
@@ -85,18 +85,19 @@ function jimonRoomHTML(o) {
     <button class="cat" data-kpet aria-label="Elus Jimon">${cat}</button>${fx}</section>
   ${typeof jkChatHTML === 'function' ? jkChatHTML() : ''}
   <section class="jcard jk-fish" style="background:var(--jkidcard)"><img src="${JBRG('ikan')}" alt="" width="64" height="29"><span><b>${S.fish} ikan</b><br><span class="jmut">Dapat 1 ikan setiap misi selesai</span></span>${jbtn('Beri ikan', 'data-kfeed ' + (S.fish && !KEAT && !o.bath ? '' : 'disabled'), 'green')}</section>
-  <div class="jgrid2"><a class="jcard jk-act blue" href="#main"><b>Main bersama</b><span>${S.left ? S.left + ' kali lagi hari ini' : 'Besok main lagi ya'}</span></a>
+  <div class="jgrid2"><a class="jcard jk-act blue" href="#main"><b>Main bersama</b><span>${JGAMES.length} permainan, 3 baru!</span></a>
     <button class="jcard jk-act" data-kbath ${o.canBath ? '' : 'disabled'}><b>Mandikan</b><span class="jmut">${o.dirt ? (o.missDone ? 'Ayo mandi!' : 'Selesaikan 1 misi dulu') : J.bath === todayK() ? 'Sudah wangi hari ini' : 'Biar wangi'}</span></button></div>
   ${suratOpen() ? `<a class="jcard jk-surat" href="#surat"><img src="${JPOSE('menulis')}" alt="" width="70" height="83"><span><b>Surat Jumat dari Jimon</b><br><span class="jmut">${suratSticker() ? 'Ada stiker pekan ini!' : 'Baca lagi suratnya'}</span></span></a>` : ''}`;
 }
 
 /* ---------------- Main bersama ---------------- */
-const JGAMES = [
+const JGAMES = [   /* jlb84: 'tiru', 'cari', 'adab' dikeluarkan dari daftar atas permintaan (kodenya dibiarkan, tidak terpakai) */
+  /* jlb84: Musim 3, permintaan anak-anak (js/jlb_main3.js) */
+  { id:'terbang', n:'Jimon dan Hudhud', d:'Terbang naik burung Hudhud', lv:1, skill:'Fokus', img:jimg('main2/h_naik1.webp'), c:'#2F9E8F', ext:1, baru:1, how:'Ketuk layar supaya Hudhud mengepak naik. Lewati celah awan dan pohon kurma, kumpulkan kurma dan bintang. Ada 3 hati.' },
+  { id:'cicak', n:'Jimon Pemburu Cicak', d:'Tembak cicak dengan karet gelang', lv:1, skill:'Membidik', img:jimg('main2/ck_cicak.webp'), c:'#6B8E23', ext:1, baru:1, how:'Ketuk cicak untuk menembakkan karet gelang. Kena kepala: sekali pukul 100 poin. Kena badan perlu beberapa kali, poinnya lebih kecil. Jangan kena lampu dan foto. 45 detik.' },
+  { id:'kue', n:'Kue Dorayaki Jimon', d:'Gambar cetakanmu, panggang, lalu belah', lv:1, skill:'Kreatif', img:jimg('main2/j_koki_makan.webp'), c:'#E07A2E', ext:'kue', baru:1, how:'Pilih bentuk atau gambar cetakanmu sendiri, pilih isi, tuang adonan, panggang dua sisi, beri cap gambarmu, lalu belah kuenya. Simpan ke Galeri Kue.' },
   { id:'bola', n:'Kejar bola benang', d:'Ketuk bola benang secepat mungkin', lv:1, skill:'Refleks', img:JBRG('bola_benang'), c:'#EB5757', how:'Ketuk bola benang sebelum Jimon menangkapnya. 30 detik.' },
-  { id:'tiru', n:'Jimon menirukan', d:'Jimon bergerak, kamu menirukan', lv:1, skill:'Gerak badan', img:JPOSE('lompat'), c:'#0E7C66', how:'Jimon memperagakan 5 gerakan. Tirukan, lalu tekan Sudah. Tanpa kamera.' },
-  { id:'cari', n:'Cari Jimon', d:'Jimon bersembunyi di kamar', lv:1, skill:'Fokus', img:JPOSE('intip_kardus'), c:'#2450D6', how:'Jimon bersembunyi di balik salah satu benda. Temukan dia dalam 3 kali tebak. Makin lama makin banyak tempat.' },
   { id:'suara', n:'Tebak suara', d:'Dengar suaranya, pilih gambarnya', lv:2, skill:'Mendengar', img:jimg('jimon/pelatih/pelatih_peluit.webp'), c:'#A85705', how:'Dengarkan suaranya, lalu pilih gambar yang cocok. 5 suara.' },
-  { id:'adab', n:'Susun adab makan Jimon', d:'Urutkan adab sebelum sampai sesudah makan', lv:3, skill:'Adab', img:JBRG('mangkuk_makan'), c:'#6B3FC4', how:'Susun kartu adab makan dengan urutan yang benar, lalu Jimon makan dengan lahap.' },
   /* jlb14: Main bersama Musim 2, canvas games in js/jlb_main2.js (engines adapted from the WIRTIX games) */
   { id:'pulang', n:'Jimon Pulang Sebelum Maghrib', d:'Lari pulang, lompati genangan dan pagar', lv:4, skill:'Lincah', img:jimg('main2/j_lari1.webp'), c:'#E07A2E', ext:1, how:'Ketuk bagian ATAS layar untuk melompat, ketuk bagian BAWAH untuk meluncur di bawah jemuran. Kumpulkan ikan dan sampai rumah sebelum Maghrib.' },
   { id:'hujan', n:'Hujan Bintang Jimon', d:'Tangkap bintang dengan keranjang', lv:5, skill:'Fokus', img:jimg('main2/bintang.webp'), c:'#2F80ED', ext:1, how:'Geser jari ke kiri dan kanan. Tangkap bintang, ikan, dan bulan. Hindari awan petir. 45 detik.' },
@@ -110,12 +111,11 @@ function renderMain() {
   if (a && JGAMES.some(g => g.id === a)) { const g = JGAMES.find(x => x.id === a); if (g.lv > lv) { location.hash = '#main'; return; } return renderGame(g); }
   JG = null;
   $('#v-main').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#saya')}<h1>Main bersama Jimon</h1>${jsoundBtn()}</div>
-    <section class="jkamar short"><img class="bg" src="${jimg('jimon/kamar.webp')}" alt="" width="900" height="1003"><div class="jk-bub">${S.left ? 'Mau main apa hari ini? Pilih satu ya!' : 'Hari ini sudah 3 kali main. Besok kita main lagi ya!'}</div>
+    <section class="jkamar short"><img class="bg" src="${jimg('jimon/kamar.webp')}" alt="" width="900" height="1003"><div class="jk-bub">Mau main apa hari ini? Pilih satu ya!</div>
       <img class="jk-cat jbreathe" src="${JPOSE('main_bola')}" alt="Jimon bermain bola benang" style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:150px;width:auto"></section>
-    <div class="jrow sp"><b>${S.left} dari ${JPLAY_MAX} kali main tersisa hari ini</b><span class="jtok">${[0, 1, 2].map(k => `<i class="${k < S.left ? 'on' : ''}"></i>`).join('')}</span></div>
     <div class="ka-list">${JGAMES.map(g => { const lock = g.lv > lv;
-      return `<a class="ka-row jg-row ${lock ? 'lock' : ''}" href="${lock ? '#main' : '#main/' + g.id}" ${lock ? `data-jglock="${g.lv}"` : ''}><span class="jg-ic" style="background:${g.c}"><img src="${g.img}" alt="" loading="lazy"></span><span class="ka-rt"><b>${g.n}</b><span class="jmut">${g.d}</span></span><span class="ka-st ${lock ? '' : 'new'}">${lock ? 'Level ' + g.lv : g.skill}</span></a>`; }).join('')}</div>
-    <p class="jmut">Kegiatan baru terbuka saat level naik. Semua kegiatan berbagi jatah 3 kali main sehari dan hanya menaikkan hati Senang Jimon, tanpa XP.</p></div>`;
+      return `<a class="ka-row jg-row ${lock ? 'lock' : ''}" href="${lock ? '#main' : '#main/' + g.id}" ${lock ? `data-jglock="${g.lv}"` : ''}><span class="jg-ic" style="background:${g.c}"><img src="${g.img}" alt="" loading="lazy"></span><span class="ka-rt"><b>${g.n}</b><span class="jmut">${g.d}</span></span><span class="ka-st ${lock ? '' : 'new'}">${lock ? 'Level ' + g.lv : g.baru ? 'Baru!' : g.skill}</span></a>`; }).join('')}</div>
+    <p class="jmut">Kegiatan baru terbuka saat level naik. Main sepuasnya, tapi setiap 15 menit Jimon mengajak istirahat mata dan bergerak. Main hanya menaikkan hati Senang Jimon, tanpa XP.</p></div>`;
 }
 function gameShell(g, inner, sub = '') {
   $('#v-main').innerHTML = `<div class="jw jkidw"><div class="jrow" style="padding-top:8px">${back('#main')}<h1 style="font-size:1.3rem">${g.n}</h1><span class="jg-sub" id="jgSub">${sub}</span>${jsoundBtn()}</div>${inner}</div>`;
@@ -123,22 +123,22 @@ function gameShell(g, inner, sub = '') {
 function gameIntro(g) {
   const S = jimonState();
   return gameShell(g, `<section class="jcard" style="align-items:center;text-align:center;background:var(--jkidcard)"><img src="${g.img}" alt="" style="height:130px;width:auto" class="jbreathe"><h2>${g.n}</h2><span class="jmut">${g.how}</span>${g.ext && ((S.J.rek || {})[g.id]) ? `<span class="jpill">Rekormu: ${S.J.rek[g.id]}</span>` : ''}
-    ${S.left ? jbtn('Mulai main', 'data-jgstart', 'block') : '<p class="note">Hari ini sudah 3 kali main. Besok kita main lagi ya!</p>'}<span class="jmut">${S.left} dari ${JPLAY_MAX} kali main tersisa hari ini</span></section>`);
+    ${jbtn('Mulai main', 'data-jgstart', 'block')}</section>`);
 }
 function gameEnd(g, title, sub, img) {
   const S = jimonState();
-  JG.phase = 'end'; setTimeout(() => { if (JG && JG.phase === 'end' && document.body.dataset.view === 'main') jvoice(S.left ? 'j_main_selesai' : 'j_main_habis', S.left ? null : () => jvoice('j_besok_lagi')); }, 2300);
+  JG.phase = 'end'; setTimeout(() => { if (JG && JG.phase === 'end' && document.body.dataset.view === 'main') jvoice('j_main_selesai'); }, 2300);
   gameShell(g, `<section class="jcard" style="align-items:center;text-align:center;background:var(--jkidcard)"><img src="${img || JPOSE('lompat')}" alt="Jimon gembira" class="ka-hop" style="height:150px;width:auto"><h2>${title}</h2><span class="jmut">${sub}</span>
-    <span class="jmut">Hati Senang Jimon naik. Sisa ${S.left} kali main hari ini.</span>${S.left ? jbtn('Main lagi', 'data-jgstart', 'block') : ''}<a class="jb ghost block" href="#main">Pilih permainan lain</a></section>`);
+    <span class="jmut">Hati Senang Jimon naik.</span>${jbtn('Main lagi', 'data-jgstart', 'block')}<a class="jb ghost block" href="#main">Pilih permainan lain</a></section>`);
 }
 function renderGame(g) {
   if (!JG || JG.id !== g.id) JG = { id:g.id, phase:'intro' };
   if (JG.phase !== 'run') return gameIntro(g);
+  if (g.ext === 'kue') return typeof kueRun === 'function' ? kueRun(g) : null;
   if (g.ext) return typeof g2Run === 'function' ? g2Run(g) : null;
   ({ bola:paintBola, tiru:paintTiru, cari:paintCari, suara:paintSuara, adab:paintAdab })[g.id](g);
 }
 function gameStart(g) {
-  if (!jimonState().left) return;
   jimonMood('main'); if (JG) { cancelAnimationFrame(JG.raf); JG.p = null; }
   JG = { id:g.id, phase:'run', score:0, round:0, tries:0 };
   if (g.id === 'bola') { JG.t = 30; JG.p = null; }
@@ -150,6 +150,27 @@ function gameStart(g) {
   renderGame(g);
 }
 
+/* jlb84: pengingat istirahat. Waktu di Main bersama dihitung per 5 detik (layar aktif); setiap 15 menit permainan berhenti
+   sebentar dan Jimon mengajak istirahat 20 detik: lihat jauh, berdiri, minum. Hitungan disimpan per hari di HP ini saja. */
+function jrestGet() { try { const o = JSON.parse(localStorage.getItem('jlb_rest:' + (CUR || 'x')) || '{}'); return o.d === todayK() ? o : { d:todayK(), s:0 }; } catch (e) { return { d:todayK(), s:0 }; } }
+function jrestSet(o) { try { localStorage.setItem('jlb_rest:' + (CUR || 'x'), JSON.stringify(o)); } catch (e) {} }
+function jrestShow() {
+  if (document.getElementById('jRest')) return;
+  window.JREST = true; let n = 20;
+  const el = document.createElement('div'); el.id = 'jRest'; el.className = 'jrest'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Waktunya istirahat');
+  el.innerHTML = `<div class="jrest-box"><img src="${JPOSE('meregang')}" alt="Jimon meregangkan badan" class="jbreathe"><h2>Istirahat sebentar yuk!</h2>
+    <p>Sudah ${JREST_MIN} menit main. Ayo:</p><ul><li>👀 Lihat benda yang jauh, 20 detik</li><li>🙆 Berdiri dan regangkan badan</li><li>💧 Minum air putih</li></ul>
+    <button class="jb block" id="jRestOk" disabled>Tunggu ${n} detik</button></div>`;
+  document.body.appendChild(el); jvoice('c_istirahat', () => jvoice('v_ajak_mata'));
+  const b = el.querySelector('#jRestOk'), tm = setInterval(() => { n--; if (n > 0) b.textContent = 'Tunggu ' + n + ' detik'; else { clearInterval(tm); b.disabled = false; b.textContent = 'Sudah, lanjut main'; } }, 1000);
+  b.onclick = () => { el.remove(); window.JREST = false; };
+}
+setInterval(() => {
+  if (document.hidden || document.body.dataset.view !== 'main' || window.JREST) return;
+  const o = jrestGet(); o.s += 5; jrestSet(o);
+  if (o.s % (JREST_MIN * 60) === 0) jrestShow();
+}, 5000);
+
 /* 1. Kejar bola benang: the ball rolls and bounces continuously (requestAnimationFrame, GPU transforms),
    Jimon runs after it, a tap counts on touch-down. Speed grows a little with every catch. */
 function paintBola(g) {
@@ -157,7 +178,7 @@ function paintBola(g) {
     <img class="jg-cat" id="jgCat" src="${jimonFace('senang')}" alt="Jimon mengejar bola">
     <button class="jg-ball" id="jgBall" aria-label="Tangkap bola benang"><img src="${JBRG('bola_benang')}" alt="" width="70" height="77" draggable="false"></button>
     <div class="jg-pops" id="jgPops" aria-hidden="true"></div></section>
-    <p class="jmut">Ketuk bola benang yang menggelinding. 30 detik, maksimal 3 kali sehari. Setiap main menaikkan hati Senang Jimon, tanpa XP.</p>`, JG.t + ' detik');
+    <p class="jmut">Ketuk bola benang yang menggelinding. 30 detik. Setiap main menaikkan hati Senang Jimon, tanpa XP.</p>`, JG.t + ' detik');
   bolaRun(g);
 }
 function bolaRun(g) {

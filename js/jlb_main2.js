@@ -66,7 +66,7 @@ function drawPops(c, S, dt) {
 
 /* ---------------- the shared runner ---------------- */
 function g2Run(g) {
-  const G = G2[g.id]; if (!G) return;
+  const G = G2[g.id] || (typeof G3 !== 'undefined' && G3[g.id]); if (!G) return;
   gameShell(g, `<section class="jg2" id="jg2" style="--c:${g.c}"><canvas id="jg2c" aria-label="${esc(g.n)}"></canvas><div class="jg2-load" id="jg2l">Menyiapkan permainan…</div></section>
     <p class="jmut">${esc(g.how)}</p>`, '');
   const sec = $('#jg2'), cv = $('#jg2c');
@@ -88,6 +88,7 @@ function g2Run(g) {
     const loop = now => {
       if (!JG || JG.s !== S || JG.phase !== 'run' || document.body.dataset.view !== 'main' || !cv.isConnected) return;
       const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+      if (window.JREST) { JG.raf = requestAnimationFrame(loop); return; }
       if (!S.over) { S.t += dt; G.step(S, dt); }
       c.clearRect(0, 0, W, H); G.draw(S, c, dt); drawPops(c, S, dt);
       if (G.dur) { const left = Math.max(0, Math.ceil(G.dur(S) - S.t)); if (left !== S.shown) { S.shown = left; const s = $('#jgSub'); if (s) s.textContent = left + ' detik'; } }
