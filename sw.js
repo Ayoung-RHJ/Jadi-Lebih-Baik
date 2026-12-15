@@ -11,14 +11,14 @@
    jlb13 (Jimon Teman Setia) also adds only new names (jimon/rig, new pose/barang, suara v_*), so IMG stays v4.
    jlb14 (Main bersama Musim 2) adds img/jlb/main2 and suara v_game_*: new names again, IMG stays v4.
    jlb15 (batch 2) adds only code (sign-up, gate, Tentang/Donasi), so IMG stays v4. */
-const VER = 'jlb85';
+const VER = 'jlb86';
 const SHELL = 'jlb-shell-' + VER, RUN = 'jlb-run-' + VER, IMG = 'jlb-img-v7';
 const PRE = ['./', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=jlb85', 'css/jlb.css?v=jlb85',
-  'js/core.js?v=jlb85', 'js/sync.js?v=jlb85', 'js/figures.js?v=jlb85', 'js/data.js?v=jlb85', 'js/engine.js?v=jlb85',
-  'js/calendar.js?v=jlb85', 'js/dalil_data.js?v=jlb85', 'js/journal.js?v=jlb85', 'js/ui.js?v=jlb85', 'js/player.js?v=jlb85',
-  'js/handwrap.js?v=jlb85', 'js/workouts.js?v=jlb85', 'js/jlb_core.js?v=jlb85', 'js/jlb_gerak.js?v=jlb85', 'js/boot.js?v=jlb85',
-  'js/jlb_adult.js?v=jlb85', 'js/jlb_buddy.js?v=jlb85', 'js/jlb_hafalan.js?v=jlb85', 'js/jlb_jimon.js?v=jlb85', 'js/jlb_jimonpus.js?v=jlb85', 'js/jlb_kids.js?v=jlb85', 'js/jlb_kisah.js?v=jlb85', 'js/jlb_kisah_nabi.js?v=jlb85', 'js/jlb_kisah_rasul.js?v=jlb85', 'js/jlb_kisahdata.js?v=jlb85', 'js/jlb_kotak.js?v=jlb85', 'js/jlb_learn.js?v=jlb85', 'js/jlb_main2.js?v=jlb85', 'js/jlb_main3.js?v=jlb85', 'js/jlb_rekap.js?v=jlb85', 'js/jlb_soal.js?v=jlb85', 'js/jlb_tadabbur.js?v=jlb85', 'js/jlb_coba.js?v=jlb85', 'js/jlb_tadabburdata.js?v=jlb85', 'js/jlb_teman.js?v=jlb85', 'js/jlb_tentang.js?v=jlb85', 'js/jlb_doa.json?v=jlb85', 'js/jlb_ayat.json?v=jlb85', 'js/jlb_juz30.json?v=jlb85',
+  'css/app.css?v=jlb86', 'css/jlb.css?v=jlb86',
+  'js/core.js?v=jlb86', 'js/sync.js?v=jlb86', 'js/figures.js?v=jlb86', 'js/data.js?v=jlb86', 'js/engine.js?v=jlb86',
+  'js/calendar.js?v=jlb86', 'js/dalil_data.js?v=jlb86', 'js/journal.js?v=jlb86', 'js/ui.js?v=jlb86', 'js/player.js?v=jlb86',
+  'js/handwrap.js?v=jlb86', 'js/workouts.js?v=jlb86', 'js/jlb_core.js?v=jlb86', 'js/jlb_gerak.js?v=jlb86', 'js/boot.js?v=jlb86',
+  'js/jlb_adult.js?v=jlb86', 'js/jlb_buddy.js?v=jlb86', 'js/jlb_hafalan.js?v=jlb86', 'js/jlb_jimon.js?v=jlb86', 'js/jlb_jimonpus.js?v=jlb86', 'js/jlb_kids.js?v=jlb86', 'js/jlb_kisah.js?v=jlb86', 'js/jlb_kisah_nabi.js?v=jlb86', 'js/jlb_kisah_rasul.js?v=jlb86', 'js/jlb_kisahdata.js?v=jlb86', 'js/jlb_kotak.js?v=jlb86', 'js/jlb_learn.js?v=jlb86', 'js/jlb_main2.js?v=jlb86', 'js/jlb_main3.js?v=jlb86', 'js/jlb_rekap.js?v=jlb86', 'js/jlb_soal.js?v=jlb86', 'js/jlb_tadabbur.js?v=jlb86', 'js/jlb_coba.js?v=jlb86', 'js/jlb_tadabburdata.js?v=jlb86', 'js/jlb_teman.js?v=jlb86', 'js/jlb_tentang.js?v=jlb86', 'js/jlb_doa.json?v=jlb86', 'js/jlb_ayat.json?v=jlb86', 'js/jlb_juz30.json?v=jlb86',
   'img/jlb/brand/emblem-96.webp'];
 
 self.addEventListener('install', e => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin && !isFont(u)) return;
 
   if (r.mode === 'navigate') {
-    /* jlb85: network first, but on a slow signal the saved copy opens after 3.5 s instead of a long blank wait.
+    /* jlb86: network first, but on a slow signal the saved copy opens after 3.5 s instead of a long blank wait.
        The network answer still refreshes the saved copy for next time. */
     const net = fetch(r).then(res => { const c = res.clone(); caches.open(SHELL).then(x => x.put('index.html', c)); return res; });
     e.waitUntil(net.catch(() => {}));
