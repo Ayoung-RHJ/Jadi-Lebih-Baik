@@ -243,7 +243,8 @@ function berandaTop(d, now, hb) {
   const bekal = `<section class="jcard bk" aria-label="Bekal hari ini"><span class="jmut">Bekal hari ini</span>${hd.ar.length > 110 ? `<details><summary class="jmut">Lihat teks Arab</summary>${arab}</details>` : arab}<p class="bk-id">${esc(hd.idn)}</p><span class="jmut">${esc(hd.src.replace(/ \(sebagian\)/, '').replace(/, shahih/, ''))} · Sahih</span><div class="jrow" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="jb ghost" data-bkmore style="min-height:44px">Hadith lain ↻</button>${amal}</div></section>`;
   const tk0 = todayK(), pin = (ic, t, h, bd) => `<a class="pn" href="${h}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%),url(${jimg('ikon/' + ic + '.webp')})"><b>${t}</b>${bd ? `<span class="pbd">${bd}</span>` : ''}</a>`;
   const last = CAT().slice(-1)[0];
-  return bekal + titikCard(d) + `<nav class="pnrow" aria-label="Pintasan cepat">${pin('pn_catatan', 'Catatan', '#catatan', last && last.d === tk0 ? 'BARU' : '')}${pin('pn_kotak', 'Kotak Ilmu', '#kotak')}${pin('pn_amal', 'Amal', '#amal')}${pin('pn_peti', 'Peti', '#peti')}</nav>
+  const teen = typeof petiTeen === 'function' && petiTeen();
+  return bekal + (teen && typeof teenPetiCard === 'function' ? teenPetiCard() : '') + titikCard(d) + `<nav class="pnrow${teen ? '' : ' pn3'}" aria-label="Pintasan cepat">${pin('pn_catatan', 'Catatan', '#catatan', last && last.d === tk0 ? 'BARU' : '')}${pin('pn_kotak', 'Kotak Ilmu', '#kotak')}${pin('pn_amal', 'Amal', '#amal')}${teen ? pin('pn_peti', 'Peti', '#peti') : ''}</nav>
   <section class="jcard" aria-label="Catatan cepat"><div class="jrow sp"><h2>Catatan cepat</h2><a href="#catatan" class="jmut">Semua</a></div>
     <div class="jrow" style="gap:8px;flex-wrap:nowrap"><input id="catIn" class="inp" style="flex:1;min-height:48px" maxlength="400" placeholder="Tulis sesuatu" aria-label="Catatan cepat"><button class="jb" data-catadd style="min-height:48px">Simpan</button><a class="nz-b" href="#mujahadah" aria-label="Catatan terkunci dengan PIN" style="display:flex;align-items:center;justify-content:center;text-decoration:none">${I('lock')}</a></div>
     <span class="jmut">${last ? 'Terakhir: ' + esc(last.t.slice(0, 80)) : 'Belum ada catatan. Catatan yang perlu dirahasiakan bisa dikunci dengan PIN.'}</span></section>` + tdBeranda();
@@ -688,15 +689,15 @@ document.addEventListener('change', e => {
 /* ---------- Peti Jumat requests from the children, approved from a parent's own profile ---------- */
 const PUNL = new Set();
 function petiInbox() {
-  const kids = (PROFILES || []).filter(p => p.id !== CUR && kidMode(p.id));
+  const kids = (PROFILES || []).filter(p => p.id !== CUR && petiMember(p.id));   // jlb84: remaja ikut
   const rows = [];
   kids.forEach(p => Object.entries(pget(p.id, 'jlb:peti', {}) || {}).forEach(([k, r]) => { if (r && r.st === 'req') rows.push({ p, k, r }); }));
   const fl = typeof flCards === 'function' ? flCards(kids.map(p => p.id)) : '';
   if (!rows.length) return fl;
   const locked = rows.some(x => !PUNL.has(x.p.id));
-  return `<section class="jcard" style="border:2px solid var(--jy)"><div class="jrow"><img src="${jimg('anak/chest.webp')}" alt="" width="48" height="48"><h2>Permintaan Peti Akhir Pekan</h2></div>
+  return `<section class="jcard" style="border:2px solid var(--jy)"><div class="jrow"><img src="${jimg('anak/chest.webp')}" alt="" width="48" height="48"><h2>Permintaan Peti</h2></div>
     ${locked ? '<label for="pqPin" class="jmut">Masukkan PIN orang tua, lalu pilih Setujui atau Tolak</label><input id="pqPin" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p id="pqErr" class="jmut" role="alert"></p>' : ''}
-    ${rows.map(x => { const S = petiState(x.p.id); return `<div class="jrow sp" style="flex-wrap:wrap;gap:8px"><span><b>${esc(x.p.name)}</b> minta ${x.r.min} menit main<br><span class="jmut">${niceDate(new Date(x.r.at))} · XP ${S.bal} → ${S.bal - x.r.min} · sisa batas pekan ${S.left} dari ${S.cap} menit</span></span>
+    ${rows.map(x => { const S = petiState(x.p.id); return `<div class="jrow sp" style="flex-wrap:wrap;gap:8px"><span><b>${esc(x.p.name)}</b> <span class="jpill" style="${kidMode(x.p.id) ? '' : 'background:#E6EDFF;color:#2450D6'}">${kidMode(x.p.id) ? 'Anak' : 'Remaja'}</span> minta ${x.r.min} menit main<br><span class="jmut">${niceDate(new Date(x.r.at))} · XP ${S.bal} → ${S.bal - x.r.min} · sisa batas pekan ${S.left} dari ${S.cap} menit</span></span>
       <span class="jrow">${jbtn('Setujui', `data-preq="${x.p.id}|${x.k}|ok"`, 'green')}${jbtn('Tolak', `data-preq="${x.p.id}|${x.k}|no"`, 'ghost')}</span></div>`; }).join('')}</section>${fl}`;
 }
 document.addEventListener('click', async e => {

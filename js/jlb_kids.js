@@ -200,6 +200,7 @@ function checkLevelUp() {   // show the level-up sheet once per new level
 const petiOpen = (d = new Date()) => [5, 6, 0].includes(d.getDay()) || !!liburOn(ortu(), d);   // jlb83: setiap hari selama Mode Libur
 let KPK = 60;   // pilihan menit sebelum dikirim
 function renderPeti() {
+  if (!isKidP()) return renderPetiTeen();   // jlb84: remaja (tampilan Dewasa) mendapat Peti gaya dewasa
   if (new Date().getDay() === 5 && KVOICE !== 'jumat' + todayK()) { KVOICE = 'jumat' + todayK(); jvoice('j_jumat'); }
   else if (jday('peti')) jvoice(petiOpen() ? 'j_peti_buka' : 'j_toples');
   const S = petiState(), open = petiOpen(), pend = Object.entries(S.reqs).filter(([, r]) => r && r.st === 'req'), dow = new Date().getDay();
@@ -222,6 +223,32 @@ function renderPeti() {
     <a class="jcard" href="#riwayat" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><b>Lihat riwayat penukaran ›</b></a>
     <a class="jcard" href="#keluarga" style="text-decoration:none;color:inherit;background:var(--jkidcard)"><b>Lihat Rekap Keluarga pekan ini</b></a></div>`;
 }
+/* ---- jlb84: Peti Remaja. Aturan dan tombol sama dengan anak (data-kpick, data-kpeti, data-ksync), tampilan dewasa tanpa Jimon. ---- */
+function renderPetiTeen() {
+  const S = petiState(), open = petiOpen(), pend = Object.entries(S.reqs).filter(([, r]) => r && r.st === 'req'), LB = S.libur, toTxt = LB && LB.to ? niceDate(new Date(LB.to + 'T00:00')) : '';
+  if (!petiTeen()) { $('#v-peti').innerHTML = `<div class="jw"><div class="jrow" style="padding-top:8px">${back('#taman')}<h1>Peti</h1></div><section class="jcard"><p>Peti penukaran waktu main untuk anak dan remaja di bawah 18 tahun.</p></section></div>`; return; }
+  const can = Math.min(S.bal, S.left), opts = [30, 60, 90, 120].filter(m => m <= can);
+  if (!opts.includes(KPK)) KPK = opts.includes(60) ? 60 : opts[0] || 0;
+  const wkLeft = Math.max(0, S.cap - S.weekMin), stat = (a, b) => `<div><b>${a}</b><span>${b}</span></div>`;
+  $('#v-peti').innerHTML = `<div class="jw"><div class="jrow" style="padding-top:8px">${back('#taman')}<h1>Peti</h1></div>
+    <section class="tpeti-hero"><span class="tpeti-k">PETI · REMAJA</span><b>${LB ? 'Peti Liburan' : 'Peti Akhir Pekan'}</b>
+      <span>${LB ? 'Buka setiap hari' + (toTxt ? ' sampai ' + toTxt : '') : open ? 'Terbuka hari ini (Jumat sampai Minggu)' : 'Terbuka Jumat, Sabtu, dan Minggu'} · 10 XP = 10 menit</span>
+      <div class="tpeti-st">${stat(S.bal, 'XP saldo')}${LB ? stat(S.left, 'menit sisa hari ini') : ''}${stat(LB ? jamTxt(wkLeft) : S.left + ' mnt', 'sisa pekan')}</div></section>
+    ${open ? `<section class="jcard"><h2>Mau pakai berapa?</h2>${opts.length ? `<div class="jtick">${opts.map(m => `<button class="jchip" data-kpick="${m}" aria-pressed="${KPK === m}">${m} mnt</button>`).join('')}</div>
+        <b>Saldo jadi ${S.bal - KPK} XP</b>${jbtn('Kirim permintaan ' + KPK + ' menit', 'data-kpeti="' + KPK + '"', 'block')}
+        <span class="jmut">Ayah atau Ibu menyetujui dengan PIN. XP ditahan sampai ada keputusan, dan kembali kalau ditolak.</span>` : '<p class="jmut">XP atau sisa batas belum cukup.</p>'}</section>`
+      : `<section class="jcard"><p>Peti dibuka hari <b>Jumat, Sabtu, dan Minggu</b>.</p><span class="jmut">Ayah atau Ibu sudah menyalakan Mode Libur? Pastikan HP tersambung internet, lalu periksa.</span>${jbtn('Cek pengaturan terbaru', 'data-ksync', 'ghost block')}</section>`}
+    ${pend.map(([, r]) => `<section class="jcard" style="background:#FFF4D6;color:#3D2C00">Menunggu persetujuan: ${r.min} menit</section>`).join('')}
+    <section class="jcard"><b>Batas dari Ayah dan Ibu: ${LB ? jamTxt(S.day) + ' per hari, ' : ''}${jamTxt(S.cap)} per pekan</b><span class="jmut">${LB ? 'Hari ini sudah ' + S.dayMin + ' menit · ' : ''}pekan ini ${S.weekMin} menit.</span></section>
+    <a class="jcard" href="#riwayat" style="text-decoration:none;color:inherit;flex-direction:row;justify-content:space-between"><b>Riwayat penukaran</b><b style="color:var(--jb,#2450D6)">›</b></a></div>`;
+}
+function teenPetiCard() {   // kartu Beranda dewasa untuk remaja
+  if (!petiTeen()) return '';
+  const S = petiState(), LB = S.libur, wait = Object.values(S.reqs).filter(r => r && r.st === 'req').reduce((a, r) => a + r.min, 0), wkLeft = Math.max(0, S.cap - S.weekMin);
+  return `<section class="jcard tpeti-card"><div class="jrow sp"><b>Penukaran waktu main</b>${LB ? `<span class="jpill" style="background:#E9C77B;color:#3D2C00">Libur${LB.to ? ' s.d. ' + niceDate(new Date(LB.to + 'T00:00')) : ''}</span>` : ''}</div>
+    <div class="tpeti-st light"><div><b>${S.bal}</b><span>XP saldo</span></div>${LB ? `<div><b>${S.left}</b><span>menit sisa hari ini</span></div>` : ''}<div><b>${LB ? jamTxt(wkLeft) : S.left + ' mnt'}</b><span>sisa pekan</span></div></div>
+    ${wait ? `<span class="jmut">Menunggu persetujuan: ${wait} menit</span>` : ''}<a class="jb block" href="#peti" style="text-align:center;text-decoration:none">${petiOpen() ? 'Minta waktu main →' : 'Lihat Peti →'}</a></section>`;
+}
 /* ---- jlb83: Mode Libur (Ruang Orang Tua > Pengaturan). Berlaku untuk semua anak di perangkat keluarga. ---- */
 const jamTxt = m => (m % 60 ? (m / 60).toFixed(1).replace('.', ',') : m / 60) + ' jam';
 let OLIB = null;   // jlb84: perubahan Mode Libur yang belum disimpan
@@ -230,7 +257,7 @@ function liburCard() {
   const saved = Object.assign({}, LIBUR_DEF, liburOf(kid0()) || {}), L = Object.assign({}, saved, OLIB || {}), act = !!liburOn({ libur:L }), t = todayK();
   const from = L.from || t, to = L.to || '';
   return `<section class="jcard" id="oLibur"><div class="jrow sp"><h2>Mode Libur</h2><label class="jsw"><input type="checkbox" data-olib="on" ${L.on ? 'checked' : ''}><span>${L.on ? (act ? 'Aktif' : 'Terjadwal') : 'Mati'}</span></label></div>
-    <span class="jmut">Selama tanggal ini, Peti buka setiap hari, bukan hanya Jumat sampai Minggu. Setelah tanggal selesai, kembali seperti biasa dengan sendirinya. Berlaku untuk semua anak.</span>
+    <span class="jmut">Selama tanggal ini, Peti buka setiap hari, bukan hanya Jumat sampai Minggu. Setelah tanggal selesai, kembali seperti biasa dengan sendirinya. Berlaku untuk semua anak dan remaja di bawah 18 tahun.</span>
     <div class="jrow" style="gap:8px;flex-wrap:nowrap"><label style="flex:1"><span class="jmut">Mulai</span><input class="inp" type="date" data-olib="from" value="${from}"></label><label style="flex:1"><span class="jmut">Selesai</span><input class="inp" type="date" data-olib="to" value="${to}"></label></div>
     <span class="jmut"><b>Batas per hari</b></span><div class="jtick">${[60, 90, 120, 180, 240].map(m => `<button class="jchip" data-olibd="${m}" aria-pressed="${L.day === m}">${jamTxt(m)}</button>`).join('')}<label class="jrow" style="gap:6px"><input class="inp" style="width:84px" type="text" inputmode="decimal" data-olib="dayj" value="${String(L.day / 60).replace('.', ',')}" aria-label="Batas per hari dalam jam"><span class="jmut">jam</span></label></div>
     <span class="jmut"><b>Batas per pekan</b></span><div class="jtick">${[420, 600, 840, 1050].map(m => `<button class="jchip" data-olibw="${m}" aria-pressed="${L.week === m}">${jamTxt(m)}</button>`).join('')}<label class="jrow" style="gap:6px"><input class="inp" style="width:84px" type="text" inputmode="decimal" data-olib="weekj" value="${String(L.week / 60).replace('.', ',')}" aria-label="Batas per pekan dalam jam"><span class="jmut">jam</span></label></div>
@@ -271,7 +298,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-krf]
 let OUNLOCK = false;
 async function ortuHash(pin) { return pinHash('ortu:' + CUR, pin); }
 let OKID = 'semua';
-const ortuKids = () => { const all = (typeof PROFILES !== 'undefined' && PROFILES) || [], ks = all.filter(p => ((pget(p.id, 'jlb:set', {}) || {}).mode) === 'anak'); return ks.length ? ks : [{ id:CUR, name:((all.find(p => p.id === CUR) || {}).name) || 'Anak' }]; };
+const ortuKids = () => { const all = (typeof PROFILES !== 'undefined' && PROFILES) || [], ks = all.filter(p => ((pget(p.id, 'jlb:set', {}) || {}).mode) === 'anak' || petiTeen(p.id)); /* jlb84: remaja ikut */ return ks.length ? ks : [{ id:CUR, name:((all.find(p => p.id === CUR) || {}).name) || 'Anak' }]; };
 const ortuRows = ks => { const o = []; ks.forEach(k => Object.entries(pget(k.id, 'jlb:peti', {}) || {}).forEach(([key, r]) => { if (r && RST[r.st]) o.push({ id:k.id, name:k.name, k:key, r }); })); return o.sort((a, b) => b.r.at - a.r.at); };
 function renderOrtu() {
   const O = ortu(), S = petiState(kid0()), el = $('#v-ortu');
@@ -360,7 +387,7 @@ document.addEventListener('click', async e => {
     jset('jimon', Object.assign({}, J, { wear:W, tidur })); KPOP = null; return renderKamar(); }
   if (ds.kpop !== undefined && (e.target === t || t.tagName === 'BUTTON')) { KPOP = null; return renderKamar(); }
   if (ds.ksync !== undefined) { t.disabled = true; t.textContent = 'Memeriksa…'; Promise.resolve(typeof syncNow === 'function' && syncNow(true)).catch(() => {}).then(() => setTimeout(() => { if (document.body.dataset.view === 'peti') { renderPeti(); jtoast(petiOpen() ? 'Mode Libur sudah masuk. Peti terbuka!' : 'Belum ada Mode Libur untuk hari ini. Peti buka Jumat sampai Minggu.'); } }, 600)); return; }
-  if (ds.kpeti) { if (!petiOpen()) { jtoast('Peti terbuka Jumat, Sabtu, dan Minggu.'); return; }  const S0 = petiState(), m = Number(ds.kpeti); if (m > Math.min(S0.bal, S0.left)) { jtoast('XP atau sisa batas pekan belum cukup.'); return renderPeti(); } const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:m, st:'req', at:Date.now(), b0:S0.bal }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); jvoice('j_peti_tukar'); return renderPeti(); }
+  if (ds.kpeti) { if (!petiOpen()) { jtoast('Peti terbuka Jumat, Sabtu, dan Minggu.'); return; }  const S0 = petiState(), m = Number(ds.kpeti); if (m > Math.min(S0.bal, S0.left)) { jtoast('XP atau sisa batas pekan belum cukup.'); return renderPeti(); } const R = jget('peti', {}); R['r' + Date.now()] = { wk:weekKey(), min:m, st:'req', at:Date.now(), b0:S0.bal }; jset('peti', R); jtoast('Permintaan dikirim ke Ayah atau Ibu'); if (isKidP()) jvoice('j_peti_tukar'); if (typeof syncSoon === 'function') syncSoon(800); return renderPeti(); }
   if (ds.oopen !== undefined) { const pin = ($('#oPin').value || '').trim(), O = ortu(); if (!/^\d{4}$/.test(pin)) { $('#oErr').textContent = 'PIN harus 4 angka.'; return; }
     const h = await ortuHash(pin); if (!O.pin) { setOrtu({ pin:h }); OUNLOCK = true; } else if (h === O.pin) OUNLOCK = true; else { $('#oErr').textContent = 'PIN salah.'; return; } return renderOrtu(); }
   if (ds.olock !== undefined) { OUNLOCK = false; return renderOrtu(); }
