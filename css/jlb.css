@@ -1090,3 +1090,13 @@ body:not(.jkid) #v-belajar .ka-cheer{display:none}
 .tpeti-hero>b{font-size:1.35rem}.tpeti-hero>span{font-size:.85rem;opacity:.9}.tpeti-k{font-size:.7rem!important;letter-spacing:.08em;opacity:.8!important}
 .tpeti-st{display:flex;gap:6px;margin-top:4px}.tpeti-st>div{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
 .tpeti-st b{font-size:1.1rem}.tpeti-st span{font-size:.68rem;opacity:.85}.tpeti-st.light>div{background:var(--jsoft,#F3F6FB)}
+/* jlb87: Mode Offline */
+.offcard{flex-direction:row;align-items:center;gap:10px;text-decoration:none;color:inherit}.offic{font-size:1.6rem}.offtx{flex:1;display:flex;flex-direction:column;gap:2px}.offgo{color:var(--jb,#2450D6)}
+.offtag{border-radius:10px;padding:3px 8px;font:800 .7rem var(--jfont);white-space:nowrap}.offtag.ok{background:#DFF3E4;color:#1E7B45}.offtag.no{background:#FFF4D6;color:#A85705}.offtag.warn{background:#FFE3E0;color:#B42318}
+.offlist{display:flex;flex-direction:column}.offrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(15,29,61,.08);cursor:pointer}
+.offrow input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#2450D6}.offrt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.offd{font-size:.75rem}
+.offst{font:800 .75rem var(--jfont)}.offst.ok{color:#1E7B45}.offst.dl{color:#2450D6}.offst.no{color:#8A94A8}.offst.part{color:#6B7A99}.offst.warn{color:#B42318}
+.offbar{display:block;height:6px;border-radius:3px;background:#E6EDFF;margin-top:4px}.offbar>i{display:block;height:6px;border-radius:3px;background:#2450D6;transition:width .3s}
+.offsum{font-size:.85rem;border-top:1px solid rgba(15,29,61,.08);padding-top:8px}.offbusy{display:flex;flex-direction:column;align-items:center;gap:2px}.offdel{color:#B42318!important}
+.offpill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);z-index:96;border:0;border-radius:99px;padding:8px 14px;font:800 .8rem var(--jfont,system-ui);box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:92vw}
+.offpill.off{background:#14213D;color:#fff}.offpill.on{background:#DFF3E4;color:#1E7B45}
