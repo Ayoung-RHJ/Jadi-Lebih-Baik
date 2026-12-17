@@ -324,6 +324,7 @@ function renderOrtu() {
     <a class="jcard" href="#me" style="text-decoration:none;color:inherit"><h2>Profil, sinkron keluarga, PIN</h2><span class="jmut">Masukkan kode keluarga di perangkat ini, ubah profil anak, atau pasang PIN profil.</span></a>
     <section class="jcard"><h2>Tampilan</h2><div class="jtick">${[['anak', 'Anak'], ['dewasa', 'Dewasa']].map(([v, t]) => `<button class="jchip" data-omode="${v}" aria-pressed="${(v === 'anak') === isKidP()}">${t}</button>`).join('')}</div><span class="jmut">Hanya Ayah atau Ibu yang bisa mengganti tampilan anak di bawah 13 tahun.</span></section>
     ${liburCard()}
+    ${typeof offCard === 'function' ? offCard() : ''}
     <section class="jcard" style="${S.libur ? 'opacity:.6' : ''}"><h2>Batas waktu main per pekan${S.libur ? ' (hari biasa)' : ''}</h2><div class="jtick">${[120, 180, 240, 300, 360].map(m => `<button class="jchip" data-ocap="${m}" aria-pressed="${O.cap === m}">${m / 60} jam</button>`).join('')}</div>${S.libur ? `<span class="jmut" style="color:#A85705;font-weight:800">⏸ Sedang diganti Mode Libur${S.libur.to ? ' sampai ' + niceDate(new Date(S.libur.to + 'T00:00')) : ''}. Setelah itu kembali ke ${O.cap / 60} jam per pekan.</span>` : ''}</section>
     <section class="jcard"><div class="jrow sp"><h2>Misi harian</h2><span class="jpill">${O.missions.filter(m => kmDef(m, O)).length} aktif</span></div>
       <span class="jmut">Pilih misi untuk anak ini. Misi muncul di layar anak sesuai waktunya. Mulailah dari sedikit, lalu tambah pelan-pelan.</span>

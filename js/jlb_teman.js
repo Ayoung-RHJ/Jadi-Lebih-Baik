@@ -289,7 +289,7 @@ function suratData() {
     best, next:doneAll ? 'Pekan depan, yuk kita terus berbuat baik bersama.' : 'Pekan depan, yuk kita baca satu kisah baru bersama.' };
 }
 const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-function caveat() { if (!$('#caveatFont')) { const l = document.createElement('link'); l.id = 'caveatFont'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap'; document.head.appendChild(l); } }
+function caveat() {}   // jlb87: Caveat sudah ada di css/fonts.css (disimpan di dalam app)
 let ALB_TAB = 'pekan';
 function albumHTML(album) {
   const tabs = [['pekan', 'Pekan'], ['kr', 'Rasulullah'], ['kn', 'Para Nabi']];
